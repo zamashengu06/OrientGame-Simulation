@@ -1,4 +1,5 @@
 import { EventBus } from "../EventBus";
+import Phaser from 'phaser';
 import { Scene } from "phaser";
 
 /* CampusMap scene:
@@ -53,8 +54,8 @@ export class CampusMap extends Scene {
 
     preload()
     {
-        this.load.image('campusmap', 'assets/campus-map.webp');
-
+        this.load.image('campus-map', 'assets/campus-map.webp');
+        
     }
 
     // create() is where the scene actually gets built - it runs once after preload() finishes
@@ -70,7 +71,7 @@ export class CampusMap extends Scene {
         if (!from || !to) // warning will show if we get from and to keys that arent in LOCATIONS list
 
         { 
-            console.warn('CampusMap: unknown loaction key. from="${this.fromKey}" to="${this.toKey}". Check LOCATIONS in CampusMap.js.');
+            console.warn(`CampusMap: unknown loaction key. from="${this.fromKey}" to="${this.toKey}". Check LOCATIONS in CampusMap.js.`);
 
         }
 
@@ -119,6 +120,16 @@ export class CampusMap extends Scene {
             x: this.mapOffsetX + x * this.mapScale,
             y: this.mapOffsetY + y * this.mapScale,
         };
+    }
+
+    // we want to draw the actual map picture onto the screen
+    // it will set the map image at a x/y position
+    drawMapBackground()
+    {
+        
+        const image = this.add.image(this.mapOffsetX, this.mapOffsetY, 'campus-map');
+        image.setOrigin(0,0);
+        image.setScale(this.mapScale);
     }
 
     // now we wnat to HIGHLIGHT the destination and starting buildings by drawing a small ring around both
@@ -193,7 +204,7 @@ export class CampusMap extends Scene {
 
             // so what does update do? -- it fires continously WHILE the tween is running
             // it connects the pulsing ring to the position of the blip and we turn on the trail dots
-            update: (tween) => {
+            onUpdate: (tween) => {
                 const t = tween.progress; // 0 to 1 - how far we are through the animation
                 this.pulseRing.x = this.blip.x;
                 this.pulseRing.y = this.blip.y;
