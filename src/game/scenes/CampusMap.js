@@ -23,7 +23,7 @@ const MAP_IMAGE_HEIGHT = 672; // height of image map
 
 const LOCATIONS = {
     SarahBaartmanHall: { x:545, y:220, label: 'Sarah Baartman Hall' },
-    FinancialAid: { x:1207, y:400, label: 'Financial Aid (Kramer Law)'},
+    FinancialAid: { x:1151, y:379, label: 'Financial Aid (Kramer Law)'},
 
     // will add more buildings here as we build more scenrio scenes
 };
@@ -89,6 +89,7 @@ export class CampusMap extends Scene {
 
     create() 
     {
+        this.cameras.main.setBackgroundColor(0x000000); // fills the empty spaces with black
         this.setupMapScale();
 
         const from = LOCATIONS[this.fromKey];
@@ -122,12 +123,12 @@ export class CampusMap extends Scene {
 
 
     // we needed to scale the campus image to fit the gamecanvas -- this function shrinks it so it fits well 
-    // i want to FILL THE SCREEN:
+    // i want to FIT the game canvas without cropping:
     setupMapScale()
     {
         const scaleX = this.scale.width / MAP_IMAGE_WIDTH;
         const scaleY = this.scale.height / MAP_IMAGE_HEIGHT;
-        this.mapScale = Math.max(scaleX, scaleY); // max = cover(fill the screen) min= contain
+        this.mapScale = Math.min(scaleX, scaleY); // max = cover(fill the screen) min= contain(shows whole map)
 
         // how far we need to nudge the map right and left to center it
 
@@ -241,18 +242,18 @@ export class CampusMap extends Scene {
     // we are animating a dot travelling from the "from" building to the "to" building with little breadcrumn dots left behind to show the path it took.
     animateTravel(from, to) 
     {
-        const startPoint = this.mapToScreen(from.x, from.y);
-        const endPoint = this.mapToScreen(to.x, to.y);
+        const pathPoints = this.buildPathPoints(from, to);
+        const startPoint = pathPoints[0];
 
         // working out the length of each leg of the path
-        const segmentLenghts = [];
-        for (let i = 0; i < pathPoints - 1; i++)
+        const segmentLengths = [];
+        for (let i = 0; i < pathPoints.length - 1; i++)
         {
-            segmentLenghts.push(this.distanceBetween(pathPoints[i], pathPoints[i + 1]));
+            segmentLengths.push(this.distanceBetween(pathPoints[i], pathPoints[i + 1]));
 
         }
         const cumulativeLengths = [0];
-        segmentLenghts.forEach((len) => {
+        segmentLengths.forEach((len) => {
             cumulativeLengths.push(cumulativeLengths[cumulativeLengths.length -1 ] + len);
         });
         const totalLength = cumulativeLengths[cumulativeLengths.length -1];
@@ -306,8 +307,8 @@ export class CampusMap extends Scene {
                 const point = this.getPointAtDistance(pathPoints, cumulativeLengths, totalLength, progressTracker.t * totalLength); // 0 to 1 - how far we are through the animation
                 this.blip.x = point.x;
                 this.blip.y = point.y;
-                this.pulseRing.x = this.point.x;
-                this.pulseRing.y = this.point.y;
+                this.pulseRing.x = point.x;
+                this.pulseRing.y = point.y;
 
 
                 // this is where we work out how many trail dots should be visible by now,
@@ -329,7 +330,7 @@ export class CampusMap extends Scene {
             // right when the blip reaches the destination, we stop the pulse ring
             onComplete: () => {
                 this.pulseRing.destroy(); // stop the pulsing ring
-                this.showContinuePrompt('Arrived at ${to.label}');
+                //this.showContinuePrompt(`Arrived at ${to.label}`);
                 this.tryAutoAdvance();
             }
 
@@ -337,7 +338,21 @@ export class CampusMap extends Scene {
     }
     showContinuePrompt(message)
     {
-        this.add.text(this.scale.width / 2, this.scale.height - 40, message, {fontFamily:'Arial', fontSize: 18, color:'#F5EFE0', backgroundColor: '#10175E', padding: { x: 14, y: 8}}).setOrigin(0.5);
+       const centerX = this.scale.width / 2;
+        const centerY = 90; // moved up from the bottom so it's easy to see
+        const paddingX = 18;
+        const paddingY = 12;
+ 
+        const text = this.add.text(centerX, centerY, message, {
+            fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#dfa103'
+        }).setOrigin(0.5).setDepth(21);
+ 
+        const boxWidth = text.width + paddingX * 2;
+        const boxHeight = text.height + paddingY * 2;
+ 
+        const box = this.add.graphics().setDepth(20);
+        box.fillStyle(0xFFFFFF, 0.95);
+        box.fillRoundedRect(centerX - boxWidth / 2, centerY - boxHeight / 2, boxWidth, boxHeight, 14);
     }
 
     // NEXT SCENE PROMPT 
@@ -345,7 +360,7 @@ export class CampusMap extends Scene {
     {
         if (this.nextScene && this.scene.manager.keys[this.nextScene])
         {
-            this.time.delayedCall(700, () => {
+            this.time.delayedCall(1000, () => {
                 this.scene.start(this.nextScene);
             });
         }
