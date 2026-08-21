@@ -28,8 +28,22 @@ const LOCATIONS = {
     // will add more buildings here as we build more scenrio scenes
 };
 
+// ROUTES (the actual walking path between the two buildings):
+// start --> point 1 --> point 2 --> ... --> end
+const ROUTES = {
+    'SarahBaartmanHall->FinancialAid': [
+        { x: 615, y:251 }, // down the steps between AC Jordan and the Maths block
+        { x: 763, y:321 }, // past Fuller Hall and nearing the steps to Rigby field
+        { x: 728, y:378 }, // following the curve of the road (take a left)
+        { x: 868, y:433 }, // towards the tunnel steps to middle
+        { x: 937, y:474 }, // coming out the tunnel
+        { x: 1024, y:427 }, // along the pathway pasing the white building
+        { x: 1065, y:400 }, // nearing Kramer
+    ]
+};
+
 const TRAIL_DOT_COUNT = 22; // how many little dots make up the trail
-const TRAVEL_DURATION_MS = 2200; // how long (in ms) the blip takes to travel from A to B
+const TRAVEL_DURATION_MS = 5000; // how long (in ms) the blip takes to travel from A to B
 
 export class CampusMap extends Scene {
     // every phaser scene needs a constructor that calls super() with a unique name
@@ -55,6 +69,18 @@ export class CampusMap extends Scene {
     preload()
     {
         this.load.image('campus-map', 'assets/campus-map.webp');
+
+        // for future use:
+        // replace the blip dot with a little avatar head that travels along the trail
+        this.load.image('avatar-head', 'assets/avatar-head.png');
+        
+        this.load.on('loaderror', (file) => {
+            // if avater head is not found
+            if (file.key ==='avatar-head') return;
+            console.error('CampusMap: FAILED to load file ->', file.src);
+        });
+
+
         
     }
 
@@ -96,11 +122,12 @@ export class CampusMap extends Scene {
 
 
     // we needed to scale the campus image to fit the gamecanvas -- this function shrinks it so it fits well 
+    // i want to FILL THE SCREEN:
     setupMapScale()
     {
         const scaleX = this.scale.width / MAP_IMAGE_WIDTH;
         const scaleY = this.scale.height / MAP_IMAGE_HEIGHT;
-        this.mapScale = Math.min(scaleX, scaleY);
+        this.mapScale = Math.max(scaleX, scaleY); // max = cover(fill the screen) min= contain
 
         // how far we need to nudge the map right and left to center it
 
@@ -148,6 +175,66 @@ export class CampusMap extends Scene {
         });
     }
 
+    // BUILD THE POINTS the blip needs to pass through
+    buildPathPoints (from, to) 
+    {
+        const routeKey = `${this.fromKey}->${this.toKey}`; //start -> any waypoints from ROUTES -> end
+        const waypoints = ROUTES[routeKey] ?? [];
+
+        const rawPoints = [from, ...waypoints, to]; // put it together
+        return rawPoints.map((p) => this.mapToScreen(p.x, p.y)); // and map to the campus map
+
+    }
+
+    // we need to work out the distance bet two points
+    distanceBetween (a,b) 
+    {
+        return Phaser.Math.Distance.Between(a.x,a.y,b.x,b.y);
+    }
+
+    // FIND ACTUAL X/Y POSITION:
+    // lets us move the blip in a constant speed 
+    getPointAtDistance (pathPoints, cumulativeLenghts, totalLength, distance)
+    {
+        const target = Phaser.Math.Clamp(distance, 0, totalLength);
+
+        for (let i = 0; i < cumulativeLenghts.length - 1; i++)
+        {
+            if (target >= cumulativeLenghts[i] && target <= cumulativeLenghts[i + 1])
+            {
+                const segmentLength = cumulativeLenghts[i + 1] - cumulativeLenghts[i];
+                const segmentT = segmentLength === 0 ? 0 : (target - cumulativeLenghts[i]) / segmentLength;
+
+                return {
+                    x: Phaser.Math.Linear(pathPoints[i].x, pathPoints[i + 1].x, segmentT),
+                    y: Phaser.Math.Linear(pathPoints[i].y, pathPoints[i + 1].y, segmentT),
+                };
+            }
+        }
+
+        return pathPoints[pathPoints.length - 1]; 
+    }
+
+    // CREATION of the thing that will be travelling along the trail (either a dot or avatar head)
+    createTravelBlip(startPoint)
+    {
+        if (this.textures.exists('avatar-head'))
+        {
+            const head = this.add.image(startPoint.x, startPoint.y, 'avatar-head');
+            head.setDisplaySize(32, 32); // can be tweaked if the art looks too big or small
+            head.setDepth(10);
+            return head;
+
+        
+        }
+        // if no avater head is used
+        console.log('CampusMap: no "avatar-head" asset found yet — using a placeholder circle.');
+        const circle = this.add.circle(startPoint.x, startPoint.y, 8, 0xE3A857);
+        circle.setStrokeStyle(2, 0x10175E);
+        circle.setDepth(10);
+        return circle;
+    }
+
 
     // MOVING BLIP + TRAIL
     // this is the heart of the whole feature!!! 
@@ -156,6 +243,21 @@ export class CampusMap extends Scene {
     {
         const startPoint = this.mapToScreen(from.x, from.y);
         const endPoint = this.mapToScreen(to.x, to.y);
+
+        // working out the length of each leg of the path
+        const segmentLenghts = [];
+        for (let i = 0; i < pathPoints - 1; i++)
+        {
+            segmentLenghts.push(this.distanceBetween(pathPoints[i], pathPoints[i + 1]));
+
+        }
+        const cumulativeLengths = [0];
+        segmentLenghts.forEach((len) => {
+            cumulativeLengths.push(cumulativeLengths[cumulativeLengths.length -1 ] + len);
+        });
+        const totalLength = cumulativeLengths[cumulativeLengths.length -1];
+
+
 
         // we are using a GRPAHICS objects to make assets
         // we're using it to draw the little trail dots as the blip moves
@@ -167,18 +269,14 @@ export class CampusMap extends Scene {
         for (let i = 0; i <= TRAIL_DOT_COUNT; i++) 
         {
             const t = i/TRAIL_DOT_COUNT;
-            this.trailPoints.push({
-                x: Phaser.Math.Linear(startPoint.x, endPoint.x, t),
-                y: Phaser.Math.Linear(startPoint.y, endPoint.y, t),
-
-            });
+            this.trailPoints.push(
+                this.getPointAtDistance(pathPoints, cumulativeLengths, totalLength, t * totalLength)
+            );
         }
         this.trailDotsPlaced = 0; // how many trail dots we've drawn so far
 
         // the moving blip itself: 
-        this.blip = this.add.circle(startPoint.x, startPoint.y, 8, 0xE3A857);
-        this.blip.setStrokeStyle(2, 0x10175E);
-        this.blip.setDepth(10); // the higher the depth, the more visible the dot is ontop of other things
+        this.blip = this.createTravelBlip(startPoint);
 
         // PULSING RING (ping):
         // fades in and out in a loop
@@ -195,30 +293,32 @@ export class CampusMap extends Scene {
         // MAIN TRAVELLING animation:
         // a "tween" is Phaser's word for smoothly animate a value from A to B over time.
         // we are essentially making it fast and then slow at times so its not going at a robotic boring speed
+        const progressTracker = { t:0 };
         this.tweens.add({
-            targets: this.blip,
-            x: endPoint.x, 
-            y: endPoint.y,
+            targets: progressTracker,
+            t: 1, 
             duration: TRAVEL_DURATION_MS,
             ease: 'Sine.easeInOut',
 
             // so what does update do? -- it fires continously WHILE the tween is running
             // it connects the pulsing ring to the position of the blip and we turn on the trail dots
-            onUpdate: (tween) => {
-                const t = tween.progress; // 0 to 1 - how far we are through the animation
-                this.pulseRing.x = this.blip.x;
-                this.pulseRing.y = this.blip.y;
+            onUpdate: () => {
+                const point = this.getPointAtDistance(pathPoints, cumulativeLengths, totalLength, progressTracker.t * totalLength); // 0 to 1 - how far we are through the animation
+                this.blip.x = point.x;
+                this.blip.y = point.y;
+                this.pulseRing.x = this.point.x;
+                this.pulseRing.y = this.point.y;
 
 
                 // this is where we work out how many trail dots should be visible by now,
                 // has the effects of the trail 'growing' behind the blip
-                const dotsThatShouldBeVisible = Math.floor(t * TRAIL_DOT_COUNT); 
+                const dotsThatShouldBeVisible = Math.floor(progressTracker.t * TRAIL_DOT_COUNT); 
                 if (dotsThatShouldBeVisible > this.trailDotsPlaced)
                 { 
                     for (let i = this.trailDotsPlaced; i < dotsThatShouldBeVisible; i++)
                     {
                         const p = this.trailPoints[i];
-                        this.trailGraphics.fillStyle(0x10175E, 0.55); 
+                        this.trailGraphics.fillStyle(0xFFFFFF, 0.8); 
                         this.trailGraphics.fillCircle(p.x, p.y, 4);
                     }
                     this.trailDotsPlaced = dotsThatShouldBeVisible;
