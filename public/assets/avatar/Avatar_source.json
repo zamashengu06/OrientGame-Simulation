@@ -1,0 +1,431 @@
+{
+	"textures": [
+		{
+			"image": "Avatar_source-0.png",
+			"format": "RGBA8888",
+			"size": {
+				"w": 1505,
+				"h": 2025
+			},
+			"scale": 1,
+			"frames": [
+				{
+					"filename": "Face/Blinking Eyes0000.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1508,
+						"y": 889,
+						"w": 1503,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 1617,
+						"w": 1503,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0001.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1510,
+						"y": 889,
+						"w": 1501,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 1208,
+						"w": 1501,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0002.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1511,
+						"y": 889,
+						"w": 1500,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 799,
+						"w": 1500,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0003.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1513,
+						"y": 889,
+						"w": 1498,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 390,
+						"w": 1498,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0010.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1510,
+						"y": 889,
+						"w": 1501,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 1208,
+						"w": 1501,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0011.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1508,
+						"y": 889,
+						"w": 1503,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 1617,
+						"w": 1503,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Sad face.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1508,
+						"y": 754,
+						"w": 479,
+						"h": 387
+					},
+					"frame": {
+						"x": 1,
+						"y": 1,
+						"w": 479,
+						"h": 387
+					}
+				},
+				{
+					"filename": "Face/Smiling Face.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1513,
+						"y": 823,
+						"w": 529,
+						"h": 247
+					},
+					"frame": {
+						"x": 482,
+						"y": 1,
+						"w": 529,
+						"h": 247
+					}
+				}
+			]
+		},
+		{
+			"image": "Avatar_source-1.png",
+			"format": "RGBA8888",
+			"size": {
+				"w": 1962,
+				"h": 1691
+			},
+			"scale": 1,
+			"frames": [
+				{
+					"filename": "Bottom/Grey skirt.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1464,
+						"y": 1440,
+						"w": 463,
+						"h": 454
+					},
+					"frame": {
+						"x": 1,
+						"y": 1,
+						"w": 463,
+						"h": 454
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0004.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1516,
+						"y": 889,
+						"w": 1495,
+						"h": 407
+					},
+					"frame": {
+						"x": 466,
+						"y": 1,
+						"w": 1495,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0005.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1505,
+						"y": 881,
+						"w": 1506,
+						"h": 415
+					},
+					"frame": {
+						"x": 1,
+						"y": 457,
+						"w": 1506,
+						"h": 415
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0006.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1505,
+						"y": 881,
+						"w": 1506,
+						"h": 415
+					},
+					"frame": {
+						"x": 1,
+						"y": 457,
+						"w": 1506,
+						"h": 415
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0007.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1516,
+						"y": 889,
+						"w": 1495,
+						"h": 407
+					},
+					"frame": {
+						"x": 466,
+						"y": 1,
+						"w": 1495,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0008.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1513,
+						"y": 889,
+						"w": 1498,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 874,
+						"w": 1498,
+						"h": 407
+					}
+				},
+				{
+					"filename": "Face/Blinking Eyes0009.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1511,
+						"y": 889,
+						"w": 1500,
+						"h": 407
+					},
+					"frame": {
+						"x": 1,
+						"y": 1283,
+						"w": 1500,
+						"h": 407
+					}
+				}
+			]
+		},
+		{
+			"image": "Avatar_source-2.png",
+			"format": "RGBA8888",
+			"size": {
+				"w": 1999,
+				"h": 1672
+			},
+			"scale": 1,
+			"frames": [
+				{
+					"filename": "Hairstyle/Hairstyle_01.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 476,
+						"y": 613,
+						"w": 1997,
+						"h": 792
+					},
+					"frame": {
+						"x": 1,
+						"y": 1,
+						"w": 1997,
+						"h": 792
+					}
+				},
+				{
+					"filename": "Top/T-shirt_01.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 609,
+						"y": 611,
+						"w": 1367,
+						"h": 876
+					},
+					"frame": {
+						"x": 1,
+						"y": 795,
+						"w": 1367,
+						"h": 876
+					}
+				}
+			]
+		},
+		{
+			"image": "Avatar_source-3.png",
+			"format": "RGBA8888",
+			"size": {
+				"w": 777,
+				"h": 1424
+			},
+			"scale": 1,
+			"frames": [
+				{
+					"filename": "Body/body_idle_01.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 3508,
+						"h": 2480
+					},
+					"spriteSourceSize": {
+						"x": 1356,
+						"y": 639,
+						"w": 775,
+						"h": 1422
+					},
+					"frame": {
+						"x": 1,
+						"y": 1,
+						"w": 775,
+						"h": 1422
+					}
+				}
+			]
+		}
+	],
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "3.0",
+		"smartupdate": "$TexturePacker:SmartUpdate:29a27f90d1ecea58186506c1749011df:4e4f65c50ff7943cf9904709eab9c6f0:b011ec5b3713656879d7106a0ac8e620$"
+	}
+}
