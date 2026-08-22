@@ -14,6 +14,10 @@ const config = {
     height: 768,
     parent: 'game-container',
     backgroundColor: '#028af8',
+    scale: {
+        mode: Phaser.Scale.FIT, // scales the whole game up/down to fit its container
+        autoCenter: Phaser.Scale.CENTER_BOTH // keeps it centered while doing so
+    },
     scene: [
         Boot,
         Preloader,

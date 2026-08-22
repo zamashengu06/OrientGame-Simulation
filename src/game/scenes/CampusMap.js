@@ -72,7 +72,7 @@ export class CampusMap extends Scene {
 
         // for future use:
         // replace the blip dot with a little avatar head that travels along the trail
-        this.load.image('avatar-head', 'assets/avatar-head.png');
+        this.load.svg('avatar-head', 'assets/avatar-head.svg', {width: 128, height: 128});
         
         this.load.on('loaderror', (file) => {
             // if avater head is not found
