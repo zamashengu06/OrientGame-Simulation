@@ -1,21 +1,62 @@
-import {scene} from 'phaser';
+import Phaser from 'phaser';
+
 
 export class Avatar extends Phaser.GameObjects.Container{
     constructor(scene, x, y, config){
         super(scene, x, y)
-        this.eyes = scene.add.image(0,0, 'sprites', config.eyes);
-        this.body = scene.add.image(0,0,'sprites',config.body);
-        this.hair = scene.add.image(0,0, 'sprites', config.hair);
-        this.top = scene.add.image(0,0,'sprites', config.top);
-        this.bottom = scene.add.image(0,0, 'sprites', config.bottom);
-        this.expression = scene.add.image(0,0, 'sprites', config.expression);
+        this.eyes = scene.add.sprite(0,0, 'avatar', "Face/Blinking Eyes0000.png");
+        this.body = scene.add.sprite(0,0,'avatar',config.body);
+        this.hair = scene.add.sprite(0,0, 'avatar', config.hair);
+        this.top = scene.add.sprite(0,0,'avatar', config.top);
+        this.bottom = scene.add.sprite(0,0, 'avatar', config.bottom);
+        this.expression = scene.add.sprite(0,0, 'avatar', config.expression);
+        
+        scene.anims.create({
+            key: 'blink', frames: scene.anims.generateFrameNames('avatar', {
+                prefix:'Face/Blinking Eyes',
+                suffix:'.png',
+                start: 0,
+                end: 11,
+                zeroPad:4
 
-        this.add([this.body,this.hair,this.top, this.bottom,this.expression, this.eyes ])
+            }),
+            frameRate: 24, 
+            repeat:0
+
+        });
+
+        this.add([this.body,this.hair,this.top, this.bottom,this.expression, this.eyes])
         scene.add.existing(this);
+        this.setScale(0.2);
+        this.triggerBlink(scene);
     }
 
     setTint(colour){
         this.body.setTint(colour)
+    }
+
+    triggerBlink(scene){
+        const delay = Phaser.Math.Between(2000, 4000);
+        scene.time.delayedCall(delay, () => {
+        
+        const doubleBlink = Phaser.Math.Between(1, 4) === 1;
+
+        if (doubleBlink) {
+            this.eyes.play('blink');
+            
+            this.eyes.once('animationcomplete-blink', () => {
+                this.eyes.play('blink');
+                this.triggerBlink(scene); 
+            });
+        } else {
+            
+            this.eyes.play('blink');
+            this.triggerBlink(scene);
+        }
+    });
+
+
+
     }
 
 

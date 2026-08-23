@@ -35,7 +35,7 @@ export class Preloader extends Scene
         this.load.image('logo', 'logo.png');
         this.load.image('star', 'star.png');
 
-        this.load.multiatlas('sprites', '../../../public/assets/avatar/Avatar_source.json','../../../public/assets/avatar/');
+        this.load.atlas('avatar','avatar/Avatar_source.png', 'avatar/Avatar_source.json');
     }
 
     create ()
