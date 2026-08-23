@@ -23,6 +23,14 @@ export class MainMenu extends Scene
         }).setDepth(100).setOrigin(0.5);
         
         EventBus.emit('current-scene-ready', this);
+        EventBus.on('level-selected', (levelId)=>{
+            this.selectedLevelId = levelId;
+        });
+
+            this.events.once('shutdown', () => {
+            EventBus.removeListener('level-selected');
+        });
+
     }
 
     changeScene ()
@@ -33,7 +41,7 @@ export class MainMenu extends Scene
             this.logoTween = null;
         }
 
-        this.scene.start('Game');
+        this.scene.start('Game', {levelId: this.selectedLevelId });
     }
 
     moveLogo (reactCallback)

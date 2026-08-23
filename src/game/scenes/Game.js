@@ -9,6 +9,10 @@ export class Game extends Scene
         super('Game');
     }
 
+    init(data){
+        this.levelId = data.levelId;
+    }
+
     create ()
     {
         this.cameras.main.setBackgroundColor(0xffffff);
