@@ -18,7 +18,7 @@ function App() {
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}   /* updating the play button's on click, to jump to my introduction */
+            {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}   
             {screen === 'intro' && (
                 <Intro
                    //avatarImage - placeholder for now
@@ -28,6 +28,7 @@ function App() {
                    }}
                 />
             )}
+            
             {screen === 'game' && <PhaserGame ref={phaserRef} currentActiveScene={() => {}} />}
         </div>
     );
