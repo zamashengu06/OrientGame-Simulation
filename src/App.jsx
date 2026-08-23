@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
 import HomePage from './components/HomePage';
 import Intro from './components/Intro';
+import PredicamentScene from './components/predicamentScene';
 import { EventBus } from './game/EventBus';
 import { useEffect } from 'react';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'game'
+    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
     const phaserRef = useRef();
 
@@ -18,15 +19,18 @@ function App() {
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}   /* updating the play button's on click, to jump to my introduction */
+            {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}  
             {screen === 'intro' && (
                 <Intro
                    //avatarImage - placeholder for now
                    onIntroComplete={(name) => {
                       setPlayernAME(name);
-                      setScreen('game');
+                      setScreen('predicament');
                    }}
                 />
+            )}
+            {screen === 'predicament' && (
+                <PredicamentScene onComplete={() => setScreen('game')} />
             )}
             {screen === 'game' && <PhaserGame ref={phaserRef} currentActiveScene={() => {}} />}
         </div>
