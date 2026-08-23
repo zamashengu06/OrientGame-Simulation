@@ -4,10 +4,12 @@ import HomePage from './components/HomePage';
 import Intro from './components/Intro';
 import { EventBus } from './game/EventBus';
 import { useEffect } from 'react';
+import LevelsPage from './components/LevelsPage';
 
 function App() {
     const [screen, setScreen] = useState('home'); // 'home' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
+    const [selectedLevel, onSelectedLevel]= useState(null);
     const phaserRef = useRef();
 
     useEffect(() => {
@@ -24,12 +26,24 @@ function App() {
                    //avatarImage - placeholder for now
                    onIntroComplete={(name) => {
                       setPlayernAME(name);
-                      setScreen('game');
+                      setScreen('levels');
                    }}
                 />
             )}
-            
-            {screen === 'game' && <PhaserGame ref={phaserRef} currentActiveScene={() => {}} />}
+            {screen === 'levels' && (
+                <LevelsPage 
+                onSelectedLevel = {(levelId)=>{
+                    setSelectedLevel(levelId);
+                    setScreen('game');}
+                }
+                /> 
+            )} 
+            {screen === 'game' && (
+                <PhaserGame ref={phaserRef}
+                selectedLevel= {selectedLevel}
+                currentActiveScene={() => {}}
+                />
+            )}
         </div>
     );
 }

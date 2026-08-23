@@ -1,0 +1,35 @@
+import { Levels } from "../data/LevelsData";
+import "./LevelsPage.css";
+import lockIcon from "/lock.png";
+
+export default function LevelsPage({ onSelectLevel }) {
+    // onSelectLevel is a callback received from App.jsx, same relationship Intro has with onIntroComplete.
+    // We don't need to receive "levels" as a prop right now since we're importing it directly here for testing -
+    // this can move up to App.jsx later once level data comes from Firestore instead of a static file.
+return(
+    <div className="levels-root">
+        <div className="levels-scrim" />
+        <h2 className="levels-title">Select a Level</h2>
+        <div className="levels-grid">
+            {Levels.map((level) => (   // turning each object in the Levels array into a button
+                        <button
+                            key={level.id}   // required by React whenever rendering a list from .map()
+                            className={`levels-btn ${level.unlocked ? "unlocked" : "locked"}`}  // conditional styling based on that level's own unlocked flag
+                            disabled={!level.unlocked}   // native HTML attribute - blocks clicks and gives free accessibility behavior
+                            onClick={() => onSelectLevel(level.id)}   
+                            // inline wrapper function - this is the "callback with an argument attached" pattern.
+                            // we can't just write onClick={onSelectLevel} because that would pass the click event,
+                            // not the level's id. Wrapping it lets us control exactly what gets passed up to App.jsx.
+                        >
+                            <span className="levels-btn-name">{level.name}</span>
+                            <span className="levels-btn-desc">{level.description}</span>
+                            {!level.unlocked && 
+                            <span className="levels-btn-lock">
+                                <img src = {lockIcon} />
+                            </span>}
+                        </button>
+                    ))}
+            </div>
+        </div>
+    );
+}    
