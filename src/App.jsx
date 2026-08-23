@@ -3,11 +3,12 @@ import { PhaserGame } from './PhaserGame';
 import HomePage from './components/HomePage';
 import Intro from './components/Intro';
 import PredicamentScene from './components/predicamentScene';
+import PickingScene from './components/PickingChoices';
 import { EventBus } from './game/EventBus';
 import { useEffect } from 'react';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'game'
+    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'pickingScene' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
     const phaserRef = useRef();
 
@@ -30,7 +31,10 @@ function App() {
                 />
             )}
             {screen === 'predicament' && (
-                <PredicamentScene onComplete={() => setScreen('game')} />
+                <PredicamentScene onComplete={() => setScreen('picking')} />
+            )}
+            {screen === 'picking' && (
+                <PickingScene onPickingComplete={() => setScreen('game')} />
             )}
             {screen === 'game' && <PhaserGame ref={phaserRef} currentActiveScene={() => {}} />}
         </div>
