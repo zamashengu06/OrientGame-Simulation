@@ -2,12 +2,13 @@
 
 .levels-root {
     position: relative;
+    width: 100vw;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: url("/assets/Welcoming.png") center / cover no-repeat; /* reuse homepage art for visual continuity */
+    background: url("assets/homepage_background.svg") center / cover no-repeat; /* reuse homepage art for visual continuity */
     padding: 2rem;
 }
 
@@ -42,8 +43,6 @@
     align-items: flex-start;
     gap: 0.4rem;
     padding: 1.25rem;
-    border-radius: 16px; /* matches the rounded-pill softness of the Play button */
-    border: none;
     cursor: pointer;
     text-align: left;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -52,6 +51,8 @@
 .levels-btn.unlocked {
     background: linear-gradient(135deg, #f0b84e, #d98c2b); /* echoes the gold Play button gradient */
     box-shadow: 0 0 18px rgba(240, 184, 78, 0.4);
+    border-radius: 16px;
+    border: none;
     color: #1a1330;
 }
 
@@ -63,7 +64,9 @@
 .levels-btn.locked {
     background: rgba(255, 255, 255, 0.08); /* desaturated, low-contrast - reads as "inactive" at a glance */
     color: rgba(255, 255, 255, 0.5);
-    cursor: not-allowed;
+    border-radius: 16px; /* matches the rounded-pill softness of the Play button */
+    border: 2px solid rgb(198, 198, 198);
+    
 }
 
 .levels-btn-name {
@@ -76,7 +79,12 @@
     opacity: 0.85;
 }
 
-.levels-btn-lock {
-    align-self: flex-end;
-    font-size: 1.1rem;
+.levels-btn-lock{
+    margin-left: auto;
+}
+
+.levels-btn-lock img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
