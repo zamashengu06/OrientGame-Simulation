@@ -166,11 +166,11 @@ export class FinancialAidDialogue extends Scene
         // a little bouncing "▼ tap to continue" hint is shown , shown once a line
         // has fully finished typing 
         this.continueIndicator = this.add.text(
-            this.boxBounds.x + this.boxBounds.width - 30,
+            this.boxBounds.x + this.boxBounds.width - 25,
             this.boxBounds.y + this.boxBounds.height - 24,
-            '▼',
-            { fontFamily: 'Arial', fontSize: 20, color: '#E3A857' }
-        ).setOrigin(0.5).setDepth(6).setVisible(false);
+            '▼ tap to continue',
+            { fontFamily: 'Nunito', fontSize: 20, color: '#E3A857' }
+        ).setOrigin(1, 0.5).setDepth(6).setVisible(false);
  
         this.tweens.add({
             targets: this.continueIndicator,
