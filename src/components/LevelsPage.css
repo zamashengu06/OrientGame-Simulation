@@ -1,0 +1,82 @@
+/* LevelsPage.css */
+
+.levels-root {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: url("/assets/Welcoming.png") center / cover no-repeat; /* reuse homepage art for visual continuity */
+    padding: 2rem;
+}
+
+.levels-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 15, 40, 0.55); /* darkens the illustration so text/cards stay readable, same idea as intro-scrim */
+}
+
+.levels-title {
+    position: relative; /* sits above the scrim */
+    color: #f4e4c1;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.levels-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+}
+
+.levels-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    border-radius: 16px; /* matches the rounded-pill softness of the Play button */
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.levels-btn.unlocked {
+    background: linear-gradient(135deg, #f0b84e, #d98c2b); /* echoes the gold Play button gradient */
+    box-shadow: 0 0 18px rgba(240, 184, 78, 0.4);
+    color: #1a1330;
+}
+
+.levels-btn.unlocked:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 24px rgba(240, 184, 78, 0.6);
+}
+
+.levels-btn.locked {
+    background: rgba(255, 255, 255, 0.08); /* desaturated, low-contrast - reads as "inactive" at a glance */
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+.levels-btn-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.levels-btn-desc {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.levels-btn-lock {
+    align-self: flex-end;
+    font-size: 1.1rem;
+}
