@@ -128,7 +128,7 @@ export class CampusMap extends Scene {
     {
         const scaleX = this.scale.width / MAP_IMAGE_WIDTH;
         const scaleY = this.scale.height / MAP_IMAGE_HEIGHT;
-        this.mapScale = Math.min(scaleX, scaleY); // max = cover(fill the screen) min= contain(shows whole map)
+        this.mapScale = Math.min(scaleX, scaleY) * 1.3; // max = cover(fill the screen but crops) min= contain(shows whole map)
 
         // how far we need to nudge the map right and left to center it
 
