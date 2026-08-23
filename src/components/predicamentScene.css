@@ -1,5 +1,5 @@
 /*styling the main container of the introduction*/
-.predicament-root { 
+.predicamentScene-root { 
     position: relative;
     width: 100%;
     height: 100vh;
@@ -9,7 +9,7 @@
 }
 
 /*styling and positioning of the background*/
-.predicament-bg {
+.predicamentScene-bg {
     position:absolute;
     inset: 0;
     width: 100%;
@@ -18,7 +18,7 @@
     z-index: 0;
 }
 
-.predicament-scrim {
+.predicamentScene-scrim {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -31,57 +31,44 @@
     to { opacity:1; }
 }
 
+.predicamentScene-dialogue-wrap {
+    position: absolute;
+    left: 2%;            /*moves the whole thing left*/
+    bottom: -5rem;
+    display: flex;
+    align-items: flex-start;   /*brings the bubble down/up to the avatar's vertical center*/
+    gap: -20px;              /*brings the bubble closer to the avatar*/
+    z-index: 5;
+}
+
 /* styling and positioning of the avatar on the welcome screen*/
 .predicamentScene-avatar-left {
-    position: absolute;
-    left: 8%;
-    bottom: 0%;
-    height: 75vh;
-    z-index: 2;
-    animation: predicamentScene-fade-in 0.4s ease both;
+    flex-shrink: 0;
 }
 
-/*stlying our buttons*/
-.intro-btn {
-    background: linear-gradient(180deg, #E3A857, #B9822F);
-    color: #10175E;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: transform 0.15s ease;
-}
-
-.intro-btn:hover {
-    transform: translateY(-2px);
-}
 
 
 /*stlying and positioning of the speech bubble*/
 .predicamentScene-bubble {
-    position: absolute;
-    left: 32%;
-    top: 18%;
-    max-width: min(420px, 60vw);
+    position: relative;
+    width: 280px;
+    max-width: 60vw;
     padding: 1rem 1.25rem;
     background: rgba(245, 239, 224, 0.92);
     color: #10175E;
     border: 3px solid #5a4fcf;
     border-radius: 20px;
-    font-size: 1rem;
-    line-height: 1.5;
-    z-index: 5;
-    animation: predicamentScene-fade-in 0.3s ease both;
+    margin-left: -300px;    /*brings the bubble closer to the avatar*/
+    margin-top: 60px;       /*brings the bubble to whatever height*/
 }
 
 /*stlying, positioning, and creation of the tail of the speech bubble*/
 .predicamentScene-bubble::before {
     content: "";
     position: absolute;
-    left: 40px;
-    top: -18px;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 0;
     height: 0;
     border-top: 12px solid transparent;
@@ -92,8 +79,9 @@
 .predicamentScene-bubble::after {
     content: "";
     position: absolute;
-    left: 42px;
-    top: -12px;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 0;
     height: 0;
     border-top: 10px solid transparent;
@@ -102,6 +90,4 @@
 }
 
 
-.intro-bubble .intro-btn {
-    margin-top: 0.75rem;
-}
+

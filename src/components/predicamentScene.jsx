@@ -1,17 +1,18 @@
 import "./predicamentScene.css";
 import React, { useEffect, useState } from "react";
 import background from "/assets/image.png";
-import avatar from "/assets/avatar.png";
+import StaticAvatar from "./StaticAvatar";
 
-const timer_firstSpeechBubble = 2500;
-const timer_secondSpeechBubble = 2500;
+//timing how long the dialogue is on the screen - enough time for the user to read before moving on to the next scene
+const timer_firstSpeechBubble = 5000;   
+const timer_secondSpeechBubble = 5000;
 
-function predicScene ({ onComplete }) {
+function PredicamentScene ({ onComplete }) {
     const [bubbleStep, setBubbleStep]  = useState(1);    // 1 = first  line, 2 = second line
 
     useEffect(() => {
         const  firstTimer = setTimeout(() => {
-            setBubbleStep(2);
+            setBubbleStep(2);    //once dialogue 1's time runs out we set it to the next step, the step being the next bubble dialogue
         }, timer_firstSpeechBubble);
     }, []);
 
@@ -26,16 +27,21 @@ function predicScene ({ onComplete }) {
     }, [bubbleStep, onComplete]);
 
     return (
-        <div className="predicament-root">
-            <img src={background} alt="UCT background"  className="predicament-bg" />
-            <div className="predicament-scrim" />
+        <div className="predicamentScene-root">
+            <img src={background} alt="UCT background"  className="predicamentScene-bg" />
+            <div className="predicamentScene-scrim" />
 
-            <img src={avatar} alt="Player avatar" className="predicament-avatar-left" />
+            <div className="predicamentScene-dialogue-wrap">
 
-            <div className="predicament-bubble">
-                {bubbleStep === 1
-                ? "I'm so worried..i need your help"
-                : "I'm in need of funding...where can i get assistance to any funding opportunities here at UCT"}
+                <div className="predicamentScene-avatar-left">
+                   <StaticAvatar scale={0.35}/>
+                </div>
+                
+                <div className="predicamentScene-bubble">
+                       {bubbleStep === 1
+                            ? "I'm so worried..i need your help"
+                            : "I'm in need of funding...where can i get assistance to any funding opportunities here at UCT?"}
+                </div>
             </div>
         </div>
     );
