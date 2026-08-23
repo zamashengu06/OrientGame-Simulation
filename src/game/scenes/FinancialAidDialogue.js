@@ -8,7 +8,7 @@ import { Scene } from 'phaser';
 //  });
 
 // DIAGLOGUE words
-const Messages = [
+const MESSAGES = [
     "Quest complete! 🎉 You found Financial Aid!",
     "If funding is your concern, you have options. UCT Financial Aid can help you explore bursaries and loans, NSFAS, scholarships and GAP Funding.",
     "And here's the most important tip: don't wait until you're stuck. Check the requirements, apply before deadlines, and reach out for guidance if you're unsure.",
@@ -33,7 +33,7 @@ export class FinancialAidDialogue extends Scene
     {
         this.load.image('fa-background', 'assets/fa-background.png');
 
-        this.load.svg('sciquest-logo', 'assests/gamelogo.svg', {width: 240, height:140 });
+        this.load.image('sciquest-logo', 'assests/gamelogo.svg');
 
         this.load.image('npc-head', 'assets/npc-head.png');
 
@@ -99,7 +99,7 @@ export class FinancialAidDialogue extends Scene
  
         // The main box itself
         const box = this.add.graphics();
-        box.fillStyle(0x10175E, 0.88); // dark navy, ~88% opaque
+        box.fillStyle(0x202A7A, 0.88); // dark navy, ~88% opaque
         box.fillRoundedRect(boxX, boxY, boxWidth, boxHeight, 22);
         box.lineStyle(3, 0xE3A857, 1); // thin gold border
         box.strokeRoundedRect(boxX, boxY, boxWidth, boxHeight, 22);
@@ -123,7 +123,7 @@ export class FinancialAidDialogue extends Scene
         const portraitCenterY = boxY; // sitting right on the box's top edge
  
         const frame = this.add.graphics().setDepth(4);
-        frame.fillStyle(0x4F6B4A, 1); // fynbos green backdrop, visible if no portrait image is loaded
+        frame.fillStyle(0xF5F5F5F5, 1); // soft white backdrop, visible if no portrait image is loaded
         frame.fillCircle(portraitCenterX, portraitCenterY, portraitRadius);
         frame.lineStyle(3, 0xE3A857, 1);
         frame.strokeCircle(portraitCenterX, portraitCenterY, portraitRadius);
@@ -159,8 +159,8 @@ export class FinancialAidDialogue extends Scene
         const textWidth = this.boxBounds.x + this.boxBounds.width - textX - 30;
  
         this.dialogueText = this.add.text(textX, textY, '', {
-            fontFamily: 'Arial', fontSize: 19, color: '#F5EFE0',
-            wordWrap: { width: textWidth }, lineSpacing: 6
+            fontFamily: 'Nunito', fontSize: 22, color: '#FFFDf5',
+            wordWrap: { width: textWidth }, lineSpacing: 8
         }).setDepth(6);
  
         // a little bouncing "▼ tap to continue" hint is shown , shown once a line

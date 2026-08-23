@@ -14,7 +14,7 @@ export class Game extends Scene
 
         this.add.image(512, 384, 'background').setAlpha(0.5);
 
-        this.add.text(512, 384, 'Make something fun!\nand share it with us:\nsupport@phaser.io', {
+        this.add.text(512, 384, 'CATCH THE NEXT GAME SCENERIO\nNEXT TIME ONLY HERE\nON SCIQUEST!!\nWHERE IMAGINATION IS\nYOUR REALITY.', {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
