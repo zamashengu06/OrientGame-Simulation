@@ -196,11 +196,12 @@ export default function HomePage({ onPlay }) {
           transition: width 0.1s linear;
         }
         .og-load-pct {
-          font-size: 0.75rem;
+          font-size: 0.8rem;
           letter-spacing: 0.08em;
-          color: var(--sandstone-light);
+          font-weight: 700;
+          color: #FFFFFF;
           margin-top: 0.5rem;
-          text-shadow: 0 2px 10px rgba(16,23,94,0.6);
+          text-shadow: 0 2px 10px rgba(16,23,94,0.85), 0 0 8px rgba(16,23,94,0.5);
         }
 
         /* Play — on the right side, top right so it doesnt hide building */

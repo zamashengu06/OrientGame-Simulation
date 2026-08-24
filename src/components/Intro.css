@@ -1,0 +1,175 @@
+/*styling the main container of the introduction*/
+.intro-root { 
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #F5EFE0;
+}
+
+/*styling and positioning of the background*/
+.intro-bg {
+    position:absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.intro-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 23, 94, 0) 0%, rgba(16, 23, 94, 0.55) 100%);
+
+}
+/**fade animation*/
+@keyframes intro-fade-in {
+    from { opacity: 0; }
+    to { opacity:1; }
+}
+
+/* styling and positioning of the avatar on the welcome screen*/
+.intro-avatar-center {
+    position: absolute;
+    left: 50%;
+    bottom: -15%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: intro-fade-in 0.4s ease both;
+}
+
+/* user name prompt box */
+.intro-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    background: #F5EFE0;
+    color: #10175E;
+    padding: 2rem;
+    border-radius: 16px;
+    width: min(360px, 85vw);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    animation: intro-fade-in 0.3s ease both;
+}
+/*styling - how the text is gonna look in terms of font*/
+.intro-card-title {
+    font-family: 'fraunces', serif;
+    margin: 0 0 1rem;
+}
+
+/*styling the name input box*/
+.intro-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 23, 94, 0.3);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+/*stlying our buttons*/
+.intro-btn {
+    background: linear-gradient(180deg, #E3A857, #B9822F);
+    color: #10175E;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.intro-btn:hover {
+    transform: translateY(-2px);
+}
+
+/*circling the avatar image*/
+.intro-avatar-circle {
+    border-radius: 50%;   /* clips content to a circle*/
+    overflow: hidden;
+}
+
+/*styling the image inside the circle*/
+.intro-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /*fills the circle without stretching the image of the avatar*/
+    display: block;
+}
+
+/*styling and positioning the whole dialogue area along with the avatar*/
+.intro-dialogue-wrap {
+    position: absolute;
+    left: 2rem;
+    right: 2rem;
+    bottom: 2.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    z-index: 5;
+    max-width: min(640px, 85vw);
+}
+
+/*stlying and positioning of the avatar relative to the speeech bubble*/
+.intro-avatar-corner {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border: 4px solid #C9A868;
+    z-index: 6;
+    background: #F5EFE0;
+    margin-top: -5px;
+}
+
+/*stlying and positioning of the speech bubble*/
+.intro-bubble {
+    position: relative;
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: rgba(245, 239, 224, 0.92);
+    color: #10175E;
+    border: 3px solid #5a4fcf;
+    border-radius: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+    animation: intro-fade-in 0.3s ease both;
+}
+/*stlying, positioning, and creation of the tail of the speech bubble*/
+.intro-bubble::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 45px;
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-right: 18px solid #5a4fcf;
+}
+
+.intro-bubble::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 47px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 14px solid rgba(245, 239, 224, 0.95);
+}
+
+
+.intro-bubble .intro-btn {
+    margin-top: 0.75rem;
+}
