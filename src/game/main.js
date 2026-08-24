@@ -5,6 +5,7 @@ import { MainMenu } from './scenes/MainMenu';
 import Phaser from 'phaser';
 import { Preloader } from './scenes/Preloader';
 import { CampusMap } from './scenes/CampusMap'; // we added a new scene Campus Map  
+import {Avatar} from './entities/Avatar';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -24,8 +25,9 @@ const config = {
         MainMenu,
         Game,
         GameOver,
-        CampusMap
-    ]
+        CampusMap,
+    ],
+    entities:[Avatar]
 };
 
 const StartGame = (parent) => {
