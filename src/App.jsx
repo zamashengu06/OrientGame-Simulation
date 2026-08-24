@@ -12,6 +12,7 @@ function App() {
     const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'pickingScene' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
     const [selectedLevel, setSelectedLevel]= useState(null);
+    const [destination, setDestination] = useState(null); // which building the player picked in PickingChoices
     const phaserRef = useRef();
 
     useEffect(() => {
@@ -44,11 +45,17 @@ function App() {
                 <PredicamentScene onComplete={() => setScreen('PickingChoices')} />
             )}
             {screen === 'PickingChoices' && (
-                <PickingChoices onPickingComplete={() => setScreen('game')} />
+                <PickingChoices onPickingComplete={() => {
+                    setDestination('FinancialAid'); // matches the key in CampusMap.js's LOCATIONS
+                
+                    
+                    setScreen('game'); 
+                }} />
             )}
             {screen === 'game' && (
                 <PhaserGame ref={phaserRef}
                 selectedLevel= {selectedLevel}
+                destination={destination}
                 currentActiveScene={() => {}}
                 />
             )}

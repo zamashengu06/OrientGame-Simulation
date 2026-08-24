@@ -1,8 +1,9 @@
 import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react';
 import StartGame from './game/main';
 import { EventBus } from './game/EventBus';
+import { gameState } from './game/gameState';
 
-export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, selectedLevel }, ref)
+export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, selectedLevel, destination }, ref)
 {
     const game = useRef();
 
@@ -11,6 +12,8 @@ export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, 
         
         if (game.current === undefined)
         {
+            gameState.destination = destination;
+
             game.current = StartGame("game-container");
             
             if (ref !== null)
