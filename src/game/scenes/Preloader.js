@@ -51,7 +51,7 @@ export class Preloader extends Scene
             this.scene.start('CampusMap', {
                 from: 'SarahBaartmanHall',
                 to: gameState.destination,
-                nextScene: 'Game' // placeholder until the "arrived outside building" scene exists
+                nextScene: 'FinancialAidDialogue' // placeholder until the "arrived outside building" scene exists
             });
         }
         else {
