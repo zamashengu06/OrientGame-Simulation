@@ -4,6 +4,7 @@ import welcomepage from "/assets/Welcoming.png";
 import {Game} from "../game/scenes/Game";
 import { Preloader } from "../game/scenes/Preloader";  
 import avatar from "/assets/avatar.png"; // will later swap with the real avatar - this is just a placeholder
+import StaticAvatar from "./StaticAvatar";
 
 const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on
 

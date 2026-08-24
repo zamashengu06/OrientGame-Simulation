@@ -11,7 +11,7 @@ import LevelsPage from './components/LevelsPage';
 function App() {
     const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'pickingScene' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
-    const [selectedLevel, onSelectedLevel]= useState(null);
+    const [selectedLevel, setSelectedLevel]= useState(null);
     const phaserRef = useRef();
 
     useEffect(() => {
@@ -34,7 +34,7 @@ function App() {
             )}
             {screen === 'levels' && (
                 <LevelsPage 
-                onSelectedLevel = {(levelId)=>{
+                onSelectLevel = {(levelId)=>{
                     setSelectedLevel(levelId);
                     setScreen('predicament');}
                 }
