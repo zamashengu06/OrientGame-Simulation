@@ -7,6 +7,7 @@ import { Preloader } from './scenes/Preloader';
 import { FinancialAidDialogue } from './scenes/FinancialAidDialogue';
 import { CampusMap } from './scenes/CampusMap'; // we added a new scene Campus Map  
 import {Avatar} from './entities/Avatar';
+import '../components/LevelsPage.css';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -17,7 +18,7 @@ const config = {
     parent: 'game-container',
     backgroundColor: '#10175E',
     scale: {
-        mode: Phaser.Scale.FIT, // scales the whole game up/down to fit its container
+        mode: Phaser.Scale.RESIZE, // scales the whole game up/down to fit its container
         autoCenter: Phaser.Scale.CENTER_BOTH // keeps it centered while doing so
     },
     scene: [
