@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { gameState } from '../gameState';
 
 export class Preloader extends Scene
 {
@@ -40,10 +41,23 @@ export class Preloader extends Scene
 
     create ()
     {
+
         //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
         //  For example, you can define global animations here, so we can use them in other scenes.
 
-        //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('Game');
+        // if PickingChoices sent us a destination (e.g Financial Aid) we'll route thru the campus map animation first
+        if (gameState.destination)
+        {
+            this.scene.start('CampusMap', {
+                from: 'SarahBaartmanHall',
+                to: gameState.destination,
+                nextScene: 'Game' // placeholder until the "arrived outside building" scene exists
+            });
+        }
+        else {
+            this.scene.start('Game');
+        }
+        
+        
     }
 }
