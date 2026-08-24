@@ -4,8 +4,9 @@ import welcomepage from "/assets/Welcoming.png";
 import {Game} from "../game/scenes/Game";
 import { Preloader } from "../game/scenes/Preloader";  
 import avatar from "/assets/avatar.png"; // will later swap with the real avatar - this is just a placeholder
+import StaticAvatar from "./StaticAvatar";
 
-const timer_for_welcomepage = 2500;   //basically how long the welcome screen stays up before moving on
+const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on
 
 export default function intro({ onIntroComplete }) { //this controls which of the 3 screens is currently showing between the welcome background or the prompting the user for their name or the speech bubble.
 
@@ -34,7 +35,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
             <div className="intro-scrim" />     
 
             {step === "welcome" && (   //condition rendering - only show the following if step equals welcome
-                <img src={avatar} alt="" className="intro-avatar-center" />  //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
+                <div className="intro-avatar-center"><StaticAvatar scale={0.35}/></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
             )}
 
             {step === "name" && (   // condition rending  - only show when step equals name

@@ -2,14 +2,16 @@ import { useRef, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
 import HomePage from './components/HomePage';
 import Intro from './components/Intro';
+import PredicamentScene from './components/predicamentScene';
+import PickingChoices from './components/PickingChoices';
 import { EventBus } from './game/EventBus';
 import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'game'
+    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'pickingScene' | 'game'
     const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
-    const [selectedLevel, onSelectedLevel]= useState(null);
+    const [selectedLevel, setSelectedLevel]= useState(null);
     const phaserRef = useRef();
 
     useEffect(() => {
@@ -32,12 +34,18 @@ function App() {
             )}
             {screen === 'levels' && (
                 <LevelsPage 
-                onSelectedLevel = {(levelId)=>{
+                onSelectLevel = {(levelId)=>{
                     setSelectedLevel(levelId);
-                    setScreen('game');}
+                    setScreen('predicament');}
                 }
                 /> 
             )} 
+            {screen === 'predicament' && (
+                <PredicamentScene onComplete={() => setScreen('PickingChoices')} />
+            )}
+            {screen === 'PickingChoices' && (
+                <PickingChoices onPickingComplete={() => setScreen('game')} />
+            )}
             {screen === 'game' && (
                 <PhaserGame ref={phaserRef}
                 selectedLevel= {selectedLevel}
