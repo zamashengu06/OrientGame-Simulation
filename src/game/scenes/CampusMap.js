@@ -62,6 +62,8 @@ export class CampusMap extends Scene {
         this.fromKey = data?.from ?? 'SarahBaartmanHall';
         this.toKey = data?.to ?? 'FinancialAid';
         this.nextScene = data?.nextScene ?? null; // because we dont know the name of the next scene we leave blank for now
+
+        this.cameras.main.setBackgroundColor(0x000000)
     }
 
     // preload() is where Phaser loads any images/sounds etc and its what this scene needs before create() can run.
