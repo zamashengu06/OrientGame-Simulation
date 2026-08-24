@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react';
 import StartGame from './game/main';
 import { EventBus } from './game/EventBus';
 
-export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene }, ref)
+export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, selectedLevel }, ref)
 {
     const game = useRef();
 
@@ -49,6 +49,12 @@ export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene }
         }
         
     }, [currentActiveScene, ref])
+
+    useEffect(() => {
+        if (selectedLevel !== null && selectedLevel !== undefined) {
+            EventBus.emit('level-selected', selectedLevel);
+        }
+    }, [selectedLevel]);
 
     return (
         <div id="game-container"></div>
