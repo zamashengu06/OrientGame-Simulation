@@ -29,22 +29,7 @@ export class FinancialAidDialogue extends Scene
         this.nextScene = data?.nextScene ?? null;
     }
 
-    preload()
-    {
-        this.load.image('fa-background', 'assets/fa-background.png');
-
-        this.load.image('sciquest-logo', 'assests/gamelogo.svg');
-
-        this.load.image('npc-head', 'assets/npc-head.png');
-
-        this.load.on('loaderror', (file) => {
-            // fa-background and npc-head are allowed to be missing right
-            // now (we have fallbacks) — only warn loudly about anything
-            // else going wrong.
-            if (file.key === 'fa-background' || file.key === 'npc-head') return;
-            console.error('FinancialAidDialogue: FAILED to load file ->', file.src);
-        });
-    }
+    
 
     create() 
     {

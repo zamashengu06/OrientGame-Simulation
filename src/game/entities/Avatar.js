@@ -27,7 +27,6 @@ export class Avatar extends Phaser.GameObjects.Container{
 
         this.add([this.body,this.hair,this.top, this.bottom,this.expression, this.eyes])
         scene.add.existing(this);
-        this.setScale(0.2);
         this.triggerBlink(scene);
     }
 
