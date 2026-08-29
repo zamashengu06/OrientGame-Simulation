@@ -37,6 +37,16 @@ export class Preloader extends Scene
         this.load.image('star', 'star.png');
 
         this.load.atlas('avatar','avatar/Avatar_source.png', 'avatar/Avatar_source.json');
+
+        //moved in from CampusMap.js
+        this.load.image('campus-map', 'campus-map.webp');
+        this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});
+
+        //moved in from financialAidDialogue.js
+        this.load.image('fa-background', 'fa-background.png');
+        this.load.image('sciquest-load', 'gamelogo.svg');
+        this.load.image('npc-hea', 'npc-Headers.png');
+
     }
 
     create ()
