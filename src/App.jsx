@@ -1,15 +1,19 @@
+/*this is a react application component that
+ controls which screen the player sees in a game*/
+
 import { useRef, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
 import HomePage from './components/HomePage';
 import Intro from './components/Intro';
-import { EventBus } from './game/EventBus';
+import { EventBus } from './game/EventBus';      // Acts as a messaging system, where different parts of the game can send messages to each other
 import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
+import { gameState } from './game/gameState';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'predicament' | 'pickingScene' | 'game'
-    const [playerName, setPlayernAME] = useState('');  //adding a player name sate next to the existing screen state
-    const [selectedLevel, setSelectedLevel]= useState(null);
+    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'levels ' | 'game'
+    const [playerName, setPlayerName] = useState('');  //adding a player name sate next to the existing screen state
+    const [selectedLevel, setSelectedLevel]= useState(null);  // storing the level the player chooses
     const [destination, setDestination] = useState(null); // which building the player picked in PickingChoices
     const phaserRef = useRef();
 
@@ -24,9 +28,8 @@ function App() {
             {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}   
             {screen === 'intro' && (
                 <Intro
-                   //avatarImage - placeholder for now
-                   onIntroComplete={(name) => {
-                      setPlayernAME(name);
+                   onIntroComplete={(name) => {   // what happens when intro is finished - the players name is set to the App
+                      setPlayerName(name);
                       setScreen('levels');
                    }}
                 />
@@ -35,18 +38,27 @@ function App() {
                 <LevelsPage 
                 onSelectLevel = {(levelId)=>{
                     setSelectedLevel(levelId);
-                    gameState.selectedLevle = levelId;
+                    gameState.selectedLevel = levelId;
                     setScreen('game');}
                 }
                 /> 
             )} 
-
-            {screen === 'game' && (
-                <PhaserGame ref={phaserRef}
-                selectedLevel= {selectedLevel}
-                destination={destination}
-                currentActiveScene={() => {}}
-                />
+            
+            
+            {screen !== 'home' && (   //if the current screen is anything except home, show the phaser game.
+                <div style={
+                    screen === 'game'
+                       ? { position: 'relative' }
+                       : { position: 'absolute', left: '-9999px', top: '-9999px', width: '100vw', height: '100vh' }
+                }>
+                    
+                   <PhaserGame   // this is where the actualt game engine runs
+                       ref={phaserRef}   
+                       selectedLevel= {selectedLevel}
+                       destination={destination}
+                    currentActiveScene={() => {}}
+                   />
+                </div>
             )}
         </div>
     );
