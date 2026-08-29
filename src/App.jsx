@@ -2,8 +2,6 @@ import { useRef, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
 import HomePage from './components/HomePage';
 import Intro from './components/Intro';
-import PredicamentScene from './components/predicamentScene';
-import PickingChoices from './components/PickingChoices';
 import { EventBus } from './game/EventBus';
 import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
@@ -37,21 +35,12 @@ function App() {
                 <LevelsPage 
                 onSelectLevel = {(levelId)=>{
                     setSelectedLevel(levelId);
-                    setScreen('predicament');}
+                    gameState.selectedLevle = levelId;
+                    setScreen('game');}
                 }
                 /> 
             )} 
-            {screen === 'predicament' && (
-                <PredicamentScene onComplete={() => setScreen('PickingChoices')} />
-            )}
-            {screen === 'PickingChoices' && (
-                <PickingChoices onPickingComplete={() => {
-                    setDestination('FinancialAid'); // matches the key in CampusMap.js's LOCATIONS
-                
-                    
-                    setScreen('game'); 
-                }} />
-            )}
+
             {screen === 'game' && (
                 <PhaserGame ref={phaserRef}
                 selectedLevel= {selectedLevel}
