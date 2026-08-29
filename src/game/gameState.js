@@ -6,5 +6,6 @@
 // React sets a value here right before the game starts. Any Phaser scene
 // can read it later, whenever it actually needs it — no rush, no race.
 export const gameState = {
+    selectedLevel: null,
     destination: null,  // // which building the player is headed to, e.g. 'FinancialAid'
 }
