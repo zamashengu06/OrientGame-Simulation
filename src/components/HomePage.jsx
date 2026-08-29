@@ -118,11 +118,11 @@ export default function HomePage({ onPlay }) {
           right: 0;
           text-align: center;
           letter-spacing: 0.28em;
-          font-size: 0.68rem;
-          font-weight: 600;
+          font-size: 0.8rem;
+          font-weight: 700;
           text-transform: uppercase;
           color: var(--sandstone-light);
-          text-shadow: 0 2px 10px rgba(16,23,94,0.6);
+          text-shadow: 0 2px 4px rgba(16,23,94,0.9), 0 2px 12px rgba(16,23,94,0.75) ;
         }
 
         /* Settings — small circular button, top left */
@@ -207,8 +207,9 @@ export default function HomePage({ onPlay }) {
         /* Play — on the right side, top right so it doesnt hide building */
         .og-play-side {
           position: absolute;
-          right: clamp(1.5rem, 6vw, 4.5rem);
-          top: clamp(1.6rem, 12vh, 5rem);
+          left: 41%;
+          bottom: 2rem;
+          transform: translateX(-50%);
           display: flex;
           align-items: center;
           justify-content: center;
