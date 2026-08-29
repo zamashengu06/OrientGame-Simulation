@@ -11,20 +11,21 @@ export class Avatar extends Phaser.GameObjects.Container{
         this.bottom = scene.add.sprite(0,0, 'avatar', config.bottom);
         this.expression = scene.add.sprite(0,0, 'avatar', config.expression);
         
-        scene.anims.create({
-            key: 'blink', frames: scene.anims.generateFrameNames('avatar', {
-                prefix:'Face/Blinking Eyes',
-                suffix:'.png',
-                start: 0,
-                end: 11,
-                zeroPad:4
+        if (!(scene.anims.exists('blink'))){
+            scene.anims.create({
+                key: 'blink', frames: scene.anims.generateFrameNames('avatar', {
+                    prefix:'Face/Blinking Eyes',
+                    suffix:'.png',
+                    start: 0,
+                    end: 11,
+                    zeroPad:4
 
-            }),
-            frameRate: 24, 
-            repeat:0
+                }),
+                frameRate: 24, 
+                repeat:0
 
-        });
-
+            });
+        }
         this.add([this.body,this.hair,this.top, this.bottom,this.expression, this.eyes])
         scene.add.existing(this);
         this.setScale(0.2);
@@ -33,6 +34,17 @@ export class Avatar extends Phaser.GameObjects.Container{
 
     setTint(colour){
         this.body.setTint(colour)
+    }
+
+    setLayer(layerName, frameKey) {
+        if (this[layerName]) {
+            this[layerName].setTexture('avatar', frameKey);
+        }
+    }
+
+
+    destroy(fromScene){
+
     }
 
     triggerBlink(scene){
