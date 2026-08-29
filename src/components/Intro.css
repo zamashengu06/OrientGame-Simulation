@@ -35,7 +35,7 @@
 .intro-avatar-center {
     position: absolute;
     left: 50%;
-    bottom: -15%;
+    bottom: -7%;
     transform: translateX(-50%);
     z-index: 2;
     animation: intro-fade-in 0.4s ease both;

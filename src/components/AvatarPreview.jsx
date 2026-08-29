@@ -1,0 +1,35 @@
+/* explain the story of your
+*/
+
+
+import  { useEffect, useRef } from 'react';
+import Phaser from 'phaser';
+import { AvatarPreviewScene } from '../game/scenes/AvatarPreviewScene';
+
+export default function AvatarPreview({width = 280, height = 430, mode = 'body', avatarScale, avatarOffsetY })  {
+
+    const containerRef = useRef(null);
+    const gameRef = useRef(null);
+
+    useEffect(() => {
+        gameRef.current = new Phaser.Game({
+            type: Phaser.AUTO,
+            width,
+            height,
+            parent: containerRef.current,
+            transparent: true,
+            scene: [AvatarPreviewScene]
+        });
+
+        gameRef.current.scene.start('AvatarPreviewScene', {mode, avatarScale, avatarOffsetY});
+
+        //clean up this mini game instance when the component unmounnts,
+        //so switching screens does not leave it running in the background
+        return () => {
+            gameRef.current.destroy(true);
+
+        };
+    }, [width, height, mode, avatarScale, avatarOffsetY]);
+
+    return <div ref={containerRef} style={{width, height, overflow: 'hidden' }} />;
+}

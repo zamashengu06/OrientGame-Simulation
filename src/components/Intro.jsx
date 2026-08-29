@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 import welcomepage from "/assets/Welcoming.png"; 
 import {Game} from "../game/scenes/Game";
 import { Preloader } from "../game/scenes/Preloader";  
-import avatar from "/assets/avatar.png"; // will later swap with the real avatar - this is just a placeholder
-import StaticAvatar from "./StaticAvatar";
+import AvatarPreview from "../components/AvatarPreview";
 
 const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on
 
@@ -35,7 +34,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
             <div className="intro-scrim" />     
 
             {step === "welcome" && (   //condition rendering - only show the following if step equals welcome
-                <div className="intro-avatar-center"><StaticAvatar scale={0.35}/></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
+                <div className="intro-avatar-center"><AvatarPreview width={220} height={340} avatarScale={0.2} /></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
             )}
 
             {step === "name" && (   // condition rending  - only show when step equals name
@@ -58,8 +57,8 @@ export default function intro({ onIntroComplete }) { //this controls which of th
 
             {step === "confirm" && (   // only show wen the current step is confirm
                 <div className="intro-dialogue-wrap">   {/*container holding the avatar and speech bubble*/}
-                 <div className="intro-avatar-circle intro-avatar-corner">    {/* avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
-                    <img src={avatar} alt="" />     {/*placing the avatar image inside the container
+                 <div className="intro-avatar-circle intro-avatar-corner">     {/*avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
+                    <AvatarPreview width={90} height={90} mode="face" />     {/*placing the avatar image inside the container*/}
                  </div>
                  
 
