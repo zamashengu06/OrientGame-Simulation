@@ -8,7 +8,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: url("assets/homepage_background.svg") center / cover no-repeat; /* reuse homepage art for visual continuity */
+    background: url("assets/homepage-background.png") center / cover no-repeat; /* reuse homepage art for visual continuity */
     padding: 2rem;
 }
 

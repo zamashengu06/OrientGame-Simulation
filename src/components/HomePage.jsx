@@ -11,7 +11,7 @@ import {
 
 // we are navigating to the folder that has the svg files we need 
 // anything in public/ gets automatially served as-is at the site root
-import bgUrl from "/assets/homepage_background.svg";
+import bgUrl from "/assets/homepage-background.png";
 import logoUrl from "/assets/gamelogo.svg";
 
 /**
