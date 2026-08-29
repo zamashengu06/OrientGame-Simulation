@@ -440,13 +440,38 @@ export default function HomePage({ onPlay }) {
             </button>
             {howToPlayOpen && (
               <div className="og-htp-body">
-                Create your avatar, then explore the campus MAP to visit different faculty
-                offices.
-                <ul>
-                  <li>Each office presents a short scenario with choices to make.</li>
-                  <li>Your choices affect your orientation stats.</li>
-                  <li>Optional trivia mini-games test what you've learned along the way.</li>
-                </ul>
+                <p>
+      <strong>Welcome to UCT! 🎓✨</strong>
+    </p>
+
+    <p>
+      Your journey starts here! Explore campus, make the right choices,
+      and discover the people and places that will help you thrive at UCT.
+    </p>
+
+    <p>
+      🗺️ <strong>Level 1 — Find Your Support</strong><br />
+      Discover UCT’s support services and learn where to go when you need a helping hand.
+    </p>
+
+    <p>
+      🛡️ <strong>Level 2 — Stay Safe & Settled</strong><br />
+      Learn about health, safety and campus living as you find your feet at UCT.
+    </p>
+
+    <p>
+      👋 <strong>Level 3 — Meet the Important People</strong><br />
+      Get to know the people who can guide, support and help you along your UCT journey.
+    </p>
+
+    <p>
+      🎓 <strong>Complete all three levels, earn your graduation badge,
+      and you’re ready to start your UCT adventure!</strong>
+    </p>
+
+    <p>
+      <strong>Explore • Learn • Choose • Graduate 🎓</strong>
+    </p>
               </div>
             )}
           </div>
