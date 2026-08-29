@@ -6,14 +6,7 @@ import { Scene } from "phaser";
 a scene in Phaser is basically one full screen of the game like a slide in a slideshow
  */
 
-/* what i will need from Khanyi:
-this.scene.start('CampusMap', {
-    from: 'SarahBaartmanHall',
-    to: 'FinancialAid',
-    nextScene: 'FinancialAidScene'
-});
-"from" and "to" must match the keys in the locations object below.
-*/
+
 
 // These are the BUILDING COORDINATES -- map image pixel space
 // so we can be able to decipher the map coordinates of the buildings we want the avatar to move between
@@ -24,9 +17,20 @@ const MAP_IMAGE_HEIGHT = 672; // height of image map
 const LOCATIONS = {
     SarahBaartmanHall: { x:545, y:220, label: 'Sarah Baartman Hall' },
     FinancialAid: { x:1151, y:379, label: 'Financial Aid (Kramer Law)'},
+    PDHahn: { x: 602, y: 64, label:'PD Hahn'},
+    SportsCentre: { x: 935, y: 165, label: 'Sports Centre' },
+    Centlivres: {x: 309, y: 415, label: 'Centlivres'},
+    JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
+    Beattie: {x: 449, y: 335, label: 'Beattie'},
+
 
     // will add more buildings here as we build more scenrio scenes
 };
+
+// decoy buildings that will showup alongside the real destination for a given trip
+const DECOYS_BY_ROUTE = {
+    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie'],
+}
 
 // ROUTES (the actual walking path between the two buildings):
 // start --> point 1 --> point 2 --> ... --> end
@@ -105,18 +109,29 @@ export class CampusMap extends Scene {
         }
 
         this.drawMapBackground();
-        this.drawLocationMarkers(from, to);
 
-        if (from && to) 
-        {
-            this.animateTravel(from, to);
+        // where the player will start on 'marker' (not clickable)
+        this.drawStartMarker(from);
 
-        } else {
-            this.showContinuePrompt('Map data missing - lets check with Khanyi.');
+        // building the list of buildings the player can actually click
+        // real destination + decoys
+        const routeKey = `${this.fromKey}->${this.toKey}`;
+        const decoyKeys = DECOYS_BY_ROUTE[routeKey] ?? [];
+        const clickableKeys = [this.toKey, ...decoyKeys];
 
-        }
+        this.correctKey = this.toKey;
+        this.hasArrived = false;
 
+        clickableKeys.forEach((key) => {
+            const loc = LOCATIONS[key];
+            if (!loc) return;
+            this.makeBuildingClickable(key, loc);
+
+        });
+
+        this.showMessage('🧭Find your way to Financial Aid - tap the right building!.');
         
+
 
         // How does React know when a scene is ready and running?
         EventBus.emit('current-scene-ready', this);
@@ -130,7 +145,7 @@ export class CampusMap extends Scene {
     {
         const scaleX = this.scale.width / MAP_IMAGE_WIDTH;
         const scaleY = this.scale.height / MAP_IMAGE_HEIGHT;
-        this.mapScale = Math.min(scaleX, scaleY) * 1.3; // max = cover(fill the screen but crops) min= contain(shows whole map)
+        this.mapScale = Math.min(scaleX, scaleY); // 1.3 // max = cover(fill the screen but crops) min= contain(shows whole map)
 
         // how far we need to nudge the map right and left to center it
 
@@ -162,21 +177,105 @@ export class CampusMap extends Scene {
         image.setScale(this.mapScale);
     }
 
-    // now we wnat to HIGHLIGHT the destination and starting buildings by drawing a small ring around both
-    drawLocationMarkers(from, to) 
+    // ring showing where the player starts
+    drawStartMarker(from)
     {
-        [from, to].forEach((loc, i) => {
-            if (!loc) return;
-            const isStart = i === 0;
-            const p = this.mapToScreen(loc.x, loc.y); 
+        const p = this.mapToScreen(from.x, from.y);
+        const marker = this.add.circle(p.x, p.y, 9, 0x4F6B4A, 0);
+        marker.setStrokeStyle(3, 0x4F6B4A);
+    }
+
+    // turns one building into a tappable ring using Phaser's add.circle() and setInteractive()
+    makeBuildingClickable(key, loc) 
+    {
+        const p = this.mapToScreen(loc.x, loc.y);
+
+        const ring = this.add.circle(p.x, p.y, 14, 0xE3A857, 0.18);
+        ring.setStrokeStyle(3, 0xE3A857);
+        ring.setInteractive({useHandCursor: true});
+        
+    // emits a slow pulse so it can be obvious these are the tappable ones
+        this.tweens.add({
+            targets: ring,
+            scale: { from:0.9, to:1.15 },
+            duration: 700,
+            yoyo: true,
+            repeat: -1,
+        });
 
 
-            // this.add.circle(x,y radius,color,alpha) draws a circle.
-            // alpha = makes the inside on circle empty so it creates a "ring"
-            const marker = this.add.circle(p.x, p.y, 9, isStart ? 0x4F6B4A : 0xE3A857, 0);
-            marker.setStrokeStyle(3, isStart ? 0x4F6B4A : 0xE3A857); // this outlines thickness and colour
+        
+        ring.on('pointerover', () => ring.setStrokeStyle(4, 0xFFFFFF)); // makes it 'feel' clicked
+        ring.on('pointerout', () => ring.setStrokeStyle(3, 0xE3A857));
+        ring.on('pointerdown', () => this.handleBuildingClick(key, loc, ring)); // when clicked either it correct or incorrect and responds accordingly
+
+    }
+
+    // when a building is clicked
+    handleBuildingClick(key, loc, ring) 
+    {
+        if (this. hasArrived) return; //ignore taps once we're already travelling/done
+        if (key === this.correctKey)
+        {
+            this.hasArrived = true; 
+            this.disableAllClickableRings();
+            this.showMessage(`🎯Nice navigating! Heading to ${loc.label}...`);
+            this.animateTravel(LOCATIONS[this.fromKey], loc); // make the avatar blip move
+        } else {
+            // quick shake + red flash, then let them try again
+            ring.setStrokeStyle(3, 0xE04B4B);
+            this.tweens.add({
+                targets: ring,
+                x: ring.x + 6,
+                duration: 60,
+                yoyo: true,
+                repeat: 4,
+                onComplete: () => ring.setStrokeStyle(3, 0xE3A857), // after a while, it goes back to normal
+            });
+            this.showMessage("That's not it — try another building, explorer!");
+        }
+    }
+
+    // after the right choice is picked...
+    disableAllClickableRings()
+    {
+        this.children.list.forEach((child) => {
+            if (child.input) child.disableInteractive(); // of the list of clickable buildings, remove the feature from each one
         });
     }
+
+    showMessage (text)
+    {
+        if (this.messageText) this.messageText.destroy(); // destroy any text before displaying
+        if (this.messageBubble) this.messageBubble.destroy();
+        const marginRight = 200;
+        const marginTop = 120;
+        const paddingX = 18;
+        const paddingY = 10;
+
+        this.messageText = this.add.text(0,0, text, {
+            fontFamily: 'Arial', fontSize: 17, fontStyle: 'bold', color: '#10175E',
+            wordWrap: { width:260 }, align: 'right'
+        } ).setDepth(51);
+
+        const bubbleWidth = this.messageText.width + paddingX * 2;
+        const bubbleHeight = this.messageText.height + paddingY * 2;
+        const bubbleX = this.scale.width - marginRight - bubbleWidth;
+        const bubbleY = marginTop;
+
+        this.messageBubble = this.add.graphics().setDepth(50);
+        this.messageBubble.fillStyle(0xF5EFE0, 0.92);
+        // we want to make t bloo like a bubble of some sorts
+        // so soft rouned corners
+        this.messageBubble.fillRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+        this.messageBubble.lineStyle(2, 0xE3A857, 1);
+        this.messageBubble.strokeRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+ 
+        this.messageText.setPosition(bubbleX + paddingX, bubbleY + paddingY);
+ 
+    }
+
+    
 
     // BUILD THE POINTS the blip needs to pass through
     buildPathPoints (from, to) 
