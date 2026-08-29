@@ -66,25 +66,8 @@ export class CampusMap extends Scene {
         this.cameras.main.setBackgroundColor(0x000000)
     }
 
-    // preload() is where Phaser loads any images/sounds etc and its what this scene needs before create() can run.
 
-    preload()
-    {
-        this.load.image('campus-map', 'assets/campus-map.webp');
-
-        // for future use:
-        // replace the blip dot with a little avatar head that travels along the trail
-        this.load.svg('avatar-head', 'assets/avatar-head.svg', {width: 128, height: 128});
-        
-        this.load.on('loaderror', (file) => {
-            // if avater head is not found
-            if (file.key ==='avatar-head') return;
-            console.error('CampusMap: FAILED to load file ->', file.src);
-        });
-
-
-        
-    }
+    
 
     // create() is where the scene actually gets built - it runs once after preload() finishes
     // mostly everything about this scene gets set up here
