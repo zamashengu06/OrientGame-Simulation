@@ -1,4 +1,7 @@
-/* explain your life story my dear*/
+/* This class draws the real Avata.js character inside the small
+standalone phaser canvas  that will be used by avatarPreview.jsx.
+
+*/
 
 import { Scene } from 'phaser';
 import { Avatar } from '../entities/Avatar.js';

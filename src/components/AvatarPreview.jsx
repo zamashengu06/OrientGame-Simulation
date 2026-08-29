@@ -1,4 +1,7 @@
-/* explain the story of your
+/* This class lets a plain React screen(Intro.jsx) show the real Phaser avatar,
+without rebuilding the character in React -  this is what StaticAvatar used to do thus we removed it to avoid having two avatar systems
+it mounts a tiny standalone phaser canvas just big enough to show the avatar
+AvatarPreview does the actually drawing
 */
 
 
