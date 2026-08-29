@@ -28,11 +28,11 @@ export class PredicamentScene extends Scene
 
         //avatar sits on the left side, leaving room for the speech bubble on the right
         this.avatar = new Avatar(this, this.scale.width * 0.22, this.scale.height * 0.72, {
-            body: 'Body/body_idle_01.png',
+            body: 'Body/BodyF_01.png',
             hair: 'Hairstyle/Hairstyle_01.png',
             top: 'Top/T-shirt_01.png',
-            bottom: 'Bottom/Grey skirt.png',
-            expression: 'Face/Smiling Face.png'
+            bottom: 'Bottom/Bottom_02.png',
+            expression: 'Face/Smiling.png'
         });
         this.avatar.setScale(0.35);
 

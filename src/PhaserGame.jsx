@@ -53,11 +53,14 @@ export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, 
         
     }, [currentActiveScene, ref])
 
+    /*
+        used to capture the game state = the level and destintion of the avatar (the building)
+    */
     useEffect(() => {
-        if (selectedLevel !== null && selectedLevel !== undefined) {
-            EventBus.emit('level-selected', selectedLevel);
+        if (selectedLevel !== null && destination !== null) {
+            EventBus.emit('begin-game', level={selectedLevel, destination});
         }
-    }, [selectedLevel]);
+    }, [selectedLevel, destination]);
 
     return (
         <div id="game-container"

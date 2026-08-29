@@ -34,7 +34,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
             <div className="intro-scrim" />     
 
             {step === "welcome" && (   //condition rendering - only show the following if step equals welcome
-                <div className="intro-avatar-center"><AvatarPreview width={220} height={340} avatarScale={0.2} /></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
+                <div className="intro-avatar-center"><AvatarPreview mode = "body" width={220} height={340} avatarScale={0.2} /></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
             )}
 
             {step === "name" && (   // condition rending  - only show when step equals name

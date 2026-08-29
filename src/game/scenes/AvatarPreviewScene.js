@@ -23,11 +23,11 @@ export class AvatarPreviewScene extends Scene {
 
     create() {
         this.avatar = new Avatar(this, this.scale.width /2, this.scale.height * this.avatarOffsetY, {
-            body: 'Body/body_idle_01.png',
+            body: 'Body/BodyF_01.png',
             hair: 'Hairstyle/Hairstyle_01.png',
             top: 'Top/T-shirt_01.png',
-            bottom: 'Bottom/Grey skirt.png',
-            expression: 'Face/Smiling Face.png'
+            bottom: 'Bottom/Bottom_02.png',
+            expression: 'Face/Smiling.png'
         });
         //this.avatar.setScale(this.avatarScale);
         if (this.mode == 'face') {

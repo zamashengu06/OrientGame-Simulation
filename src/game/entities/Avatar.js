@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 export class Avatar extends Phaser.GameObjects.Container{
     constructor(scene, x, y, config){
         super(scene, x, y)
-        this.eyes = scene.add.sprite(0,0, 'avatar', "Face/Blinking Eyes0000.png");
+        this.eyes = scene.add.sprite(0,0, 'avatar', "Face/Blinking_Eyes0000.png");
         this.body = scene.add.sprite(0,0,'avatar',config.body);
         this.hair = scene.add.sprite(0,0, 'avatar', config.hair);
         this.top = scene.add.sprite(0,0,'avatar', config.top);
@@ -14,7 +14,7 @@ export class Avatar extends Phaser.GameObjects.Container{
         if (!(scene.anims.exists('blink'))){
             scene.anims.create({
                 key: 'blink', frames: scene.anims.generateFrameNames('avatar', {
-                    prefix:'Face/Blinking Eyes',
+                    prefix:'Face/Blinking_Eyes',
                     suffix:'.png',
                     start: 0,
                     end: 11,
@@ -31,11 +31,15 @@ export class Avatar extends Phaser.GameObjects.Container{
         this.triggerBlink(scene);
     }
 
+    //used to change the skin colour of the avatar
     setTint(colour){
         this.body.setTint(colour)
     }
 
-    setLayer(layerName, frameKey) {
+    /*used to change the specifc layer during customization 
+    instead of buliding the avatar(container all over again 
+    e.g changing the hairstyles*/
+    setLayer(layerName, frameKey) { 
         if (this[layerName]) {
             this[layerName].setTexture('avatar', frameKey);
         }
@@ -43,12 +47,15 @@ export class Avatar extends Phaser.GameObjects.Container{
 
 
     destroy(fromScene){
-
+        if (this.blinkTimer) {
+            this.blinkTimer.remove();
+            super.destroy(fromScene);
+        }
     }
 
     triggerBlink(scene){
         const delay = Phaser.Math.Between(2000, 4000);
-        scene.time.delayedCall(delay, () => {
+        this.blinkTimer = scene.time.delayedCall(delay, () => {
         
         const doubleBlink = Phaser.Math.Between(1, 4) === 1;
 
@@ -69,7 +76,5 @@ export class Avatar extends Phaser.GameObjects.Container{
 
 
     }
-
-
 
 }
