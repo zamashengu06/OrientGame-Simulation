@@ -1,5 +1,6 @@
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
+import { EventBus } from '../EventBus';
 
 export class Preloader extends Scene
 {
@@ -36,7 +37,9 @@ export class Preloader extends Scene
         this.load.image('logo', 'logo.png');
         this.load.image('star', 'star.png');
 
-        this.load.atlas('avatar','avatar/Avatar_source.png', 'avatar/Avatar_source.json');
+        this.load.image('image', 'image.png');
+
+        this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
 
         //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');
@@ -47,25 +50,25 @@ export class Preloader extends Scene
         this.load.image('sciquest-load', 'gamelogo.svg');
         this.load.image('npc-hea', 'npc-Headers.png');
 
+        //sounds for the picking choices thingie
+        this.load.audio('correctAnswer', 'correctAnswer.wav');
+        this.load.audio('wrongAnswer', 'wrongAnswer.wav');
+
     }
 
     create ()
     {
 
-        //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
-        //  For example, you can define global animations here, so we can use them in other scenes.
+    
+        if (gameState.selectedLevel) {
+            this.scene.start('PredicamentScene');
 
-        // if PickingChoices sent us a destination (e.g Financial Aid) we'll route thru the campus map animation first
-        if (gameState.destination)
-        {
-            this.scene.start('CampusMap', {
-                from: 'SarahBaartmanHall',
-                to: gameState.destination,
-                nextScene: 'FinancialAidDialogue' // placeholder until the "arrived outside building" scene exists
+        } else {
+            EventBus.once('level-selected', (levelId) => {
+                gameState.selectedLevel = levelId;
+                this.scene.start('PredicamentScene');
             });
-        }
-        else {
-            this.scene.start('Game');
+            
         }
         
         
