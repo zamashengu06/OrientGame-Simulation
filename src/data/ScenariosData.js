@@ -36,22 +36,55 @@ export  const Scenarios = {
     
     // it need to follow the same fortmat as above please
     
-    careerServices: {      //zama
+    /*careerServices: {      //zama
         levelId: 1,
+        dialogueLines: [
+            "placeholder line 1",
+            "placeholder line 2"
+        ],
+        speechTimer: 5000,
+
+        choices: [
+            {id: 1, label: 'option A', correct: false},
+            {id: 2, label: 'career services}
+        ]
+
         
         
-    },
+    },*/
 
     disabilityServices: {     /// me ooo
         levelId: 2,
+        dialogueLines: [
+            "I need your help",
+            "Do you perhaps know where can i enquire about the disability services that uct offers"
+        ],
+        speechTimer: 5000,
+
+        choices: [
+            {id: 1, label: 'New LT', correct: false},
+            {id: 2, label: 'Steve Biko', correct: true},
+            {id: 3, label: 'Oppenheimer', correct: false},
+            {id: 4, label: 'Ghetto cafe', correct: false},
+
+        ],
+
+        onCorrect: {
+            destination: 'disabilityServices',
+            campusMap: {
+                from: 'FinancialAid',
+                to: 'DisabilityServices',
+                nextScene: 'DestinationDialogue'
+            }
+        }
         
 
     },
 
-    studentWellness: {      //Blessings
-        levelId: 2,   
+    //studentWellness: {      //Blessings
+        //levelId: 2,   
         
-    },
+    //},
 
 
 

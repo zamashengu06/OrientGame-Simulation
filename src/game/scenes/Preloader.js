@@ -1,6 +1,8 @@
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
+import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
+
 
 export class Preloader extends Scene
 {
@@ -38,7 +40,7 @@ export class Preloader extends Scene
         //this.load.image('star', 'star.png');
         this.load.image('campus-map', 'campus-map.webp');
         //this.load.image('avatar', 'avatar.png')
-        this.load.image('fa-background', 'fa-background.png');
+        //this.load.image('fa-background', 'fa-background.png');
         this.load.svg('gamelogo', 'gamelogo.svg');
         this.load.image('homepage-bg', 'homepage-background.png');
         this.load.image('image', 'image.png');
@@ -56,28 +58,46 @@ export class Preloader extends Scene
         this.load.image('campus-map', 'campus-map.webp');
         this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});
 
-        //moved in from financialAidDialogue.js
+
         this.load.image('fa-background', 'fa-background.png');
         this.load.image('sciquest-load', 'gamelogo.svg');
-        this.load.image('npc-head', 'npc-head.png');
+        this.load.image('sb-background', 'sb-background.png');
+        //this.load.image('npc-hea', 'npc-Headers.png');
 
         //sounds for the picking choices thingie
         this.load.audio('correctAnswer', 'correctAnswer.wav');
         this.load.audio('wrongAnswer', 'wrongAnswer.wav');
 
+        //sound for the game duration
+        this.load.audio('GameSound', 'GameSound.wav');
+
     }
 
     create ()
     {
+        //start the background music, looping forever, a bit quieter than sound effects
+        this.sound.add('GameSound', { loop: true, voluem: 0.4 }).play();
+        
+        const startLevel = (levelId) => {
 
+            const scenarioKeys = getAllScenarioKeysOrdered(levelId);
+            const firstScenarioId = scenarioKeys[0];
+
+            if(firstScenarioId) {
+                this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
+
+            } else {
+                console.warn('Preloader: no scenarios found for level ${levelId');
+            }
+        };
     
         if (gameState.selectedLevel) {
-            this.scene.start('PredicamentScene', { scenarioId: 'financialAid'});
+            startLevel(gameState.selectedLevel);
 
         } else {
             EventBus.once('level-selected', (levelId) => {
                 gameState.selectedLevel = levelId;
-                this.scene.start('PredicamentScene', { scenarioId: 'financialAid'});   //hardcorded for now till we i make all the other scenes
+                startLevel(levelId)
             });
             
         }

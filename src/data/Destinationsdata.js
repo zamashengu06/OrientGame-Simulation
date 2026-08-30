@@ -13,4 +13,11 @@ export const Destinations = {
     },
 
     //next destination goes here, use same format above please
+    DisabilityServices: {
+        backgroundKey: 'sb-background',
+        npcHeadKey: 'npc-head',
+        messages: [
+            "Quest complete! 🎉 You found Disability Services Office!"
+        ]
+    }
 };
