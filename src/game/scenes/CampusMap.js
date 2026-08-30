@@ -16,13 +16,13 @@ const MAP_IMAGE_HEIGHT = 672; // height of image map
 
 const LOCATIONS = {
     SarahBaartmanHall: { x:545, y:220, label: 'Sarah Baartman Hall' },
-    FinancialAid: { x:1151, y:379, label: 'Kramer Law (Financial Aid)'},
+    FinancialAid: { x:1151, y:379, label: 'Financial Aid'},
     PDHahn: { x: 602, y: 64, label:'PD Hahn'},
     SportsCentre: { x: 935, y: 165, label: 'Sports Centre' },
     Centlivres: {x: 309, y: 415, label: 'Centlivres'},
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
-    SteveBiko: {x: 539, y: 116, label: 'Steve Biko (Disability Services)'}
+    SteveBiko: {x: 539, y: 116, label: 'Disability Services'}
 
 
     // will add more buildings here as we build more scenrio scenes)
