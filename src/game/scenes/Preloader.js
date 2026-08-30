@@ -34,12 +34,23 @@ export class Preloader extends Scene
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
 
-        this.load.image('logo', 'logo.png');
-        this.load.image('star', 'star.png');
-
+        //this.load.image('logo', 'logo.png');
+        //this.load.image('star', 'star.png');
+        this.load.image('campus-map', 'campus-map.webp');
+        this.load.image('avatar', 'avatar.png')
+        this.load.image('fa-background', 'fa-background.png');
+        this.load.svg('gamelogo', 'gamelogo.svg');
+        this.load.image('homepage-bg', 'homepage-background.png');
         this.load.image('image', 'image.png');
+        this.load.image('npc-head', 'npc-head.png');
+        this.load.image('welcoming', 'Welcoming.png');
+        this.load.image('avatar-head', 'avatar-head.svg')
 
-        this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
+
+
+        //this.load.image('image', 'image.png');
+
+        // this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
 
         //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');

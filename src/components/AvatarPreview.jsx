@@ -21,9 +21,10 @@ export default function AvatarPreview({width = 280, height = 430, mode = 'body',
             height,
             parent: containerRef.current,
             transparent: true,
-            scene: [AvatarPreviewScene]
+            // scene: [AvatarPreviewScene]
         });
 
+        gameRef.current.scene.add('AvatarPreviewScene', AvatarPreviewScene, false);        
         gameRef.current.scene.start('AvatarPreviewScene', {mode, avatarScale, avatarOffsetY});
 
         //clean up this mini game instance when the component unmounnts,

@@ -5,6 +5,8 @@ standalone phaser canvas  that will be used by avatarPreview.jsx.
 
 import { Scene } from 'phaser';
 import { Avatar } from '../entities/Avatar.js';
+import { gameState } from '../gameState.js';
+import { EventBus } from '../EventBus.js';
 
 export class AvatarPreviewScene extends Scene {
     constructor() {
@@ -25,14 +27,17 @@ export class AvatarPreviewScene extends Scene {
     }
 
     create() {
-        this.avatar = new Avatar(this, this.scale.width /2, this.scale.height * this.avatarOffsetY, {
-            body: 'Body/body_idle_01.png',
-            hair: 'Hairstyle/Hairstyle_01.png',
-            top: 'Top/T-shirt_01.png',
-            bottom: 'Bottom/Grey skirt.png',
-            expression: 'Face/Smiling Face.png'
-        });
+        this.avatar = new Avatar(this, this.scale.width /2, this.scale.height * this.avatarOffsetY, 
+            gameState.avatarConfig ?? {
+                body: 'Body/BodyF_01.png',
+                hair: 'Hairstyle/Hairstyle_01.png',
+                top: 'Top/T-shirt_01.png',
+                bottom: 'Bottom/Bottom_02.png',
+                expression: 'Face/Smiling.png'
+            });
         //this.avatar.setScale(this.avatarScale);
+
+
         if (this.mode == 'face') {
             this.showFaceOnly();
         }else {
@@ -40,8 +45,21 @@ export class AvatarPreviewScene extends Scene {
             this.avatar.setScale(scale);
             this.avatar.setPosition(this.scale.width/2, this.scale.height*this.avatarOffsetY);
         }
-        
+
+         EventBus.on('avatar-preview-update', (partialConfig) => {
+            Object.entries(partialConfig).forEach(([layer, frameKey]) => {
+                if (layer === 'tint') {
+                    this.avatar.setTint(frameKey);
+                } else {
+                    this.avatar.setLayer(layer, frameKey);
+                }
+            });
+        });
+
+        EventBus.emit('current-scene-ready', this);
     }
+        
+    
 
     showFaceOnly() {
         // The preview is showing the avatar's head,

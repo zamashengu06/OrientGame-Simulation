@@ -9,6 +9,7 @@ import { EventBus } from './game/EventBus';      // Acts as a messaging system, 
 import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
 import { gameState } from './game/gameState';
+import AvatarCustomizationPage from './components/AvatarCustomizationPage';
 
 function App() {
     const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'levels ' | 'game'
@@ -16,6 +17,14 @@ function App() {
     const [selectedLevel, setSelectedLevel]= useState(null);  // storing the level the player chooses
     const [destination, setDestination] = useState(null); // which building the player picked in PickingChoices
     const phaserRef = useRef();
+    const[avatarConfig, setAvatarConfig] = useState({
+        body: 'Body/BodyF_01.png',
+        hair: 'Hair/Hairstyle_01.png',
+        top: 'Top/T-shirt_01.png',
+        bottom: 'Bottom/Bottom_02.png',
+        expression: 'Face/Smiling.png',
+        tint: 0xffffff,
+    })
 
     useEffect(() => {
         // Fired by GameOver.js when the player backs out to the menu
@@ -25,7 +34,7 @@ function App() {
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => setScreen('intro')} />}   
+            {screen === 'home' && <HomePage onPlay={() => setScreen('customize')} />}   
             {screen === 'intro' && (
                 <Intro
                    onIntroComplete={(name) => {   // what happens when intro is finished - the players name is set to the App
@@ -34,6 +43,18 @@ function App() {
                    }}
                 />
             )}
+
+            {screen === "customize" && (
+                <AvatarCustomizationPage
+                    initialConfig= {avatarConfig}
+                    onConfirm = {(finalConfig)=>{
+                        setAvatarConfig(finalConfig);
+                        gameState.avatarConfig = finalConfig;
+                        setScreen("intro");
+                    }}
+                />
+            )}
+
             {screen === 'levels' && (
                 <LevelsPage 
                 onSelectLevel = {(levelId)=>{
