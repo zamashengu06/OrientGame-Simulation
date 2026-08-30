@@ -34,3 +34,13 @@ export const skinTones =[
     0xc68642,
     0x8d5524,
 ];
+
+//just a fallback avatar look in case a scene tires to draw the avatar before gameState.avatarConfig has been set (security measures darlings)
+export const DEFAULT_AVATAR_CONFIG = {
+    body: 'Body/BodyF_01.png',
+    hair: 'Hairstyle/Hairstyle_01.png',
+    top:  'Top/T-shiirt_01.png',
+    bottom: 'Bottom/Bottom_02.png',
+    expression: 'Face/Smiling.png',
+    tint: 0xffffff,
+};
