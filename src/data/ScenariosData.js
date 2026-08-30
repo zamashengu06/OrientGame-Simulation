@@ -5,8 +5,8 @@ export  const Scenarios = {
     financialAid: {
         levelId: 1,
         dialogueLines: [
-            "I am so worried...i need your help",
-            "I  am in need of funding, where do i go to get assistance to any funding opportunities?"
+            "I'm really worried about funding my studies...I need your help.",
+            "Where can I go to find out about what funding opportunities are available to me at UCT?"
 
         ],
         speechTimer: 5000,
@@ -15,9 +15,9 @@ export  const Scenarios = {
         //choices
         choices: [
             {id: 1, label: 'UCT BANK', correct: false},
-            {id: 2, label: 'BackUpBuddy', correct: false},
+            {id: 2, label: 'BackABuddy', correct: false},
             {id: 3, label: 'Financial Aid', correct: true},
-            {id: 4, label: 'Pay n Connect', correct: false},
+            {id: 4, label: 'Pay N Connect', correct: false},
 
         ],
 
@@ -56,13 +56,13 @@ export  const Scenarios = {
     disabilityServices: {     /// me ooo
         levelId: 2,
         dialogueLines: [
-            "I need your help",
-            "Do you perhaps know where can i enquire about the disability services that uct offers"
+            "I could use some help!",
+            "Where can I find out more about the disability support services at UCT?"
         ],
         speechTimer: 5000,
 
         choices: [
-            {id: 1, label: 'New LT', correct: false},
+            {id: 1, label: 'NEW LT', correct: false},
             {id: 2, label: 'Steve Biko', correct: true},
             {id: 3, label: 'Oppenheimer', correct: false},
             {id: 4, label: 'Ghetto cafe', correct: false},
@@ -70,7 +70,7 @@ export  const Scenarios = {
         ],
 
         onCorrect: {
-            destination: 'disabilityServices',
+            destination: 'DisabilityServices',
             campusMap: {
                 from: 'FinancialAid',
                 to: 'DisabilityServices',
@@ -81,12 +81,32 @@ export  const Scenarios = {
 
     },
 
-    //studentWellness: {      //Blessings
-        //levelId: 2,   
-        
-    //},
+//     studentWellness: {
+//     levelId: 3,
+//     dialogueLines: [
+//         "I haven't been feeling like myself lately...",
+//         "Is there somewhere on campus I can go if I need to talk to someone, or just get checked out?"
+//     ],
+//     speechTimer: 5000,
 
+//     choices: [
+//         { id: 1, label: 'Campus Security', correct: false },
+//         { id: 2, label: 'IT Help Desk', correct: false },
+//         { id: 3, label: 'Student Wellness', correct: true },
+//         { id: 4, label: 'Sports Centre', correct: false },
+//     ],
 
+//     onCorrect: {
+//         destination: 'StudentWellness',
+//         campusMap: {
+//             from: 'SarahBaartmanHall',
+//             to: 'StudentWellness',
+//             nextScene: 'DestinationDialogue'
+//         }
+//     }
+// },
+
+    
 
 };
 

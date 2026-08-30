@@ -22,7 +22,7 @@ const LOCATIONS = {
     Centlivres: {x: 309, y: 415, label: 'Centlivres'},
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
-    SteveBiko: {x: 539, y: 116, label: 'Disability Services'}
+    DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
 
 
     // will add more buildings here as we build more scenrio scenes)
@@ -30,7 +30,8 @@ const LOCATIONS = {
 
 // decoy buildings that will showup alongside the real destination for a given trip
 const DECOYS_BY_ROUTE = {
-    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie'],
+    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie','DisabilityServices'],
+    'FinancialAid->DisabilityServices': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie',],
     
 }
 
@@ -45,7 +46,17 @@ const ROUTES = {
         { x: 937, y:474 }, // coming out the tunnel
         { x: 1024, y:427 }, // along the pathway pasing the white building
         { x: 1065, y:400 }, // nearing Kramer
-    ]
+    ],
+    'FinancialAid->DisabilityServices': [
+        { x: 1065, y:400 },
+        { x: 1024, y:427 },
+        { x: 937, y:474 },
+        { x: 868, y:433 },
+        { x: 728, y:378 },
+        { x: 763, y:321 },
+        { x: 615, y:251 },
+        { x: 545, y:220 },
+    ],
 }
 
 const TRAIL_DOT_COUNT = 22; // how many little dots make up the trail

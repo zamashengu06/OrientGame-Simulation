@@ -258,7 +258,7 @@ export class DestinationDialogue extends Scene
         btnBg.fillStyle(0xE3A857, 1);
         btnBg.fillRoundedRect(btnX - btnWidth / 2, btnY - btnHeight / 2, btnWidth, btnHeight, 10);
  
-        this.add.text(btnX, btnY, 'NEXT', {
+        this.add.text(btnX, btnY, 'NEXT MISSION', {
             fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E'
         }).setOrigin(0.5).setDepth(7);
  
