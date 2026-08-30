@@ -17,6 +17,8 @@ export class AvatarPreviewScene extends Scene {
         this.mode = data?.mode ?? 'body';  // body = whole character | face = zoomed headshot
         this.avatarScale = data?.avatarScale ?? null;  //only used in body mode
         this.avatarOffsetY = data?.avatarOffsetY ?? 0.5;
+        this.faceOffsetX = data?.faceOffsetX ?? 0; 
+        this.faceOffsetY = data?.faceOffsetX ?? 0;
     }
 
     preload()
@@ -81,8 +83,8 @@ export class AvatarPreviewScene extends Scene {
 
         //keep the avatar centered
         this.avatar.setPosition(
-            this.scale.width/2,
-            this.scale.height/2
+            this.scale.width/2 + this.faceOffsetX,
+            this.scale.height/2 + this.faceOffsetY
         );
     }
 }

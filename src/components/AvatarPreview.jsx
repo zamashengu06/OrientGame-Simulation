@@ -9,7 +9,7 @@ import  { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import { AvatarPreviewScene } from '../game/scenes/AvatarPreviewScene';
 
-export default function AvatarPreview({width = 280, height = 430, mode = 'body', avatarScale, avatarOffsetY })  {
+export default function AvatarPreview({width = 280, height = 430, mode = 'body', avatarScale, avatarOffsetY, faceOffsetX, faceOffsetY })  {
 
     const containerRef = useRef(null);
     const gameRef = useRef(null);
@@ -25,7 +25,7 @@ export default function AvatarPreview({width = 280, height = 430, mode = 'body',
         });
 
         gameRef.current.scene.add('AvatarPreviewScene', AvatarPreviewScene, false);        
-        gameRef.current.scene.start('AvatarPreviewScene', {mode, avatarScale, avatarOffsetY});
+        gameRef.current.scene.start('AvatarPreviewScene', {mode, avatarScale, avatarOffsetY, faceOffsetX, faceOffsetY});
 
         //clean up this mini game instance when the component unmounnts,
         //so switching screens does not leave it running in the background
