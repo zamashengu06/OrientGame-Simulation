@@ -27,4 +27,10 @@ export const AvatarOptions = {
         "Body/BodyM_01.png",
 
     ]
-}
+};
+
+export const skinTones =[
+    0xffdbac,
+    0xc68642,
+    0x8d5524,
+];

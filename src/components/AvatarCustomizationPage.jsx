@@ -1,4 +1,5 @@
 import { AvatarOptions } from "../data/avatarOptions";
+import { skinTones } from "../data/avatarOptions";
 import { EventBus } from "../game/EventBus";
 import React, {useState} from "react";
 import AvatarPreview from "./AvatarPreview";
@@ -24,9 +25,26 @@ function LayerPicker({ label, layerName, options, currentIndex, onChange }) {
     );
 }
 
+function TonePicker({ tones, currentIndex, onChange }) {
+    const cycle = (dir) => {
+        const newIndex = (currentIndex + dir + tones.length) % tones.length;
+        const tint = tones[newIndex];
+        onChange(newIndex, tint);
+        EventBus.emit('avatar-preview-update', { tint });
+    };
+
+    return (
+        <div className="picker-row">
+            <span>Skin tone</span>
+            <button className= "picker-row-button" onClick={() => cycle(-1)}>◀</button>
+            <button className= "picker-row-button" onClick={() => cycle(1)}>▶</button>
+        </div>
+    );
+}
+
 export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
     const [draftConfig, setDraftConfig] = useState(initialConfig);
-    const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0});
+    const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
 
     return (
         
@@ -53,7 +71,16 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
                         }}
                     />
                 ))}
-                <button className = "picker-row-button" onClick={() => onConfirm(draftConfig)}>Confirm</button>
+                <TonePicker
+                    tones={skinTones}
+                    currentIndex={indices.tint ?? 0}
+                    onChange={(idx, tint) => {
+                        setIndices(prev => ({ ...prev, tint: idx }));
+                        setDraftConfig(prev => ({ ...prev, tint }));
+                    }}
+                />
+
+                <button className = "picker-row-Cbutton" onClick={() => onConfirm(draftConfig)}>Confirm</button>
             </div>
         </div>
     );
