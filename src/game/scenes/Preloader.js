@@ -68,10 +68,17 @@ export class Preloader extends Scene
         this.load.audio('correctAnswer', 'correctAnswer.wav');
         this.load.audio('wrongAnswer', 'wrongAnswer.wav');
 
+        //sound for the game duration
+        this.load.audio('GameSound', 'GameSound.wav');
+
     }
 
     create ()
     {
+        //start the background music, looping forever, a bit quieter than sound effects
+
+        
+        this.sound.add('GameSound', { loop: true, voluem: 0.4 }).play();
         const startLevel = (levelId) => {
 
             const scenarioKeys = getAllScenarioKeysOrdered(levelId);
