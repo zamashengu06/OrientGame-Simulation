@@ -278,7 +278,7 @@ export class DestinationDialogue extends Scene
         hitZone.on('pointerover', () => btnBg.setAlpha(0.85));
         hitZone.on('pointerout', () => btnBg.setAlpha(1));
     }
-
+    
     // what will trigger the next scene (scenerio)
  
     goToNextScene ()
@@ -292,6 +292,21 @@ export class DestinationDialogue extends Scene
         }
         else {
             //last scene in the whole game
+            // cause no more scenerions available yet...
+            const text = this.add.text(
+                this.scale.width / 2,
+                this.scale.height / 2,
+                '✨ MISSIONS COMPLETE! ✨\n\nMore adventures coming soon!\n\nTo be continued...',
+            {
+                fontFamily: 'Arial',
+                fontSize: '24px',
+                color: '#F5EFE0',
+                align: 'center'
+            }
+        ).setOrigin(0.5);
+
+        text.setDepth(20);
+            
             console.log("no more scenarios");
             EventBus.emit('-all-scenarios-complete')
         }

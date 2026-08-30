@@ -20,9 +20,9 @@ export const Destinations = {
         backgroundKey: 'sb-background',
         npcHeadKey: 'npc-head',
         messages: [
-            "Quest complete! 🎉 You found the Disability Services Office!",
+            "Quest complete! 🎉 You found the Disability Services Office at Steve Biko Building!",
             "Your disability shouldn't be a barrier to your UCT journey. Disability Services can help put the right support and accomodations in place so you can focus on what matters — making the most of your time at UCT. 💙",
-            
+
         ]
     }
 };
