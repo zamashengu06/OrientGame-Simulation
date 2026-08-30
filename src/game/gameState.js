@@ -8,4 +8,5 @@
 export const gameState = {
     selectedLevel: null,
     destination: null,  // // which building the player is headed to, e.g. 'FinancialAid'
+    avatarConfig: null,
 }
