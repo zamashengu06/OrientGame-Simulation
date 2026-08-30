@@ -39,7 +39,7 @@ export const skinTones =[
 export const DEFAULT_AVATAR_CONFIG = {
     body: 'Body/BodyF_01.png',
     hair: 'Hairstyle/Hairstyle_01.png',
-    top:  'Top/T-shiirt_01.png',
+    top:  'Top/T-shirt_01.png',
     bottom: 'Bottom/Bottom_02.png',
     expression: 'Face/Smiling.png',
     tint: 0xffffff,

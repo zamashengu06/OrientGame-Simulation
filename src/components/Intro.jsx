@@ -64,7 +64,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
 
                  <div className="intro-bubble">   {/*creates the speech bubble container - css will control what its going to look like*/}
                     <p>
-                        Hey, my  name is <strong>{name}</strong>, and this my first day at UCT! I am so nervous yet so excited. I want to navigate UCT and i need your help. Ready to embark on this journey together?
+                        Hey, my  name is <strong>{name}</strong>, and this my first day at UCT! I am so nervous yet so excited. I want to navigate UCT and I need your help. Ready to embark on this journey together?
                     </p>
                     <button className="intro-btn" onClick={confirmation}>   {/*creating another confirming button- after player clicks the button, we are now finished with the introduction.*/}
                         Yes, let's go!
