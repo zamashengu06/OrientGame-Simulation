@@ -44,6 +44,28 @@ export  const Scenarios = {
 
     disabilityServices: {     /// me ooo
         levelId: 2,
+        dialogueLines: [
+            "I need your help",
+            "Do you perhaps know where can i enquire about the disability services that uct offers"
+        ],
+        speechTimer: 5000,
+
+        choices: [
+            {id: 1, label: 'New LT', correct: false},
+            {id: 2, label: 'Steve Biko', correct: false},
+            {id: 3, label: 'Oppenheimer', correct: false},
+            {id: 4, label: 'Ghetto cafe', correct: false},
+
+        ],
+
+        onCorrect: {
+            destination: 'disabilityServices',
+            campusMap: {
+                from: 'careerServices',
+                to: 'disabilityServices',
+                nextScene: 'DestinationDialogue'
+            }
+        }
         
 
     },
