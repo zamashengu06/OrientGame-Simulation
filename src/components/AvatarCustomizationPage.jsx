@@ -1,0 +1,87 @@
+import { AvatarOptions } from "../data/avatarOptions";
+import { skinTones } from "../data/avatarOptions";
+import { EventBus } from "../game/EventBus";
+import React, {useState} from "react";
+import AvatarPreview from "./AvatarPreview";
+import "./Intro.css";
+import "./avatarCustomizationPage.css";
+
+
+//change between the different layers so that you can chnage them separately
+function LayerPicker({ label, layerName, options, currentIndex, onChange }) {
+    const cycle = (direction) => {
+        const newIndex = (currentIndex + direction + options.length) % options.length;
+        const frameKey = options[newIndex];
+        onChange(layerName, newIndex, frameKey);
+        EventBus.emit('avatar-preview-update', { [layerName]: frameKey });
+    };
+
+    return (
+        <div className="picker-row">
+            <span>{label}</span>  {/*the title of what we are changing*/}
+            <button className = "picker-row-button" onClick={() => cycle(-1)}>◀</button>
+            <button className = "picker-row-button" onClick={() => cycle(1)}>▶</button>
+        </div>
+    );
+}
+
+function TonePicker({ tones, currentIndex, onChange }) {
+    const cycle = (dir) => {
+        const newIndex = (currentIndex + dir + tones.length) % tones.length;
+        const tint = tones[newIndex];
+        onChange(newIndex, tint);
+        EventBus.emit('avatar-preview-update', { tint });
+    };
+
+    return (
+        <div className="picker-row">
+            <span>Skin tone</span>
+            <button className= "picker-row-button" onClick={() => cycle(-1)}>◀</button>
+            <button className= "picker-row-button" onClick={() => cycle(1)}>▶</button>
+        </div>
+    );
+}
+
+export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
+    const [draftConfig, setDraftConfig] = useState(initialConfig);
+    const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
+
+    return (
+        
+        <div className="customization-page">                 
+
+            <div className="preview-panel">                   
+                <div className="preview-frame"> 
+                    <h2 className = ".preview-frame-title">Style your Avatar</h2>          
+                    <AvatarPreview mode="body" />                 
+                </div>
+            </div>
+
+            <div className="picker-panel">                       
+                {Object.entries(AvatarOptions).map(([layerName, options]) => (
+                    <LayerPicker
+                        key={layerName}
+                        label={layerName}
+                        layerName={layerName}
+                        options={options}
+                        currentIndex={indices[layerName]}
+                        onChange={(layer, idx, frameKey) => {
+                            setIndices(prev => ({ ...prev, [layer]: idx }));
+                            setDraftConfig(prev => ({ ...prev, [layer]: frameKey }));
+                        }}
+                    />
+                ))}
+                <TonePicker
+                    tones={skinTones}
+                    currentIndex={indices.tint ?? 0}
+                    onChange={(idx, tint) => {
+                        setIndices(prev => ({ ...prev, tint: idx }));
+                        setDraftConfig(prev => ({ ...prev, tint }));
+                    }}
+                />
+
+                <button className = "picker-row-Cbutton" onClick={() => onConfirm(draftConfig)}>Confirm</button>
+            </div>
+        </div>
+    );
+}

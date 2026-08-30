@@ -48,9 +48,9 @@ export class Preloader extends Scene
 
 
 
-        this.load.image('image', 'image.png');
+        //this.load.image('image', 'image.png');
 
-        this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
+        // this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
 
         //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');
