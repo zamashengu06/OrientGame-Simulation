@@ -38,7 +38,7 @@ export class Preloader extends Scene
         //this.load.image('star', 'star.png');
         this.load.image('campus-map', 'campus-map.webp');
         //this.load.image('avatar', 'avatar.png')
-        this.load.image('fa-background', 'fa-background.png');
+        //this.load.image('fa-background', 'fa-background.png');
         this.load.svg('gamelogo', 'gamelogo.svg');
         this.load.image('homepage-bg', 'homepage-background.png');
         this.load.image('image', 'image.png');
@@ -56,9 +56,10 @@ export class Preloader extends Scene
         this.load.image('campus-map', 'campus-map.webp');
         this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});
 
-        //moved in from financialAidDialogue.js
+
         this.load.image('fa-background', 'fa-background.png');
         this.load.image('sciquest-load', 'gamelogo.svg');
+        this.load.image('sb-background', 'sb-background.png');
         //this.load.image('npc-hea', 'npc-Headers.png');
 
         //sounds for the picking choices thingie
