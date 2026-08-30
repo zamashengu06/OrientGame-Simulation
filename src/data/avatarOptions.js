@@ -31,6 +31,9 @@ export const AvatarOptions = {
 
 export const skinTones =[
     0xffdbac,
-    0xc68642,
-    0x8d5524,
+    0xeeae7e, 
+    0xae7242, 
+    0x8d5524, 
+    0x6b4226, 
+    0x4a2c17, 
 ];

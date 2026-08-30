@@ -79,7 +79,7 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
                         setDraftConfig(prev => ({ ...prev, tint }));
                     }}
                 />
-
+                {/**submit the final configuration of the avatar */}
                 <button className = "picker-row-Cbutton" onClick={() => onConfirm(draftConfig)}>Confirm</button>
             </div>
         </div>

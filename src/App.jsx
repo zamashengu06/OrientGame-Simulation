@@ -47,6 +47,8 @@ function App() {
             {screen === "customize" && (
                 <AvatarCustomizationPage
                     initialConfig= {avatarConfig}
+                    /*Once the user submits their inal coniguration, we set the avatar config to 
+                     match what the user chose, update the game state to hav the new avatar config*/
                     onConfirm = {(finalConfig)=>{
                         setAvatarConfig(finalConfig);
                         gameState.avatarConfig = finalConfig;
