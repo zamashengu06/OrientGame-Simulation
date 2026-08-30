@@ -4,7 +4,7 @@ import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import Phaser from 'phaser';
 import { Preloader } from './scenes/Preloader';
-import { FinancialAidDialogue } from './scenes/FinancialAidDialogue';
+import { DestinationDialogue } from './scenes/Destinationdialogue';
 import { CampusMap } from './scenes/CampusMap'; // we added a new scene Campus Map  
 import {Avatar} from './entities/Avatar';
 import '../components/LevelsPage.css';
@@ -31,7 +31,7 @@ const config = {
         GameOver,
         PredicamentScene,
         PickingChoicesScene,
-        FinancialAidDialogue,
+        DestinationDialogue,
         CampusMap,
     ],
     entities:[Avatar]
