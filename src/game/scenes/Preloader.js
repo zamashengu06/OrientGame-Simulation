@@ -1,6 +1,8 @@
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
+import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
+
 
 export class Preloader extends Scene
 {
@@ -70,15 +72,26 @@ export class Preloader extends Scene
 
     create ()
     {
+        const startLevel = (levelId) => {
 
+            const scenarioKeys = getAllScenarioKeysOrdered(levelId);
+            const firstScenarioId = scenarioKeys[0];
+
+            if(firstScenarioId) {
+                this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
+
+            } else {
+                console.warn('Preloader: no scenarios found for level ${levelId');
+            }
+        };
     
         if (gameState.selectedLevel) {
-            this.scene.start('PredicamentScene', { scenarioId: 'financialAid'});
+            startLevel(gameState.selectedLevel);
 
         } else {
             EventBus.once('level-selected', (levelId) => {
                 gameState.selectedLevel = levelId;
-                this.scene.start('PredicamentScene', { scenarioId: 'financialAid'});   //hardcorded for now till we i make all the other scenes
+                startLevel(levelId)
             });
             
         }
