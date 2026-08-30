@@ -1,21 +1,16 @@
-/*these scene asks the player a question and gives them multiple choices*/
+/*these scene asks the player a question and gives them multiple choices
+
+This class is now generic: choices, the question, and what hppens on the correct answer
+all come from ScenarioData.js using  scenario ID
+
+*/
 
 import {Scene} from 'phaser';
 import {gameState} from '../gameState';
 import { Avatar } from '../entities/Avatar.js';
+import { Scenarios } from '../../data/ScenariosData.js';
+import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
-
-/*These are all the choices the player can select. each choice has: 
-- an id to identify it
-- a label
-- correct: which tells us whether the answer is right or wrong*/
-const CHOICES = [
-    {id: 1, label: 'UCT BANK', correct: false},
-    {id: 2, label: 'BackUpBuddy', correct: false},
-    {id: 3, label: 'Financial aid', correct: true},
-    {id: 4, label: 'Pay n Connect', correct: false},
-    
-];
 
 /*This creates a Picking Choices scene which is responsible for
 showing the question and answer choices.*/
@@ -26,9 +21,13 @@ export class PickingChoicesScene extends Scene {
         super('PickingChoicesScene');
     }
     
-    /* this receives information from the previous scene - the question*/
+    /* this receives information from the previous scene */
     init(data) {
-        this.questionText = data.question || '';
+        this.scenarioId = data.scenarioId;
+        this.scenario = Scenarios[this.scenarioId];
+
+        //the question shown at the top is just the last line the avatar said
+        this.questionText = this.scenario?.dialogueLines?.slice(-1)[0] || '';
     }
     
     create() {
@@ -43,14 +42,16 @@ export class PickingChoicesScene extends Scene {
         }
 
         //avatar is created and placed near the bottom centre
-        this.avatar = new Avatar(this, this.scale.width / 2, this.scale.height * 0.75, {
-            body: 'Body/body_idle_01.png',
-            hair: 'Hairstyle/Hairstyle_01.png',
-            top: 'Top/T-shirt_01.png',
-            bottom: 'Bottom/Grey skirt.png',
-            expression: 'Face/Smiling Face.png'
-        });
+        this.avatar = new Avatar(
+            this,
+            this.scale.width / 2, 
+            this.scale.height * 0.75, 
+            gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
+        );
         this.avatar.setScale(0.35);   // how big/small the avatar looks on screen
+        if (gameState.avatarConfig?.tint) {
+            this.avatar.setTint(gameState.avatarConfig.tint);
+        }
 
         //question bubble pinned near the top, spanning most of the width
         if (this.questionText) {
@@ -68,10 +69,10 @@ export class PickingChoicesScene extends Scene {
 
         /* Go through every choice in the choices array 
         and create a button for each one*/
-        CHOICES.forEach((choices,i)  => {
+        this.scenario.choices.forEach((choices,i)  => {
             const y = startY + i  * 70;                              // the vetical position of each button
             const btnBg = this.add.rectangle(choiceX, y, 260, 50, 0x202A7A).setStrokeStyle(2, 0xE3A857);   // create the rectangular background of the button
-            const btnText = this.add.text(choiceX, y, choices.label, {                            // add the choice's label as text in the middle of the buttton
+            this.add.text(choiceX, y, choices.label, {                            // add the choice's label as text in the middle of the buttton
                 fontFamily: 'Arial', fontSize: 20, color: '#FFFDf5' 
             }).setOrigin(0.5);
 
@@ -101,14 +102,18 @@ export class PickingChoicesScene extends Scene {
         if(choice.correct) {
             btnBg.setStrokeStyle(3, 0x4F6B4A);
             this.correctAnswerSound.play();
-            gameState.destination = 'FinancialAid';
+
+            //mark this scenario as done - this is what levels page checks to decide whether the next level should unlock
+            if(!gameState.completedScenarios.includes(this.scenarioId)) {
+                gameState.completedScenarios.push(this.scenarioID);
+            }
+
+            const { destination, campusMap } = this.scenario.onCorrect;
+            gameState.destination = destination;
 
             this.time.delayedCall(1000, () => {
-                this.scene.start('CampusMap', {
-                    from: 'SarahBaartmanHall',
-                    to: 'FinancialAid',
-                    nextScene: 'FinancialAidDialogue'
-                });
+                //scenarioId rides along so destination dialogue knows what comes next
+                this.scene.start('CampusMap', {...campusMap, scenarioId: this.scenarioId });
             });
         } else {
             btnBg.setStrokeStyle(3, 0xE2aB4A);

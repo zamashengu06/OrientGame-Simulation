@@ -1,19 +1,34 @@
 /*This class creates a short stroy scene where an avatar explains their problem to the player
-, then automatically takes the player to the next scene to choose what to do*/
+, then automatically takes the player to the next scene to choose what to do
+
+This class is now generic: deals with any predicment scene
+By passing in the scenario ID and it looks every up every infomation
+it needs about the scene in ScenarioData.js
+*/
+
 
 import {EventBus} from '../EventBus';
 import {Scene} from "phaser";
 import { Avatar } from '../entities/Avatar.js';
+import { Scenarios } from '../../data/ScenariosData.js';
+import { gameState } from '../gameState.js';
+import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
-const first_Line = "I'm so worried...i need your help";
-const second_Line = "I am in need of funding.. where do i got to get assistance to any funding opportunites here at UCT?";
-const speech_Timer = 5000;
 
 export class PredicamentScene extends Scene 
 {
     constructor()  // is a function that runs when the scene is created 
     {
         super('PredicamentScene');  //parent class
+    }
+
+    init(data) {
+        this.scenarioId = data.scenarioId;
+        this.scenario = Scenarios[this.scenarioId];
+
+        if (!this.scenario) {
+            console.warn('PredicamentScene: no scenario founf for id "${this.scenarioId}"')
+        }
     }
 
     create() {
@@ -27,37 +42,50 @@ export class PredicamentScene extends Scene
         }
 
         //avatar sits on the left side, leaving room for the speech bubble on the right
-        this.avatar = new Avatar(this, this.scale.width * 0.22, this.scale.height * 0.72, {
-            body: 'Body/BodyF_01.png',
-            hair: 'Hairstyle/Hairstyle_01.png',
-            top: 'Top/T-shirt_01.png',
-            bottom: 'Bottom/Bottom_02.png',
-            expression: 'Face/Smiling.png'
-        });
+        this.avatar = new Avatar(
+            this,
+            this.scale.width * 0.22,
+            this.scale.height * 0.72,
+            gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
+        );
+
         this.avatar.setScale(0.35);
+        if(gameState.avatarConfig?.tint) {
+            this.avatar.setTint(gameState.avatarConfig.tint);
+        }
 
         const bubbleWidth = this.scale.width * 0.55;
         const bubbleHeight = 140;
         const bubbleX = this.scale.width * 0.38;
         const bubbleY = this.scale.height - 250;
+
+        const lines = this.scenario.dialogueLines;
         
         // create a speech bubble here, at this size, and put this text inside
         const { bubble, bubbleText } = this.createSpeechBubble(
-            bubbleX, bubbleY, bubbleWidth, bubbleHeight, first_Line
+            bubbleX, bubbleY, bubbleWidth, bubbleHeight, lines[0]
         );
         this.bubble = bubble;
         this.bubbleText = bubbleText;
 
-
-        this.time.delayedCall(speech_Timer, () => {
-            this.bubbleText.setText(second_Line);
-
-            this.time.delayedCall(speech_Timer, () => {
-                this.scene.start('PickingChoicesScene', {question: second_Line});
-            });
-        });
+        //the dialogue
+        this.playDialogueLine(1, lines);
 
         EventBus.emit('current-scene-ready', this);
+
+    }
+
+    playDialogueLine(index, lines) {
+        if (index >= lines.length) {
+            //done tlking - pass the same scenrio id along
+            this.scene.start('PickingChoicesScene', { scenarioId: this.scenarioId });
+            return;
+        }
+
+        this.time.delayedCall(this.scenario.speechTimer, () => {
+            this.bubbleText.setText(lines[index]);
+            this.playDialogueLine(index + 1, lines);
+        });
     }
     // this function creates the speech bubble
     createSpeechBubble(x, y, width, height, text) {

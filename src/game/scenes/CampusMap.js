@@ -445,7 +445,7 @@ export class CampusMap extends Scene {
         if (this.nextScene && this.scene.manager.keys[this.nextScene])
         {
             this.time.delayedCall(1000, () => {
-                this.scene.start(this.nextScene);
+                this.scene.start(this.nextScene, { scenarioId: this.scenarioId });   // changed here
             });
         }
         else if (this.nextScene)

@@ -19,7 +19,7 @@ function App() {
     const phaserRef = useRef();
     const[avatarConfig, setAvatarConfig] = useState({
         body: 'Body/BodyF_01.png',
-        hair: 'Hair/Hairstyle_01.png',
+        hair: 'Hairstyle/Hairstyle_01.png',
         top: 'Top/T-shirt_01.png',
         bottom: 'Bottom/Bottom_02.png',
         expression: 'Face/Smiling.png',
@@ -62,6 +62,7 @@ function App() {
                 onSelectLevel = {(levelId)=>{
                     setSelectedLevel(levelId);
                     gameState.selectedLevel = levelId;
+                    EventBus.emit('level-selected', levelId); 
                     setScreen('game');}
                 }
                 /> 
