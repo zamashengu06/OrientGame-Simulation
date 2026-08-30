@@ -1,32 +1,30 @@
 import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
-
+import { gameState } from '../gameState';
+import { Destinations } from '../../data/Destinationsdata'
+import { getNextScenarioId } from '../../data/ScenariosData.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
 // this.scene.start('FinancialAidDialogue', {
 //    nextScene: 'NextScenarioSceneKey'   // whatever scene comes after this one
 //  });
 
-// DIAGLOGUE words
-const MESSAGES = [
-    "Quest complete! 🎉 You found Financial Aid!",
-    "If funding is your concern, you have options. UCT Financial Aid can help you explore bursaries and loans, NSFAS, scholarships and GAP Funding.",
-    "And here's the most important tip: don't wait until you're stuck. Check the requirements, apply before deadlines, and reach out for guidance if you're unsure.",
-    "Knowing where to find help is the first step — now you know!",
-];
+
 
 const TYPING_SPEED_MS = 28; // lower = faster tying, higher = slower
 
-export class FinancialAidDialogue extends Scene 
+export class DestinationDialogue extends Scene 
 {
     constructor()
     {
-        super('FinancialAidDialogue');
+        super('DestinationDialogue');
     }
 
     init (data)
-    {
-        this.nextScene = data?.nextScene ?? null;
+    {   // Which scenario just finished: this tells us what comes next
+        this.scenarioId = data?.scenarioId ?? null;
+        this.destinationId = gameState.destination;
+        this.destination = Destinations[this.destinationId];
     }
 
     
@@ -43,14 +41,15 @@ export class FinancialAidDialogue extends Scene
     // we fills the ENTIRE screen with the building background
     drawBackground ()
     {
-        if (!this.textures.exists('fa-background'))
+        const bgKey = this.destination?.backgroundKey;
+        if (!bgKey || !this.textures.exists(bgKey))
         {
-            console.warn('FinancialAidDialogue: "fa-background" not found yet — using a plain colour instead.');
+            console.warn('not found yet — using a plain colour instead.');
             this.cameras.main.setBackgroundColor(0x10175E);
             return;
         }
  
-        const bg = this.add.image(this.scale.width / 2, this.scale.height / 2, 'fa-background');
+        const bg = this.add.image(this.scale.width / 2, this.scale.height / 2, bgKey);
         const coverScale = Math.max(this.scale.width / bg.width, this.scale.height / bg.height);
         bg.setScale(coverScale); // image's default origin (0.5, 0.5) keeps this centered automatically
     }
@@ -112,16 +111,18 @@ export class FinancialAidDialogue extends Scene
         frame.fillCircle(portraitCenterX, portraitCenterY, portraitRadius);
         frame.lineStyle(3, 0xE3A857, 1);
         frame.strokeCircle(portraitCenterX, portraitCenterY, portraitRadius);
+
+        const npcHkeadKey = this.destination?.npcHeadKey;
  
-        if (this.textures.exists('npc-head'))
+        if (npcHkeadKey && this.textures.exists(npcHkeadKey))
         {
-            const portrait = this.add.image(portraitCenterX, portraitCenterY, 'npc-head');
+            const portrait = this.add.image(portraitCenterX, portraitCenterY, npcHkeadKey);
             portrait.setDisplaySize(portraitRadius * 2 - 8, portraitRadius * 2 - 8);
             portrait.setDepth(5);
         }
         else
         {
-            console.log('FinancialAidDialogue: no "npc-head" asset found yet — showing a placeholder.');
+            console.log('no "npc-head" asset found yet — showing a placeholder.');
             this.add.text(portraitCenterX, portraitCenterY, '?', {
                 fontFamily: 'Arial', fontSize: 48, fontStyle: 'bold', color: '#F5EFE0'
             }).setOrigin(0.5).setDepth(5);
@@ -135,9 +136,12 @@ export class FinancialAidDialogue extends Scene
     // the TYPE WRITER LIKE feature:
     startDialogue ()
     {
+        this.messages = this.destination.messages;
         this.messageIndex = 0;
         this.isTyping = false;
         this.dialogueFinished = false;
+
+
  
         const textX = this.portraitRightEdge + 20;
         const textY = this.boxBounds.y + 34;
@@ -170,7 +174,7 @@ export class FinancialAidDialogue extends Scene
         // typing) or moving on to the next line (if it's done typing).
         this.input.on('pointerdown', () => this.handleAdvance());
  
-        this.typeMessage(MESSAGES[this.messageIndex]);
+        this.typeMessage(this.messages[this.messageIndex]);
     }
 
     // this is how every character is revealed at a time 
@@ -204,7 +208,7 @@ export class FinancialAidDialogue extends Scene
     // once the dialogue text is finished we show the NEXT BUTTON
     onMessageFullyShown ()
     {
-        const isLastMessage = this.messageIndex === MESSAGES.length - 1;
+        const isLastMessage = this.messageIndex === this.messages.length - 1;
         if (isLastMessage)
         {
             this.showNextButton();
@@ -224,17 +228,17 @@ export class FinancialAidDialogue extends Scene
         {
             // Skip straight to the full line instead of waiting it out
             this.typeTimer.remove();
-            this.dialogueText.setText(MESSAGES[this.messageIndex]);
+            this.dialogueText.setText(this.messages[this.messageIndex]);
             this.isTyping = false;
             this.onMessageFullyShown();
             return;
         }
  
         // Current line is fully shown and it's not the last one — move on
-        if (this.messageIndex < MESSAGES.length - 1)
+        if (this.messageIndex < this.messages.length - 1)
         {
             this.messageIndex++;
-            this.typeMessage(MESSAGES[this.messageIndex]);
+            this.typeMessage(this.messages[this.messageIndex]);
         }
     }
 
@@ -279,17 +283,17 @@ export class FinancialAidDialogue extends Scene
  
     goToNextScene ()
     {
-        if (this.nextScene && this.scene.manager.keys[this.nextScene])
-        {
-            this.scene.start(this.nextScene);
+        const nextScenarioId = getNextScenarioId(this.scenarioId);
+
+        if(nextScenarioId) {
+
+            this.scene.start('PredicamentScene', {scenarioId: nextScenarioId });
+
         }
-        else if (this.nextScene)
-        {
-            console.warn(`FinancialAidDialogue: nextScene "${this.nextScene}" isn't registered in main.js yet — staying here for now.`);
-        }
-        else
-        {
-            console.log('FinancialAidDialogue: no nextScene was provided — nothing to advance to yet.');
+        else {
+            //last scene in the whole game
+            console.log("no more scenarios");
+            EventBus.emit('-all-scenarios-complete')
         }
     }
 
