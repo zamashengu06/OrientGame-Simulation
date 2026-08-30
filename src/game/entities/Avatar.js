@@ -11,6 +11,9 @@ export class Avatar extends Phaser.GameObjects.Container{
         this.bottom = scene.add.sprite(0,0, 'avatar', config.bottom);
         this.expression = scene.add.sprite(0,0, 'avatar', config.expression);
         
+        if (config.tint !== undefined) {          
+            this.setTint(config.tint);
+        }
         if (!(scene.anims.exists('blink'))){
             scene.anims.create({
                 key: 'blink', frames: scene.anims.generateFrameNames('avatar', {
