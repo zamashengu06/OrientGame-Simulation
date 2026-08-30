@@ -58,7 +58,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
             {step === "confirm" && (   // only show wen the current step is confirm
                 <div className="intro-dialogue-wrap">   {/*container holding the avatar and speech bubble*/}
                  <div className="intro-avatar-circle intro-avatar-corner">     {/*avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
-                    <AvatarPreview width={90} height={90} mode="face" />     {/*placing the avatar image inside the container*/}
+                    <AvatarPreview width={90} height={90} mode="face" faceOffsetX={10} faceOffsetY={90} />     {/*placing the avatar image inside the container*/}
                  </div>
                  
 
