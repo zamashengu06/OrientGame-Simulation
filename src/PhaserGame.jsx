@@ -61,7 +61,7 @@ export const PhaserGame = forwardRef(function PhaserGame ({ currentActiveScene, 
             EventBus.emit('begin-game', level={selectedLevel, destination});
         }
     }, [selectedLevel, destination]);
-
+    //seems like i need to add a avatar-preview-container here
     return (
         <div id="game-container"
             style={{
