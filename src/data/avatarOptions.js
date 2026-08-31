@@ -1,7 +1,7 @@
 export const AvatarOptions = {
     hair:[
         "Hairstyle/Hairstyle_01.png",
-        "Hairstyle/Hairstyle_02.png",
+        //"Hairstyle/Hairstyle_02.png",
         "Hairstyle/Hairstyle_03.png",
         "Hairstyle/Hairstyle_04.png",
 
