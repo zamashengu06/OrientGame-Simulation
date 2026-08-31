@@ -39,7 +39,7 @@ export default function intro({ onIntroComplete }) { //this controls which of th
 
             {step === "name" && (   // condition rending  - only show when step equals name
                 <form className="intro-card" onSubmit={userName}>  {/*when the user submits this form(intro-card), run the userName function*/}
-                    <h2 className="intro-card-title">What is your name?</h2>    {/*displays the question prompting them to enter the name- intro-card-title controls how that text is gonna look*/}
+                    <h2 className="intro-card-title">Name your avatar</h2>    {/*displays the question prompting them to enter the name- intro-card-title controls how that text is gonna look*/}
                     <input  // the input box where the player types their name.
                        className="Intro-input"
                        type="text"
