@@ -35,9 +35,6 @@ export class Preloader extends Scene
     {
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
-
-        //this.load.image('logo', 'logo.png');
-        //this.load.image('star', 'star.png');
         this.load.image('campus-map', 'campus-map.webp');
         //this.load.image('avatar', 'avatar.png')
         //this.load.image('fa-background', 'fa-background.png');
@@ -48,12 +45,8 @@ export class Preloader extends Scene
         this.load.image('welcoming', 'Welcoming.png');
         //this.load.image('avatar-head', 'avatar-head.svg')
 
-
-
-        //this.load.image('image', 'image.png');
-
         this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
-
+        
         //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');
         this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});

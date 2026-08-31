@@ -36,7 +36,7 @@
     text-align: center;
     color: #10175E;
     width: 245px;
-    height: 500px;
+    height: 400px;
 }
 
 .preview-frame-title{
@@ -99,4 +99,25 @@
 
 .picker-row-Cbutton:hover {
     transform: translateY(-2px);
+}
+
+.sex-picker-row button {
+   background: #F5EFE0;
+    color: #10175E;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.sex-picker-row button {
+    transform: translateY(-2px);
+}
+.sex-picker-row button.selected {
+    background: #10175E;
+    color: white;
+    
 }

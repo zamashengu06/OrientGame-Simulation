@@ -22,25 +22,11 @@ export const AvatarOptions = {
         "Bottom/Bottom_04.png",
     ],
 
-    body: [
-        "Body/BodyF_01.png",
-        "Body/BodyM_01.png",
-
-    ]
 };
 
 export const skinTones =[
-    0xffdbac,
-    0xc68642,
-    0x8d5524,
+    0xffdbac, 
+    0xae7242, 
+    0x6b4226, 
+    0x4a2c17, 
 ];
-
-//just a fallback avatar look in case a scene tires to draw the avatar before gameState.avatarConfig has been set (security measures darlings)
-export const DEFAULT_AVATAR_CONFIG = {
-    body: 'Body/BodyF_01.png',
-    hair: 'Hairstyle/Hairstyle_01.png',
-    top:  'Top/T-shirt_01.png',
-    bottom: 'Bottom/Bottom_02.png',
-    expression: 'Face/Smiling.png',
-    tint: 0xffffff,
-};

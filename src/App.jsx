@@ -21,10 +21,15 @@ function App() {
         body: 'Body/BodyF_01.png',
         hair: 'Hairstyle/Hairstyle_01.png',
         top: 'Top/T-shirt_01.png',
-        bottom: 'Bottom/Bottom_02.png',
+        bottom: 'Bottom/Bottom_01.png',
         expression: 'Face/Smiling.png',
         tint: 0xffffff,
+        sex: 'F',
+        eyes: 'Face/Blinking_Eyes0000.png'
     })
+
+    fetch('/assets/avatar/Avatar_source.json');
+    fetch('/assets/avatar/Avatar_source.png');
 
     useEffect(() => {
         // Fired by GameOver.js when the player backs out to the menu
