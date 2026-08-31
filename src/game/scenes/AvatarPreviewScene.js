@@ -32,8 +32,10 @@ export class AvatarPreviewScene extends Scene {
                 body: 'Body/BodyF_01.png',
                 hair: 'Hairstyle/Hairstyle_01.png',
                 top: 'Top/T-shirt_01.png',
-                bottom: 'Bottom/Bottom_02.png',
-                expression: 'Face/Smiling.png'
+                bottom: 'Bottom/Bottom_01.png',
+                expression: 'Face/Smiling.png',
+                eyes:"Face/Blinking_Eyes0000.png" ,
+                sex:'F'
             });
         //this.avatar.setScale(this.avatarScale);
 
@@ -43,23 +45,28 @@ export class AvatarPreviewScene extends Scene {
         }else {
             const scale = this.avatarScale ?? 0.2;
             this.avatar.setScale(scale);
-            this.avatar.setPosition(this.scale.width/2, this.scale.height*this.avatarOffsetY);
+            this.avatar.setPosition(this.scale.width/2, 300*this.avatarOffsetY);
         }
-
-         EventBus.on('avatar-preview-update', (partialConfig) => {
-            Object.entries(partialConfig).forEach(([layer, frameKey]) => {
-                if (layer === 'tint') {
-                    this.avatar.setTint(frameKey);
-                } else {
-                    this.avatar.setLayer(layer, frameKey);
-                }
-            });
-        });
+        EventBus.removeListener('avatar-preview-update');
+        EventBus.on('avatar-preview-update', this.managePreviewUpdate, this);
 
         EventBus.emit('current-scene-ready', this);
     }
         
-    
+    managePreviewUpdate(partialConfig){
+        Object.entries(partialConfig).forEach(([layer, frameKey]) => {
+                if (layer === 'tint') {
+                    this.avatar.setTint(frameKey);
+                } 
+                else if(layer === 'sex'){
+                        this.avatar.setSex(this,frameKey);
+                }
+                else {
+                    this.avatar.setLayer(layer, frameKey);
+                }
+            });
+        
+    }
 
     showFaceOnly() {
         // The preview is showing the avatar's head,

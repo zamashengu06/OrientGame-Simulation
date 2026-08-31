@@ -42,6 +42,23 @@ function TonePicker({ tones, currentIndex, onChange }) {
     );
 }
 
+function SexPicker({ currentSex, onChange }) {
+    const select = (sex) => {
+        onChange(sex);
+        EventBus.emit('avatar-preview-update', { sex });
+    };
+
+    return (
+        <div className="picker-row sex-picker-row">
+            <span>Body type</span>
+            <button className={currentSex === 'F' ? 'selected' : ''} onClick={() => select('F')}
+            >Female</button>
+            <button className={currentSex === 'M' ? 'selected' : ''} onClick={() => select('M')}
+            >Male</button>
+        </div>
+    );
+}
+
 export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
     const [draftConfig, setDraftConfig] = useState(initialConfig);
     const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
@@ -77,6 +94,13 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
                     onChange={(idx, tint) => {
                         setIndices(prev => ({ ...prev, tint: idx }));
                         setDraftConfig(prev => ({ ...prev, tint }));
+                    }}
+                />
+
+                <SexPicker
+                    currentSex = {draftConfig.sex ?? 'F'}
+                    onChange={(sex) => {
+                        setDraftConfig(prev=> ({...prev,sex}));
                     }}
                 />
                 {/**submit the final configuration of the avatar */}
