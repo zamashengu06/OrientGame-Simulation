@@ -16,20 +16,23 @@ const MAP_IMAGE_HEIGHT = 672; // height of image map
 
 const LOCATIONS = {
     SarahBaartmanHall: { x:545, y:220, label: 'Sarah Baartman Hall' },
-    FinancialAid: { x:1151, y:379, label: 'Financial Aid (Kramer Law)'},
+    FinancialAid: { x:1151, y:379, label: 'Financial Aid'},
     PDHahn: { x: 602, y: 64, label:'PD Hahn'},
     SportsCentre: { x: 935, y: 165, label: 'Sports Centre' },
     Centlivres: {x: 309, y: 415, label: 'Centlivres'},
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
+    DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
 
 
-    // will add more buildings here as we build more scenrio scenes
+    // will add more buildings here as we build more scenrio scenes)
 };
 
 // decoy buildings that will showup alongside the real destination for a given trip
 const DECOYS_BY_ROUTE = {
-    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie'],
+    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie','DisabilityServices'],
+    'FinancialAid->DisabilityServices': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie',],
+    
 }
 
 // ROUTES (the actual walking path between the two buildings):
@@ -43,8 +46,18 @@ const ROUTES = {
         { x: 937, y:474 }, // coming out the tunnel
         { x: 1024, y:427 }, // along the pathway pasing the white building
         { x: 1065, y:400 }, // nearing Kramer
-    ]
-};
+    ],
+    'FinancialAid->DisabilityServices': [
+        { x: 1065, y:400 },
+        { x: 1024, y:427 },
+        { x: 937, y:474 },
+        { x: 868, y:433 },
+        { x: 728, y:378 },
+        { x: 763, y:321 },
+        { x: 615, y:251 },
+        { x: 545, y:220 },
+    ],
+}
 
 const TRAIL_DOT_COUNT = 22; // how many little dots make up the trail
 const TRAVEL_DURATION_MS = 5000; // how long (in ms) the blip takes to travel from A to B
@@ -66,6 +79,9 @@ export class CampusMap extends Scene {
         this.fromKey = data?.from ?? 'SarahBaartmanHall';
         this.toKey = data?.to ?? 'FinancialAid';
         this.nextScene = data?.nextScene ?? null; // because we dont know the name of the next scene we leave blank for now
+        this.scenarioId = data?.scenarioId ?? null;
+
+        
 
         this.cameras.main.setBackgroundColor(0x000000)
     }
@@ -112,7 +128,7 @@ export class CampusMap extends Scene {
 
         });
 
-        this.showMessage('🧭Find your way to Financial Aid - tap the right building!.');
+        this.showMessage(`🧭Find your way to ${to.label} - tap the right building!.`);
         
 
 

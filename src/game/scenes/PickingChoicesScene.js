@@ -105,7 +105,7 @@ export class PickingChoicesScene extends Scene {
 
             //mark this scenario as done - this is what levels page checks to decide whether the next level should unlock
             if(!gameState.completedScenarios.includes(this.scenarioId)) {
-                gameState.completedScenarios.push(this.scenarioID);
+                gameState.completedScenarios.push(this.scenarioId);
             }
 
             const { destination, campusMap } = this.scenario.onCorrect;

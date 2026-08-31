@@ -58,13 +58,13 @@ export default function intro({ onIntroComplete }) { //this controls which of th
             {step === "confirm" && (   // only show wen the current step is confirm
                 <div className="intro-dialogue-wrap">   {/*container holding the avatar and speech bubble*/}
                  <div className="intro-avatar-circle intro-avatar-corner">     {/*avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
-                    <AvatarPreview width={90} height={90} mode="face" />     {/*placing the avatar image inside the container*/}
+                    <AvatarPreview width={90} height={90} mode="face" faceOffsetX={10} faceOffsetY={90} />     {/*placing the avatar image inside the container*/}
                  </div>
                  
 
                  <div className="intro-bubble">   {/*creates the speech bubble container - css will control what its going to look like*/}
                     <p>
-                        Hey, my  name is <strong>{name}</strong>, and this my first day at UCT! I am so nervous yet so excited. I want to navigate UCT and i need your help. Ready to embark on this journey together?
+                        Hey, my  name is <strong>{name}</strong>, and this my first day at UCT! I am so nervous yet so excited. I want to navigate UCT and I need your help. Ready to embark on this journey together?
                     </p>
                     <button className="intro-btn" onClick={confirmation}>   {/*creating another confirming button- after player clicks the button, we are now finished with the introduction.*/}
                         Yes, let's go!
