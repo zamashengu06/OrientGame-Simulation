@@ -27,7 +27,7 @@ export class PredicamentScene extends Scene
         this.scenario = Scenarios[this.scenarioId];
 
         if (!this.scenario) {
-            console.warn('PredicamentScene: no scenario founf for id "${this.scenarioId}"')
+            console.warn('PredicamentScene: no scenario found+ for id "${this.scenarioId}"')
         }
     }
 
