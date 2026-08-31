@@ -28,7 +28,7 @@ return(
                           >
                              <span className="levels-btn-name">{level.name}</span>
                              <span className="levels-btn-desc">{level.description}</span>
-                             {unlocked && 
+                             {!unlocked && 
                              <span className="levels-btn-lock">
                                  <img src = {lockIcon} />
                              </span>}

@@ -46,7 +46,7 @@ export class PickingChoicesScene extends Scene {
             this,
             this.scale.width / 2, 
             this.scale.height * 0.75, 
-            gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
+            gameState.avatarConfig
         );
         this.avatar.setScale(0.35);   // how big/small the avatar looks on screen
         if (gameState.avatarConfig?.tint) {

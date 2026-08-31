@@ -46,7 +46,7 @@ export class PredicamentScene extends Scene
             this,
             this.scale.width * 0.22,
             this.scale.height * 0.72,
-            //gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
+            gameState.avatarConfig
         );
 
         this.avatar.setScale(0.35);
