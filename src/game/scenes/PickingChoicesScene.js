@@ -9,7 +9,7 @@ import {Scene} from 'phaser';
 import {gameState} from '../gameState';
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
-import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
+//import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
 /*This creates a Picking Choices scene which is responsible for

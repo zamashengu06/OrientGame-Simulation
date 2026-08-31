@@ -12,7 +12,7 @@ import {Scene} from "phaser";
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
 import { gameState } from '../gameState.js';
-import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
+//import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
 export class PredicamentScene extends Scene 
@@ -46,7 +46,7 @@ export class PredicamentScene extends Scene
             this,
             this.scale.width * 0.22,
             this.scale.height * 0.72,
-            gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
+            //gameState.avatarConfig ?? DEFAULT_AVATAR_CONFIG
         );
 
         this.avatar.setScale(0.35);
