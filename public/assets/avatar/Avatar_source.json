@@ -1,7 +1,7 @@
 {
 	"textures": [
 		{
-			"image": "Avatar_source-0.png",
+			"image": "avatar/Avatar_source-0.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1999,
@@ -54,7 +54,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-1.png",
+			"image": "avatar/Avatar_source-1.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1987,
@@ -149,7 +149,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-2.png",
+			"image": "avatar/Avatar_source-2.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 2014,
@@ -244,7 +244,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-3.png",
+			"image": "avatar/Avatar_source-3.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 2036,
@@ -423,7 +423,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-4.png",
+			"image": "avatar/Avatar_source-4.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1805,
@@ -518,7 +518,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-5.png",
+			"image": "avatar/Avatar_source-5.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1502,
@@ -571,7 +571,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-6.png",
+			"image": "avatar/Avatar_source-6.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1502,
@@ -624,7 +624,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-7.png",
+			"image": "avatar/Avatar_source-7.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1500,
@@ -803,7 +803,7 @@
 			]
 		},
 		{
-			"image": "Avatar_source-8.png",
+			"image": "avatar/Avatar_source-8.png",
 			"format": "RGBA8888",
 			"size": {
 				"w": 1497,
