@@ -36,22 +36,23 @@ export  const Scenarios = {
     
     // it need to follow the same fortmat as above please
     
-    /*careerServices: {      //zama
-        levelId: 1,
-        dialogueLines: [
-            "placeholder line 1",
-            "placeholder line 2"
-        ],
-        speechTimer: 5000,
+    // careerServices: {      //zama
+    //     levelId: 1,
+    //     dialogueLines: [
+    //         "I have an interview for a bursary opportunity coming up next week and I need some help preparing for the interview",
+    //         "Where can i go to get help with interview preps and learn about "
+    //     ],
+    //     speechTimer: 5000,
 
-        choices: [
-            {id: 1, label: 'option A', correct: false},
-            {id: 2, label: 'career services}
-        ]
+    //     choices: [
+    //         {id: 1, label: 'option A', correct: false},
+    //         {id: 2, label: 'career services', correct: true},
+
+    //     ]
 
         
         
-    },*/
+    // },
 
     disabilityServices: {     /// me ooo
         levelId: 2,
