@@ -11,8 +11,8 @@ import {
 
 // we are navigating to the folder that has the svg files we need 
 // anything in public/ gets automatially served as-is at the site root
-import bgUrl from "/assets/homepage-background.png";
-import logoUrl from "/assets/gamelogo.svg";
+//import bgUrl from "/assets/homepage-background.png";
+//import logoUrl from "/assets/gamelogo.svg";
 
 /**
  * SciQuest — Homepage / Main Menu
@@ -353,7 +353,7 @@ export default function HomePage({ onPlay }) {
         }
       `}</style>
 
-      <img src={bgUrl} alt="" aria-hidden="true" className="og-bg-img" />
+      <img src="/assets/homepage-background.png" alt="" aria-hidden="true" className="og-bg-img" />
       <div className="og-scrim" />
 
       <div className="og-content">
@@ -369,7 +369,7 @@ export default function HomePage({ onPlay }) {
           </div>
         ) : (
           <>
-            <img src={logoUrl} alt="SciQuest" className="og-logo" />
+            <img src="/assets/gamelogo.svg" alt="SciQuest" className="og-logo" />
 
             <button
               className="og-play-side"
