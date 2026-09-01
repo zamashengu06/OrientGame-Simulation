@@ -23,6 +23,7 @@ const LOCATIONS = {
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
     DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
+    CareerServices: {x:504, y:97, label: 'Career Services'},
 
 
     // will add more buildings here as we build more scenrio scenes)
@@ -30,8 +31,9 @@ const LOCATIONS = {
 
 // decoy buildings that will showup alongside the real destination for a given trip
 const DECOYS_BY_ROUTE = {
-    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie','DisabilityServices'],
-    'FinancialAid->DisabilityServices': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie',],
+    'SarahBaartmanHall->FinancialAid': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie','DisabilityServices','CareerServices'],
+    'FinancialAid->CareerServices': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie','SarahBaartman','DisabilityServices'],
+    'CareerServices->DisabilityServices': ['JaggerLibrary', 'PDHahn', 'SportsCentre', 'Centlivres', 'Beattie', 'FinancialAid','SarahBaartman'],
     
 }
 
@@ -47,7 +49,7 @@ const ROUTES = {
         { x: 1024, y:427 }, // along the pathway pasing the white building
         { x: 1065, y:400 }, // nearing Kramer
     ],
-    'FinancialAid->DisabilityServices': [
+    'FinancialAid->CareerServices': [
         { x: 1065, y:400 },
         { x: 1024, y:427 },
         { x: 937, y:474 },
@@ -56,6 +58,17 @@ const ROUTES = {
         { x: 763, y:321 },
         { x: 615, y:251 },
         { x: 545, y:220 },
+        { x: 548, y:174 },
+        { x: 471, y:147 },
+        { x: 471, y:147 },
+
+
+    ],
+    'CareerServices->DisabilityServices': [
+        {x: 540, y: 97},
+        {x: 571, y: 101},
+        {x: 586, y: 116},
+
     ],
 }
 

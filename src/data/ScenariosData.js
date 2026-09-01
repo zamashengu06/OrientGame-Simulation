@@ -39,8 +39,8 @@ export  const Scenarios = {
     careerServices: {      //zama
         levelId: 1,
         dialogueLines: [
-            "I have an interview for a bursary opportunity coming up next week and I need some help preparing for the interview",
-            "Where can I go to get help with interview preperations and learn about develop my employability skills, and access support for planning my future career. "
+            "I have an interview for a bursary opportunity coming up next week and I need some help preparing for the interview!",
+            "Where can I go to get help with interview preperations and learn about developing my employability skills, and access support for planning my future career. "
         ],
         speechTimer: 5000,
 
@@ -83,7 +83,7 @@ export  const Scenarios = {
         onCorrect: {
             destination: 'DisabilityServices',
             campusMap: {
-                from: 'FinancialAid',
+                from: 'CareerServices',
                 to: 'DisabilityServices',
                 nextScene: 'DestinationDialogue'
             }

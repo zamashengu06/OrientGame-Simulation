@@ -55,6 +55,7 @@ export class Preloader extends Scene
         this.load.image('fa-background', 'fa-background.png');
         this.load.image('sciquest-load', 'gamelogo.svg');
         this.load.image('sb-background', 'sb-background.png');
+        this.load.image('cs-background', 'cs-background.png');
         this.load.image('npc-head', 'npc-head.png');
 
         //sounds for the picking choices thingie

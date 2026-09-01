@@ -17,10 +17,10 @@ export const Destinations = {
 
     CareerServices:{
         backgroundKey:'cs-background',
-        npcHeadKey: 'npd-head',
+        npcHeadKey: 'npc-head',
         messages:[
-            "Quest complete! You have found the Career Services Builing by Hoerikwaggo on your left",
-            "Career Services is available for help you learn about career opportunities, develop your employability skills, and access support for planning your future career."
+            "Quest complete 🎉! You have found the Career Services Builing by Hoerikwaggo on your left",
+            "Career Services is available to help you learn about career opportunities, develop your employability skills, and access support for planning your future career."
         ]
 
     },
