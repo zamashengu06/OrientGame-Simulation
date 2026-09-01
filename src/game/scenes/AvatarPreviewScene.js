@@ -18,7 +18,7 @@ export class AvatarPreviewScene extends Scene {
         this.avatarScale = data?.avatarScale ?? null;  //only used in body mode
         this.avatarOffsetY = data?.avatarOffsetY ?? 0.5;
         this.faceOffsetX = data?.faceOffsetX ?? 0; 
-        this.faceOffsetY = data?.faceOffsetX ?? 0;
+        this.faceOffsetY = data?.faceOffsetY ?? 0;
     }
 
     preload()
