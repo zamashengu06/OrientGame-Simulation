@@ -9,6 +9,7 @@ import {Scene} from 'phaser';
 import {gameState} from '../gameState';
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
+import Timer from "../Timer.js"
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -31,6 +32,10 @@ export class PickingChoicesScene extends Scene {
     }
     
     create() {
+        const time = 155000;
+        this.timer = new Timer(this, time, (time)=> updateTimerUI(time), ()=> handleTimeUp());
+        
+
         this.cameras.main.setBackgroundColor(0x10175E);      //set the background colour
         this.correctAnswerSound = this.sound.add('correctAnswer');
         this.wrongAnswerSound = this.sound.add('wrongAnswer');
@@ -48,6 +53,7 @@ export class PickingChoicesScene extends Scene {
             this.scale.height * 0.75, 
             gameState.avatarConfig
         );
+
         this.avatar.setScale(0.35);   // how big/small the avatar looks on screen
         if (gameState.avatarConfig?.tint) {
             this.avatar.setTint(gameState.avatarConfig.tint);
@@ -79,6 +85,8 @@ export class PickingChoicesScene extends Scene {
             btnBg.setInteractive({ useHandCursor: true });
             btnBg.on('pointerdown', () => this.handleChoice(choices, btnBg));
         });
+
+
     }
 
     //this function created the speech bubble
@@ -120,4 +128,7 @@ export class PickingChoicesScene extends Scene {
             this.wrongAnswerSound.play();
         }
     }
+
+
+    
 }

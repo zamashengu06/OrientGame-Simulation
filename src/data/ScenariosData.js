@@ -11,7 +11,6 @@ export  const Scenarios = {
         ],
         speechTimer: 5000,
 
-
         //choices
         choices: [
             {id: 1, label: 'UCT BANK', correct: false},
