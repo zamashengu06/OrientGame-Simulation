@@ -1,6 +1,7 @@
 import { Levels } from "../data/LevelsData";
 import "./LevelsPage.css";
 import lockIcon from "/lock.png";
+import gameLogo from "/assets/gamelogo.svg"
 import { gameState } from "../game/gameState";
 import { isLevelUnlocked } from "../data/ScenariosData";
 
@@ -11,7 +12,8 @@ export default function LevelsPage({ onSelectLevel }) {
 return(
     <div className="levels-root">
         <div className="levels-scrim" />
-        <h2 className="levels-title">Select a Level</h2>
+            <img src ={gameLogo} className="levels-logo"></img>
+        <h1 className="levels-title">Select a Level</h1>
         <div className="levels-grid">
             {Levels.map((level) =>  {
                 const unlocked = isLevelUnlocked(level.id, gameState.completedScenarios);
@@ -26,12 +28,13 @@ return(
                              // we can't just write onClick={onSelectLevel} because that would pass the click event,
                              // not the level's id. Wrapping it lets us control exactly what gets passed up to App.jsx.
                           >
-                             <span className="levels-btn-name">{level.name}</span>
-                             <span className="levels-btn-desc">{level.description}</span>
-                             {!unlocked && 
-                             <span className="levels-btn-lock">
-                                 <img src = {lockIcon} />
-                             </span>}
+                            <span className="levels-btn-name">{level.name}</span>
+                            <div className="levels-btn-row">
+                                <span className="levels-btn-desc">{level.description}</span> 
+                                <span className={`levels-btn-lock ${unlocked ? "hidden" : ""}`}>
+                                    <img src = {lockIcon} />
+                                </span>
+                             </div>
                          </button>
                        );
                     })}
