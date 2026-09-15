@@ -4,7 +4,7 @@ export default class Timer{
         this.remaining = config.durationMs;
         //this.onTick = config.onTick;
         this.over = config.over;
-        this.createTimer(config.x, config.y, config.durationMs);
+        this.createTimerUI(config.x, config.y, config.durationMs);
 
         this.timerEvent = scene.time.addEvent({
             delay:1000,
@@ -13,18 +13,21 @@ export default class Timer{
             loop:true
 
         });
+   
     }
 
-    createTimerUI(x,y, remainingMs){
+    createTimerUI(x,y){
+        
+        this.clockImage = this.scene.add.image(x,y, 'clock').setScale(0.1);
         this.timerText = this.scene.add.text(x, y, this.formatTime(), {
         //fontFamily: '"fraunces", serif',
-        font: ' 40px monospace',
+        font: ' 25px monospace',
         //fontSize: '100px',
-        fill: "#000000",
-        })
-        this.timerText.setFontStyle('bold');
+        fill: "#252751",
+        }). setOrigin(0.5);
+        this.timerText.setFontStyle('bold').setScale(1.2, 1.55);
 
-        this.updateTimerUI
+        this.updateTimerUI();
     }
 
     formatTime(){
@@ -37,17 +40,18 @@ export default class Timer{
     }
 
     updateTimerUI(){
-        this.timerText.setColor('#000000');
-        this.timerText.setText(this.formatTime());
         
-        if (minutes ==0 && seconds == remainingMs/6000){
-            this.timerText.setColor('#ff0000');
+        this.timerText.setColor('#040522');
+
+        this.timerText.setText(this.formatTime()).setScale(1.1, 1.6);
+        if (this.remaining <= 10000){
+            this.timerText.setColor('#970101');
         }
     }
     
-    handleTimeUp(){
-        //method that handles what happens when time is over
-    }
+    // handleTimeUp(){
+    //     //method that handles what happens when time is over
+    // }
 
     tick(){
         this.remaining-=1000;

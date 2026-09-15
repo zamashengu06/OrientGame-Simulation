@@ -10,6 +10,7 @@ import {gameState} from '../gameState';
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
 import Timer from "../Timer.js"
+import { EventBus } from '../EventBus.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -32,8 +33,10 @@ export class PickingChoicesScene extends Scene {
     }
     
     create() {
-        const time = 155000;
-        this.timer = new Timer(this, time, (time)=> updateTimerUI(time), ()=> handleTimeUp());
+        this.maxScore = 40;
+        this.attempts=0;
+        this.answered = false;
+
         
 
         this.cameras.main.setBackgroundColor(0x10175E);      //set the background colour
@@ -85,8 +88,21 @@ export class PickingChoicesScene extends Scene {
             btnBg.setInteractive({ useHandCursor: true });
             btnBg.on('pointerdown', () => this.handleChoice(choices, btnBg));
         });
+        
+        this.timer = new Timer(this, {
+            x:80, y: 60, durationMs: 60000, over:()=> handleTimeUp()
+        });
 
+    }
+    
+    getAttemptsFraction(attempt){
+        switch(attempt){
+            case 1: return 1;
+            case 2: return 3/4;
+            case 3: return 1/2;
+            case 4: return 1/4;
 
+        }
     }
 
     //this function created the speech bubble
@@ -107,7 +123,18 @@ export class PickingChoicesScene extends Scene {
     
     // this function decides what happens after the player clicks one of the answer buttons
     handleChoice(choice, btnBg) {
+        if(this.answered) return;
+
+        this.attempts++;
+
         if(choice.correct) {
+            this.answered = true;
+            this.timer.destroy();
+
+            const fraction = this.getAttemptsFraction(this.attempts);
+            const scoreAwarded = this.maxScore* fraction;
+            this.awardScore(scoreAwarded)
+
             btnBg.setStrokeStyle(3, 0x4F6B4A);
             this.correctAnswerSound.play();
 
@@ -129,6 +156,17 @@ export class PickingChoicesScene extends Scene {
         }
     }
 
+    handleTimeUp(){
+        if(this.answered) return;
 
+        this.answered= true;
+        const scoreAwarded = this.maxScore* 1/4;
+        this.awardScore(scoreAwarded);
+    }
+
+    awardScore(score){
+        gameState.score = (gameState.score || 0)+ score;
+        EventBus.emit('score-updated', gameState.score);
+    }
     
 }
