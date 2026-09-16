@@ -2,7 +2,7 @@ import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
 import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
-
+import { getScenarioKeysForLevel } from '../../data/ScenariosData';
 
 export class Preloader extends Scene
 {
@@ -58,6 +58,10 @@ export class Preloader extends Scene
         this.load.image('cs-background', 'cs-background.png');
         this.load.image('npc-head', 'npc-head.png');
 
+        this.load.image('level-intro', 'level-intro.png');
+        this.load.image('crossword-bg', 'crossword-bg.png');
+        this.load.image('crossword-logo', 'crossword-title.png');
+
         //sounds for the picking choices thingie
         this.load.audio('correctAnswer', 'correctAnswer.wav');
         this.load.audio('wrongAnswer', 'wrongAnswer.wav');
@@ -77,12 +81,21 @@ export class Preloader extends Scene
             const scenarioKeys = getAllScenarioKeysOrdered(levelId);
             const firstScenarioId = scenarioKeys[0];
 
-            if(firstScenarioId) {
-                this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
+       
+
+            if (gameState.selectedLevel === 2) {
+                this.scene.start('LevelIntroScene', {levelId: 2});
 
             } else {
-                console.warn('Preloader: no scenarios found for level ${levelId');
+                this.scene.start('PredicamentScene', { scenarioId: firstScenarioId}); // level 1 as normal
             }
+
+            // if(firstScenarioId) {
+            //     this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
+
+            // } else {
+            //     console.warn('Preloader: no scenarios found for level ${levelId');
+            // }
         };
     
         if (gameState.selectedLevel) {

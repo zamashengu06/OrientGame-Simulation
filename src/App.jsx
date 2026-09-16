@@ -34,7 +34,11 @@ function App() {
     useEffect(() => {
         // Fired by GameOver.js when the player backs out to the menu
         EventBus.on('return-to-home', () => setScreen('home'));
-        return () => EventBus.removeListener('return-to-home');
+        EventBus.on('return-to-levels', ()=> setScreen('levels'));
+        return () => {
+            EventBus.removeListener('return-to-levels');
+            EventBus.removeListener('return-to-home');
+        };
     }, []);
 
     return (

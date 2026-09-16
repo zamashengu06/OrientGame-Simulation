@@ -1,0 +1,360 @@
+import { EventBus } from '../EventBus';
+import { Scene } from 'phaser';
+import { CrosswordWords } from '../../data/CrosswordData.js';
+import { gameState } from '../gameState.js';
+
+/*
+CrosswordScene
+--------------
+Level 2, in full. Shows 3 category "boards" (CPS, OIC, SWS) side by side,
+each holding its own 3 clues. Clicking a clue reveals that word's row of
+rounded gold letter cells and lets the player type an answer. Correct
+answers lock in; wrong answers shake and clear so they can try again.
+"Hard" clues get a hint button once selected.
+
+Finishing all 9 words marks the level as done and returns to the Levels
+screen.
+*/
+
+const CATEGORY_STYLE = {
+    CPS: { accent: 0x4F6B4A, panelTint: 0x4F6B4A },
+    OIC: { accent: 0xE3A857, panelTint: 0xE3A857 },
+    SWS: { accent: 0xE04B4B, panelTint: 0xE04B4B },
+};
+
+export class CrosswordScene extends Scene
+{
+    constructor()
+    {
+        super('CrosswordScene');
+    }
+
+    init()
+    {
+        this.cameras.main.setBackgroundColor(0x10175E);
+        this.selectedWordId = null;
+        this.typedLetters = '';
+        this.solvedWordIds = new Set();
+        this.wordRows = {};
+    }
+
+    create()
+    {
+        this.drawBackground();
+        this.drawTitle();
+        this.buildClueBoards();
+
+        this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
+
+        EventBus.emit('current-scene-ready', this);
+    }
+
+    // a classroom background, dimmed so the gold/cream text and panels on
+    // top stay easy to read regardless of how busy the photo/art is.
+    drawBackground()
+    {
+        if (!this.textures.exists('crossword-bg'))
+        {
+            console.warn('CrosswordScene: "classroom-bg" not found yet — using a plain colour instead. Drop it at public/assets/classroom-background.png.');
+            return;
+        }
+
+        const bg = this.add.image(this.scale.width / 2, this.scale.height / 2, 'crossword-bg');
+        const coverScale = Math.max(this.scale.width / bg.width, this.scale.height / bg.height);
+        bg.setScale(coverScale);
+
+        this.add.rectangle(
+            this.scale.width / 2, this.scale.height / 2,
+            this.scale.width, this.scale.height,
+            0x10175E, 0.6
+        );
+    }
+
+    // the "CROSSWORD" 
+    drawTitle()
+    {
+        if (this.textures.exists('crossword-logo'))
+        {
+            const title = this.add.image(this.scale.width / 2, 46, 'crossword-logo');
+            // title.setDisplaySize(Math.min(360, title.width), Math.min(90, title.height) * (Math.min(360, title.width) / title.width));
+            title.setScale(0.4);
+        }
+        else
+        {
+            console.warn('CrosswordScene: "crossword-logo" asset not found yet — using plain text instead. Drop it at public/assets/crossword-title.png.');
+            this.add.text(this.scale.width / 2, 40, 'CROSSWORD', {
+                fontFamily: 'Nunito', fontSize: 30, fontStyle: 'bold', color: '#F5EFE0'
+            }).setOrigin(0.5);
+        }
+
+        this.add.text(this.scale.width / 2, 86,
+            '9 words, 3 areas — click a clue, then type your answer.',
+            { fontFamily: 'Nunito', fontSize: 14, color: '#E4D3A5' }
+        ).setOrigin(0.5);
+    }
+
+    // her we have the 3 side-by-side "boards" — one per category
+    buildClueBoards()
+    {
+        const categories = ['CPS', 'OIC', 'SWS'];
+        const topMargin = 120;
+        const columnGap = 18;
+        const columnWidth = (this.scale.width - columnGap * 4) / 3;
+        const boardHeight = Math.min(this.scale.height - topMargin - 30, 600);
+
+        categories.forEach((cat, columnIndex) => {
+            const wordsInCategory = CrosswordWords.filter((w) => w.category === cat);
+            if (wordsInCategory.length === 0) return;
+
+            const columnX = columnGap + columnIndex * (columnWidth + columnGap);
+            const style = CATEGORY_STYLE[cat];
+
+            this.drawCategoryBoard(columnX, topMargin, columnWidth, boardHeight, style);
+
+            let y = topMargin + 24;
+            const innerX = columnX + 18;
+            const innerWidth = columnWidth - 36;
+
+            this.add.text(innerX, y, `${cat} — ${wordsInCategory[0].categoryLabel}`, {
+                fontFamily: 'Nunito', fontSize: 15, fontStyle: 'bold', color: '#F5EFE0'
+            });
+            y += 32;
+
+            wordsInCategory.forEach((word) => {
+                y = this.buildWordRow(word, innerX, y, innerWidth, style.accent);
+            });
+        });
+    }
+
+    // the tinted "board" panel for clues to pop
+    drawCategoryBoard(x, y, width, height, style)
+    {
+        const board = this.add.graphics();
+        board.fillStyle(style.panelTint, 0.14);
+        board.fillRoundedRect(x, y, width, height, 18);
+        board.lineStyle(2, style.accent, 0.8);
+        board.strokeRoundedRect(x, y, width, height, 18);
+    }
+
+    // BLOCK ROWS
+    // building one clue's clickable text (styled to actually pop, per
+    // feedback) + its row of rounded gold letter cells beneath it.
+    buildWordRow(word, x, y, columnWidth, accentColor)
+    {
+        // Clue text sits on its own small pill so it reads as a distinct,
+        // clickable element rather than plain body text.
+        const clueText = this.add.text(x + 10, y + 8, `${word.clue}`, {
+            fontFamily: 'Nunito', fontSize: 13, fontStyle: 'bold', color: '#10175E',
+            wordWrap: { width: columnWidth - 20 }
+        });
+
+        const clueBg = this.add.graphics();
+        clueBg.fillStyle(0xF5EFE0, 0.92);
+        clueBg.fillRoundedRect(x, y, columnWidth, clueText.height + 16, 10);
+        clueBg.setDepth(clueText.depth - 1 >= 0 ? 0 : 0);
+        this.children.moveBelow(clueBg, clueText);
+
+        const clueHitZone = this.add.zone(x, y, columnWidth, clueText.height + 16)
+            .setOrigin(0, 0)
+            .setInteractive({ useHandCursor: true });
+        clueHitZone.on('pointerdown', () => this.selectWord(word.id));
+
+        const cellsY = y + clueText.height + 24;
+
+        const maxCellSize = 28;
+        const cellGap = 4;
+        const cellSize = Math.min(maxCellSize, Math.floor((columnWidth - (word.answer.length - 1) * cellGap) / word.answer.length));
+
+        const cellTexts = [];
+        for (let i = 0; i < word.answer.length; i++)
+        {
+            const cellX = x + i * (cellSize + cellGap);
+            const cellGraphics = this.add.graphics();
+            this.drawCell(cellGraphics, cellX, cellsY, cellSize, 'idle');
+
+            const letter = this.add.text(cellX + cellSize / 2, cellsY + cellSize / 2, '', {
+                fontFamily: 'Arial', fontSize: Math.min(15, cellSize - 8), fontStyle: 'bold', color: '#eeeef4'
+            }).setOrigin(0.5);
+
+            cellTexts.push({ graphics: cellGraphics, letter, x: cellX, y: cellsY, size: cellSize });
+        }
+
+        const hintY = cellsY + cellSize + 8;
+        const hintButton = this.add.text(x, hintY, '💡 Hint', {
+            fontFamily: 'Arial', fontSize: 13, fontStyle: 'bold', color: '#02176b',
+            backgroundColor: '#E3A857', padding: { x: 8, y: 3 }
+        }).setVisible(false).setInteractive({ useHandCursor: true });
+        hintButton.on('pointerdown', () => this.showHint(word.id));
+
+        const hintLabel = this.add.text(x, hintY + 26, '', {
+            fontFamily: 'Nunito', fontSize: 12, fontStyle: 'italic', color: '#F5EFE0',
+            wordWrap: { width: columnWidth }
+        }).setVisible(false);
+
+        this.wordRows[word.id] = { word, clueText, clueBg, cellTexts, hintButton, hintLabel };
+
+        return hintY + 26 + 26;
+    }
+
+    // Cells are Graphics objects rather than plain rectangles specifically
+    // so they can be rounded — Phaser's basic rectangle shape can't have
+    // rounded corners on its own.
+    drawCell(graphics, x, y, size, state)
+    {
+        graphics.clear();
+
+        const STATES = {
+            idle:    { fill: 0x3A2E12, fillA: 0.55, stroke: 0xE3A857 },
+            correct: { fill: 0xE3A857, fillA: 0.95, stroke: 0x4F6B4A },
+            wrong:   { fill: 0x3A2E12, fillA: 0.55, stroke: 0xE04B4B },
+        };
+        const s = STATES[state] ?? STATES.idle;
+
+        graphics.fillStyle(s.fill, s.fillA);
+        graphics.fillRoundedRect(x, y, size, size, 6);
+        graphics.lineStyle(2, s.stroke, 1);
+        graphics.strokeRoundedRect(x, y, size, size, 6);
+    }
+
+    selectWord(wordId)
+    {
+        if (this.solvedWordIds.has(wordId)) return;
+
+        this.selectedWordId = wordId;
+        this.typedLetters = '';
+        this.refreshCells(wordId);
+
+        Object.entries(this.wordRows).forEach(([id, row]) => {
+            const isSelected = id === wordId;
+            row.clueBg.clear();
+            row.clueBg.fillStyle(0xF5EFE0, isSelected ? 1 : 0.92);
+            row.clueBg.fillRoundedRect(
+                row.clueText.x - 10, row.clueText.y - 8,
+                row.clueText.width + 20, row.clueText.height + 16, 10
+            );
+            if (isSelected)
+            {
+                row.clueBg.lineStyle(2, 0xE3A857, 1);
+                row.clueBg.strokeRoundedRect(
+                    row.clueText.x - 10, row.clueText.y - 8,
+                    row.clueText.width + 20, row.clueText.height + 16, 10
+                );
+            }
+
+            const showHintButton = isSelected && row.word.hard;
+            row.hintButton.setVisible(showHintButton);
+            if (!isSelected) row.hintLabel.setVisible(false);
+        });
+    }
+
+    showHint(wordId)
+    {
+        const row = this.wordRows[wordId];
+        if (!row?.word?.hint) return;
+        row.hintLabel.setText(`💡 ${row.word.hint}`);
+        row.hintLabel.setVisible(true);
+    }
+
+    handleKeyDown(event)
+    {
+        if (!this.selectedWordId) return;
+        const row = this.wordRows[this.selectedWordId];
+        if (!row) return;
+
+        const maxLength = row.word.answer.length;
+
+        if (event.key === 'Backspace')
+        {
+            this.typedLetters = this.typedLetters.slice(0, -1);
+            this.refreshCells(this.selectedWordId);
+            return;
+        }
+
+        if (event.key === 'Enter')
+        {
+            this.submitAnswer(this.selectedWordId);
+            return;
+        }
+
+        if (/^[a-zA-Z]$/.test(event.key) && this.typedLetters.length < maxLength)
+        {
+            this.typedLetters += event.key.toUpperCase();
+            this.refreshCells(this.selectedWordId);
+        }
+    }
+
+    refreshCells(wordId)
+    {
+        const row = this.wordRows[wordId];
+        row.cellTexts.forEach((cell, i) => {
+            cell.letter.setText(this.typedLetters[i] ?? '');
+        });
+    }
+
+    submitAnswer(wordId)
+    {
+        const row = this.wordRows[wordId];
+        const isCorrect = this.typedLetters === row.word.answer;
+
+        if (isCorrect)
+        {
+            row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'correct'));
+            row.hintButton.setVisible(false);
+            row.hintLabel.setVisible(false);
+            this.solvedWordIds.add(wordId);
+            this.selectedWordId = null;
+
+            if (this.solvedWordIds.size === CrosswordWords.length)
+            {
+                this.time.delayedCall(500, () => this.onCrosswordComplete());
+            }
+        }
+        else
+        {
+            row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'wrong'));
+
+            this.tweens.add({
+                targets: row.cellTexts.map((c) => c.graphics),
+                x: '+=6',
+                duration: 60,
+                yoyo: true,
+                repeat: 3,
+                onComplete: () => {
+                    row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'idle'));
+                    this.typedLetters = '';
+                    this.refreshCells(wordId);
+                }
+            });
+        }
+    }
+
+    onCrosswordComplete()
+    {
+        ['cps', 'oic', 'studentWellness'].forEach((key) => {
+            if (!gameState.completedScenarios.includes(key))
+            {
+                gameState.completedScenarios.push(key);
+            }
+        });
+
+        const overlay = this.add.rectangle(
+            this.scale.width / 2, this.scale.height / 2,
+            this.scale.width, this.scale.height, 0x10175E, 0.92
+        ).setDepth(50);
+
+        this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
+            '🎉 Level 2 Complete!',
+            { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
+        ).setOrigin(0.5).setDepth(51);
+
+        const btnText = this.add.text(this.scale.width / 2, this.scale.height / 2 + 40,
+            'Back to Levels',
+            { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
+              backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
+        ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
+
+        btnText.on('pointerdown', () => {
+            EventBus.emit('return-to-levels');
+        });
+    }
+}

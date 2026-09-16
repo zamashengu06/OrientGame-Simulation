@@ -65,7 +65,7 @@ export  const Scenarios = {
     },
 
     disabilityServices: { 
-        levelId: 2,
+        levelId: 1,
         dialogueLines: [
             "I could use some help! I need extra-time for my tests and exams",
             "Where can I find out more about the disability support services at UCT?"
@@ -130,7 +130,7 @@ export function getScenarioKeysForLevel(levelId) {
 
 //level 1 is always open, any later level unlocks once every scenario belonging to the previous level has been completed by the player.
 export function isLevelUnlocked(levelId, completedScenarios = []) {
-    if(levelId == 1) return true;
+    if(levelId == 1 || levelId == 2) return true;
 
     const previousLevelScenarios = getScenarioKeysForLevel(levelId - 1);
 
