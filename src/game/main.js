@@ -11,6 +11,8 @@ import '../components/LevelsPage.css';
 import { PredicamentScene } from './scenes/PredicamentScene';
 import {PickingChoicesScene} from './scenes/PickingChoicesScene';
 import { AvatarPreviewScene } from './scenes/AvatarPreviewScene';
+import { LevelIntroScene } from './scenes/LevelIntroScene';
+import { CrosswordScene } from './scenes/CrosswordScene';
 import {ScoreScene} from './scenes/ScoreScene';
 
 // Find out more information about the Game Config at:
@@ -35,8 +37,10 @@ const config = {
         PickingChoicesScene,
         DestinationDialogue,
         CampusMap,
-        AvatarPreviewScene, 
-        ScoreScene
+        AvatarPreviewScene,
+        LevelIntroScene,
+        CrosswordScene, 
+        ScoreScene,
     ],
     entities:[Avatar]
 };
