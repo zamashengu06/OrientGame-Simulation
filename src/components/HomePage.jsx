@@ -23,6 +23,7 @@ import {
 // this is how long the fake loading bar takes to fill up (millisecs)
 const TOTAL_LOAD_MS = 2200;
 
+// HOMEPAGE REACT COMPONENT
 export default function HomePage({ onPlay }) {
   //on Play is a function passed dwon from App.jsx
   // when we call it --> switches the screen over to the phaser game

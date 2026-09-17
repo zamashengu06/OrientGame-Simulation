@@ -1,7 +1,11 @@
 import { Levels } from "../data/LevelsData";
 import "./LevelsPage.css";
 import lockIcon from "/lock.png";
+<<<<<<< src/components/LevelsPage.jsx
+import scoreBadgeIcon from "/assets/scoreBadge.png"
+import gameLogo from "/assets/gamelogo.svg"
 import scoreBadgeIcon from "/assets/scoreBadge.png";
+
 import { gameState } from "../game/gameState";
 import { isLevelUnlocked } from "../data/ScenariosData";
 import { useEffect, useState } from "react";
@@ -22,10 +26,11 @@ export default function LevelsPage({ onSelectLevel }) {
 return(
     <div className="levels-root">
         <div className="levels-scrim" />
-         <div className="score-badge">
-            <img src={scoreBadgeIcon} className="score-badge-img" />
-            <span className="score-badge-text">{score}</span>
-        </div>
+            <img src={gameLogo} className="levels-logo"></img>
+            <div className="score-badge">
+                <img src={scoreBadgeIcon} className="score-badge-img" />
+                <span className="score-badge-text">{score}</span>
+            </div>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">
             {Levels.map((level) =>  {
@@ -41,15 +46,17 @@ return(
                              // we can't just write onClick={onSelectLevel} because that would pass the click event,
                              // not the level's id. Wrapping it lets us control exactly what gets passed up to App.jsx.
                           >
-                             <span className="levels-btn-name">{level.name}</span>
-                             <span className="levels-btn-desc">{level.description}</span>
-                             {!unlocked && 
-                             <span className="levels-btn-lock">
-                                 <img src = {lockIcon} />
-                             </span>}
+                            <span className="levels-btn-name">{level.name}</span>
+                            <div className="levels-btn-row">
+                                <span className="levels-btn-desc">{level.description}</span> 
+                                <span className={`levels-btn-lock ${unlocked ? "hidden" : ""}`}>
+                                    <img src={lockIcon} />
+                                </span>
+                             </div>
                          </button>
                        );
                     })}
+
             </div>
         </div>
     );

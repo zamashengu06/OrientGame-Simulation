@@ -3,14 +3,23 @@
 .levels-root {
     position: relative;
     width: 100vw;
-    min-height: 100vh;
+    min-height: 95vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     background: url("assets/homepage-background.png") center / cover no-repeat; /* reuse homepage art for visual continuity */
     padding: 2rem;
 }
+.levels-logo{
+    position: absolute;
+    top: -5%;              /* adjust this % to match how far down the mountain the logo sits */
+    left: 50%;
+    transform: translateX(-50%);  /* centers it horizontally */
+    width: 700px;          /* adjust to match the scale in your reference */
+    height: auto;
+    object-fit: contain;
+    z-index: 2;}
 
 #game-container {
     width: 100vw;
@@ -50,7 +59,7 @@
     color: #f4e4c1;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    font-size: 0.9rem;
+    font-size: 1.3rem;
     font-weight: 700;
     margin-bottom: 2rem;
 }
@@ -67,12 +76,20 @@
 .levels-btn {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 1.25rem;
+    padding: 0.7rem;
+    min-height: 70px;
     cursor: pointer;
-    text-align: left;
+  
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.levels-btn-row{
+    display: flex;
+    align-items: center;
+    width: 100%;
 }
 
 .levels-btn.unlocked {
@@ -97,17 +114,26 @@
 }
 
 .levels-btn-name {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     font-weight: 700;
+    text-align: left;
+
+
 }
 
 .levels-btn-desc {
-    font-size: 0.85rem;
+    text-align: left;
+    flex-grow: 1;
+    font-size: 1rem;
     opacity: 0.85;
 }
 
 .levels-btn-lock{
     margin-left: auto;
+}
+
+.levels-btn-lock.hidden {
+    visibility: hidden; 
 }
 
 .levels-btn-lock img {
