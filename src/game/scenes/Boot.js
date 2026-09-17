@@ -17,7 +17,7 @@ export class Boot extends Scene
 
     create ()
     {
-        this.scene.launch('ScoreScene');
+        
         this.scene.start('Preloader');
     }
 }

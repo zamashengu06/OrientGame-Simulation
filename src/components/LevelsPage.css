@@ -12,12 +12,39 @@
     padding: 2rem;
 }
 
+#game-container {
+    width: 100vw;
+    height: 100vh;
+}
+
 .levels-scrim {
     position: absolute;
     inset: 0;
     background: rgba(10, 15, 40, 0.55); /* darkens the illustration so text/cards stay readable, same idea as intro-scrim */
 }
+.score-badge{
+    position:relative;
+    width: 80px;
+    height: 80px;
+}
 
+.score-badge-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.score-badge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* centers the text regardless of its own width/height */
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 20px;
+    color: #040522;
+    pointer-events: none;
+}
 .levels-title {
     position: relative; /* sits above the scrim */
     color: #f4e4c1;

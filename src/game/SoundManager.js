@@ -1,0 +1,48 @@
+class SoundManager {
+    constructor() {
+        this.sound = null;   // will hold the global instnce
+        this.correctSound = null;
+        this.wrongSound = null;
+        this.backgroundbackgroundMusicSound = null;
+        this.initialized = false;
+    }
+
+    
+    init(scene) {
+        if (this.initialized) return;   // guard against double-init 
+
+        this.sound = scene.sound;   
+        this.correctSound = this.sound.add('correctAnswer');
+        this.wrongSound = this.sound.add('wrongAnswer', { volume: 2 });
+        this.backgroundMusicSound = this.sound.add('GameSound', { loop: true, volume: 0.3})
+        this.initialized = true;
+    }
+        
+    playMusic() {
+        if (!this.backgroundMusicSound.isPlaying) {
+            this.backgroundMusicSound.play();
+        }
+    }
+
+    stopMusic() {
+        this.backgroundMusicSound?.stop();
+    }
+
+    setMusicVolume(vol) {
+        this.backgroundMusicSound?.setVolume(vol);
+    }
+
+    muteMusic(muted = true) {
+        this.backgroundMusicSound?.setMute(muted);
+    }
+
+    playCorrect(config = {}) {
+        this.correctSound?.play(config);
+    }
+
+    playWrong(config = {}) {
+        this.wrongSound?.play(config);
+    }
+}
+
+export const soundManager = new SoundManager();

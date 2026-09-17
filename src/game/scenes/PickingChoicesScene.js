@@ -6,11 +6,13 @@ all come from ScenarioData.js using  scenario ID
 */
 
 import {Scene} from 'phaser';
+
 import {gameState} from '../gameState';
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
 import Timer from "../Timer.js"
 import { EventBus } from '../EventBus.js';
+import { soundManager } from '../SoundManager';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -36,12 +38,10 @@ export class PickingChoicesScene extends Scene {
         this.maxScore = 40;
         this.attempts=0;
         this.answered = false;
-
-        
-
+        this.triedChoices = new Set();
+        this.choiceButtons=[];
+       
         this.cameras.main.setBackgroundColor(0x10175E);      //set the background colour
-        this.correctAnswerSound = this.sound.add('correctAnswer');
-        this.wrongAnswerSound = this.sound.add('wrongAnswer');
 
         if(this.textures.exists('image')) {
             const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'image');
@@ -81,16 +81,17 @@ export class PickingChoicesScene extends Scene {
         this.scenario.choices.forEach((choices,i)  => {
             const y = startY + i  * 70;                              // the vetical position of each button
             const btnBg = this.add.rectangle(choiceX, y, 260, 50, 0x202A7A).setStrokeStyle(2, 0xE3A857);   // create the rectangular background of the button
-            this.add.text(choiceX, y, choices.label, {                            // add the choice's label as text in the middle of the buttton
+            const btnText = this.add.text(choiceX, y, choices.label, {                            // add the choice's label as text in the middle of the buttton
                 fontFamily: 'Arial', fontSize: 20, color: '#FFFDf5' 
             }).setOrigin(0.5);
 
             btnBg.setInteractive({ useHandCursor: true });
-            btnBg.on('pointerdown', () => this.handleChoice(choices, btnBg));
+            btnBg.on('pointerdown', () => this.handleChoice(choices, btnBg, i));
+            this.choiceButtons.push({ choices, btnBg , btnText});
         });
         
         this.timer = new Timer(this, {
-            x:80, y: 60, durationMs: 60000, over:()=> handleTimeUp()
+            x:80, y: 60, durationMs: 15000, over:()=> this.handleTimeUp()
         });
 
     }
@@ -122,10 +123,16 @@ export class PickingChoicesScene extends Scene {
     }
     
     // this function decides what happens after the player clicks one of the answer buttons
-    handleChoice(choice, btnBg) {
+    handleChoice(choice, btnBg, choiceIndex) {
         if(this.answered) return;
-
-        this.attempts++;
+        
+        if (!this.triedChoices.has(choiceIndex)) {
+            this.triedChoices.add(choiceIndex);
+            this.attempts++;
+        } else {
+            soundManager.playWrong();
+            return; // already tried this exact button before — ignore the click entirely
+        }
 
         if(choice.correct) {
             this.answered = true;
@@ -136,7 +143,7 @@ export class PickingChoicesScene extends Scene {
             this.awardScore(scoreAwarded)
 
             btnBg.setStrokeStyle(3, 0x4F6B4A);
-            this.correctAnswerSound.play();
+            soundManager.playCorrect();
 
             //mark this scenario as done - this is what levels page checks to decide whether the next level should unlock
             if(!gameState.completedScenarios.includes(this.scenarioId)) {
@@ -152,7 +159,7 @@ export class PickingChoicesScene extends Scene {
             });
         } else {
             btnBg.setStrokeStyle(3, 0xE2aB4A);
-            this.wrongAnswerSound.play();
+            soundManager.playWrong();
         }
     }
 
@@ -160,8 +167,43 @@ export class PickingChoicesScene extends Scene {
         if(this.answered) return;
 
         this.answered= true;
-        const scoreAwarded = this.maxScore* 1/4;
+        const scoreAwarded =  0;
         this.awardScore(scoreAwarded);
+
+        this.choiceButtons.forEach(entry => {
+            if (entry.choices.correct) {
+                entry.btnBg.setStrokeStyle(3, 0x4F6B4A);
+                entry.btnBg.setFillStyle(0x4F6B4A);
+            } else {
+                entry.btnBg.setVisible(false);
+                entry.btnText.setVisible(false);
+
+            }
+        });   
+        this.timer.destroy();
+        const xCoord = this.scale.width * 0.78;
+        const yCoord= (this.scale.height * 0.45)+ 280;
+        const continueBtn = this.add.rectangle(
+            xCoord,
+            yCoord,
+            260, 50,
+             0x202A7A
+        ).setStrokeStyle(2, 0xE3A857);
+        
+        const continueText = this.add.text(
+            xCoord,
+            yCoord,
+            'Continue',
+                { fontFamily: 'Arial', fontSize: 20, color: '#FFFDf5'}
+        ).setOrigin(0.5);
+
+        continueBtn.setInteractive({ useHandCursor: true });
+        continueBtn.on('pointerdown', () => {
+            const { destination, campusMap } = this.scenario.onCorrect;
+            gameState.destination = destination;
+            this.scene.start('CampusMap', { ...campusMap, scenarioId: this.scenarioId });
+        });
+    
     }
 
     awardScore(score){
