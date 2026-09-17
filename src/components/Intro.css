@@ -41,38 +41,6 @@
     animation: intro-fade-in 0.4s ease both;
 }
 
-/* user name prompt box */
-.intro-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-    background: #F5EFE0;
-    color: #10175E;
-    padding: 2rem;
-    border-radius: 16px;
-    width: min(360px, 85vw);
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    animation: intro-fade-in 0.3s ease both;
-}
-/*styling - how the text is gonna look in terms of font*/
-.intro-card-title {
-    font-family: 'fraunces', serif;
-    margin: 0 0 1rem;
-}
-
-/*styling the name input box*/
-.intro-input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border-radius: 8px;
-    border: 1px solid rgba(16, 23, 94, 0.3);
-    font-size: 1rem;
-    margin-bottom: 1rem;
-    box-sizing: border-box;
-}
 
 /*stlying our buttons*/
 .intro-btn {
