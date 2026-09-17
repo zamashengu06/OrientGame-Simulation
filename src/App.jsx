@@ -42,10 +42,8 @@ function App() {
             {screen === 'home' && <HomePage onPlay={() => setScreen('customize')} />}   
             {screen === 'intro' && (
                 <Intro
-                   onIntroComplete={(name) => {   // what happens when intro is finished - the players name is set to the App
-                      setPlayerName(name);
-                      setScreen('levels');
-                   }}
+                   name={playerName}
+                   onIntroComplete={() => setScreen('levels')}
                 />
             )}
 
@@ -54,9 +52,11 @@ function App() {
                     initialConfig= {avatarConfig}
                     /*Once the user submits their inal coniguration, we set the avatar config to 
                      match what the user chose, update the game state to hav the new avatar config*/
-                    onConfirm = {(finalConfig)=>{
+                    onConfirm = {(finalConfig, name)=>{
                         setAvatarConfig(finalConfig);
                         gameState.avatarConfig = finalConfig;
+                        setPlayerName(name);
+                        gameState.playerName = name;
                         setScreen("intro");
                     }}
                 />
