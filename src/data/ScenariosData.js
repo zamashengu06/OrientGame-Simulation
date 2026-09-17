@@ -13,7 +13,7 @@ export  const Scenarios = {
 
         //choices
         choices: [
-            {id: 1, label: 'UCT BANK', correct: false},
+            {id: 1, label: 'UCT Bank', correct: false},
             {id: 2, label: 'BackABuddy', correct: false},
             {id: 3, label: 'Financial Aid', correct: true},
             {id: 4, label: 'Pay N Connect', correct: false},
@@ -33,12 +33,11 @@ export  const Scenarios = {
         
     },
     
-    // it need to follow the same fortmat as above please
     
-    careerServices: {      //zama
+    careerServices: {     
         levelId: 1,
         dialogueLines: [
-            "I have an interview for a bursary opportunity coming up next week and I need some help preparing for the interview!",
+            "I have an interview coming up next week. I feel anxious and I need some help preparing for the interview!",
             "Where can I go to get help with interview preperations and learn about developing my employability skills, and access support for planning my future career. "
         ],
         speechTimer: 5000,
@@ -64,18 +63,18 @@ export  const Scenarios = {
     },
 
     disabilityServices: { 
-        levelId: 2,
+        levelId: 1,
         dialogueLines: [
-            "I could use some help! I need extra-time for my tests and exams",
-            "Where can I find out more about the disability support services at UCT?"
+            "I often struggle to complete my tests and exams within the allocated time and may require additional time",
+            "Where can I find out more about support or accommodations available for students who need extra time during assessments"
         ],
         speechTimer: 5000,
 
         choices: [
-            {id: 1, label: 'NEW LT', correct: false},
-            {id: 2, label: 'Steve Biko', correct: true},
-            {id: 3, label: 'Oppenheimer', correct: false},
-            {id: 4, label: 'Ghetto cafe', correct: false},
+            {id: 1, label: 'Disability Services', correct: true},
+            {id: 2, label: 'UCT Writing Centre', correct: false},
+            {id: 3, label: 'Student Wellness Services', correct: false},
+            {id: 4, label: 'UCT Main Library', correct: false},
 
         ],
 
@@ -90,33 +89,6 @@ export  const Scenarios = {
         
 
     },
-
-//     studentWellness: {
-//     levelId: 3,
-//     dialogueLines: [
-//         "I haven't been feeling like myself lately...",
-//         "Is there somewhere on campus I can go if I need to talk to someone, or just get checked out?"
-//     ],
-//     speechTimer: 5000,
-
-//     choices: [
-//         { id: 1, label: 'Campus Security', correct: false },
-//         { id: 2, label: 'IT Help Desk', correct: false },
-//         { id: 3, label: 'Student Wellness', correct: true },
-//         { id: 4, label: 'Sports Centre', correct: false },
-//     ],
-
-//     onCorrect: {
-//         destination: 'StudentWellness',
-//         campusMap: {
-//             from: 'SarahBaartmanHall',
-//             to: 'StudentWellness',
-//             nextScene: 'DestinationDialogue'
-//         }
-//     }
-// },
-
-    
 
 };
 

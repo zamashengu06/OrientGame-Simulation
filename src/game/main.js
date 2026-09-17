@@ -11,6 +11,7 @@ import '../components/LevelsPage.css';
 import { PredicamentScene } from './scenes/PredicamentScene';
 import {PickingChoicesScene} from './scenes/PickingChoicesScene';
 import { AvatarPreviewScene } from './scenes/AvatarPreviewScene';
+import {ScoreScene} from './scenes/ScoreScene';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -34,7 +35,8 @@ const config = {
         PickingChoicesScene,
         DestinationDialogue,
         CampusMap,
-        AvatarPreviewScene
+        AvatarPreviewScene, 
+        ScoreScene
     ],
     entities:[Avatar]
 };

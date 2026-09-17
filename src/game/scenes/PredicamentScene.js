@@ -53,6 +53,8 @@ export class PredicamentScene extends Scene
         if(gameState.avatarConfig?.tint) {
             this.avatar.setTint(gameState.avatarConfig.tint);
         }
+        // make them sad when they explain their story
+        this.avatar.setLayer('expression', 'Face/Sad.png');
 
         const bubbleWidth = this.scale.width * 0.55;
         const bubbleHeight = 140;
