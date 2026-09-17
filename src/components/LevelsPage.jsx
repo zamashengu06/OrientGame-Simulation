@@ -1,10 +1,9 @@
 import { Levels } from "../data/LevelsData";
 import "./LevelsPage.css";
 import lockIcon from "/lock.png";
-<<<<<<< src/components/LevelsPage.jsx
-import scoreBadgeIcon from "/assets/scoreBadge.png"
 import gameLogo from "/assets/gamelogo.svg"
 import scoreBadgeIcon from "/assets/scoreBadge.png";
+import scoreLabelIcon from "/assets/score.png";
 
 import { gameState } from "../game/gameState";
 import { isLevelUnlocked } from "../data/ScenariosData";
@@ -30,6 +29,7 @@ return(
             <div className="score-badge">
                 <img src={scoreBadgeIcon} className="score-badge-img" />
                 <span className="score-badge-text">{score}</span>
+                <img src={scoreLabelIcon} alt="score label" className="score-label-img" />
             </div>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">

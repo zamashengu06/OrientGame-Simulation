@@ -37,6 +37,7 @@ export class Preloader extends Scene
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
         this.load.image('score', "scoreBadge.png");
+        this.load.image('scoreT', "score.png");
         this.load.image('campus-map', 'campus-map.webp');
         //this.load.image('avatar', 'avatar.png')
         //this.load.image('fa-background', 'fa-background.png');

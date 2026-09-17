@@ -8,8 +8,10 @@ export class ScoreScene extends Scene {
     }
 
     create() {
-        console.log(this.textures.exists('score'));
-        this.scoreImage = this.add.image(this.scale.width - 110, 60, 'score').setScale(0.085,0.15);
+        
+        this.scoreImage = this.add.image(this.scale.width - 110, 60, 'score').setScale(0.09,0.15);
+        this.scoreTImage = this.add.image(this.scale.width - 95, 105, 'scoreT').setScale(0.05, 0.05);
+        
         this.scoreText = this.add.text(this.scale.width - 100, 60, `${gameState.score || 0}`, {
             font: 'bold 22px monospace',
             fill: '#040522'
