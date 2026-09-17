@@ -4,6 +4,7 @@ import lockIcon from "/lock.png";
 import gameLogo from "/assets/gamelogo.svg"
 import scoreBadgeIcon from "/assets/scoreBadge.png";
 import scoreLabelIcon from "/assets/score.png";
+import { Home } from 'lucide-react';
 
 import { gameState } from "../game/gameState";
 import { isLevelUnlocked } from "../data/ScenariosData";
@@ -31,6 +32,14 @@ return(
                 <span className="score-badge-text">{score}</span>
                 <img src={scoreLabelIcon} alt="score label" className="score-label-img" />
             </div>
+            {/* Home button  */}
+            <button
+                className="levels-home-btn"
+                onClick={onGoHome}
+                aria-label="Back to home"
+            >
+                <Home size={20} />
+            </button>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">
             {Levels.map((level) =>  {
