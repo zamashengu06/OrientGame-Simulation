@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
+import { soundManager } from '../SoundManager';
 import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
 
 
@@ -35,6 +36,7 @@ export class Preloader extends Scene
     {
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
+        this.load.image('score', "scoreBadge.png");
         this.load.image('campus-map', 'campus-map.webp');
         //this.load.image('avatar', 'avatar.png')
         //this.load.image('fa-background', 'fa-background.png');
@@ -60,17 +62,25 @@ export class Preloader extends Scene
 
         //sounds for the picking choices thingie
         this.load.audio('correctAnswer', 'correctAnswer.wav');
-        this.load.audio('wrongAnswer', 'wrongAnswer.wav');
+        this.load.audio('wrongAnswer', 'wrongAns.mp3');
 
         //sound for the game duration
         this.load.audio('GameSound', 'GameSound.wav');
+
+        this.load.image("clock", "clock.png");
+        this.load.audio('timeUpSound', "approachingTimeUp.mp3");
+        
+        
 
     }
 
     create ()
     {
-        //start the background music, looping forever, a bit quieter than sound effects
-        this.sound.add('GameSound', { loop: true, voluem: 0.4 }).play();
+        if (!this.scene.isActive('ScoreScene')) {
+            this.scene.launch('ScoreScene');
+        }
+        soundManager.init(this);
+        soundManager.playMusic();
         
         const startLevel = (levelId) => {
 
