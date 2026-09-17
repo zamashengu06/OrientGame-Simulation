@@ -2,9 +2,9 @@ export default class Timer{
     constructor(scene, config){
         this.scene = scene;
         this.remaining = config.durationMs;
-        //this.onTick = config.onTick;
         this.over = config.over;
         this.createTimerUI(config.x, config.y, config.durationMs);
+        this.timerSound = null;
 
         this.timerEvent = scene.time.addEvent({
             delay:1000,
@@ -41,17 +41,39 @@ export default class Timer{
 
     updateTimerUI(){
         
-        this.timerText.setColor('#040522');
-
         this.timerText.setText(this.formatTime()).setScale(1.1, 1.6);
-        if (this.remaining <= 10000){
+        
+        if (this.remaining == 5000){
+            this.timerText.setColor('#970101');
+            this.timerSound= this.scene.sound.add('timeUpSound');
+            this.timerSound.play({seek: 5, duration: 7, volume: 1.5});
+            
+        }
+        else if (this.remaining <= 5000){
             this.timerText.setColor('#970101');
         }
+        else{
+            this.timerText.setColor('#040522');
+        }
+        
     }
-    
-    // handleTimeUp(){
-    //     //method that handles what happens when time is over
-    // }
+
+    showTimeUpMessage(){
+        return this.scene.add.text(
+            this.scene.scale.width / 2,
+            this.scene.scale.height * 0.4,
+            "Time's up!",
+            {
+                fontFamily: 'Georgia',
+                fontSize: 60,
+                color: '#fff7d9',
+                backgroundColor: '#650202b4',
+                padding: { x: 16, y: 8 },
+                fontStyle: 'bold'
+            }
+        ).setOrigin(0.5)
+        .setDepth(1000);
+    }
 
     tick(){
         this.remaining-=1000;
@@ -59,10 +81,17 @@ export default class Timer{
 
         if(this.remaining<=0){
             this.timerEvent.remove();
-            this.over?.();
+            this.showTimeUpMessage();
+            this.scene.time.delayedCall(50, () => this.over?.());
+
         }
 
     }
 
-    destroy(){this.timerEvent.remove();}
+    destroy(){this.timerEvent.remove();
+        if (this.timerSound){
+            this.timerSound.stop();
+            this.timerSound.destroy();
+        }
+    }
 }
