@@ -62,6 +62,9 @@ function SexPicker({ currentSex, onChange }) {
 export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
     const [draftConfig, setDraftConfig] = useState(initialConfig);
     const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
+    const [name, setName] = useState("");  // name lives here now
+
+    const canConfirm = name.trim().length > 0;
 
     return (
         
@@ -74,7 +77,18 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
                 </div>
             </div>
 
-            <div className="picker-panel">                       
+            <div className="picker-panel">   
+                <div className="picker-row name-picker-row">
+                    <span>Name your Avatar</span>
+                    <input
+                        className="name-input"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Enter your name"
+                        maxLength={20}
+                    />
+                </div>                    
                 {Object.entries(AvatarOptions).map(([layerName, options]) => (
                     <LayerPicker
                         key={layerName}
@@ -104,7 +118,7 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
                     }}
                 />
                 {/**submit the final configuration of the avatar */}
-                <button className = "picker-row-Cbutton" onClick={() => onConfirm(draftConfig)}>Confirm</button>
+                <button className = "picker-row-Cbutton" disabled={!canConfirm} onClick={() => onConfirm(draftConfig, name.trim())}>Confirm</button>
             </div>
         </div>
     );
