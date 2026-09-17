@@ -4,16 +4,8 @@ import { CrosswordWords } from '../../data/CrosswordData.js';
 import { gameState } from '../gameState.js';
 
 /*
-CrosswordScene
---------------
-Level 2, in full. Shows 3 category "boards" (CPS, OIC, SWS) side by side,
-each holding its own 3 clues. Clicking a clue reveals that word's row of
-rounded gold letter cells and lets the player type an answer. Correct
-answers lock in; wrong answers shake and clear so they can try again.
-"Hard" clues get a hint button once selected.
+WordQuestScene
 
-Finishing all 9 words marks the level as done and returns to the Levels
-screen.
 */
 
 const CATEGORY_STYLE = {
@@ -32,7 +24,7 @@ export class CrosswordScene extends Scene
     init()
     {
         this.cameras.main.setBackgroundColor(0x10175E);
-        this.selectedWordId = null;
+        this.selectedWordId = null; 
         this.typedLetters = '';
         this.solvedWordIds = new Set();
         this.wordRows = {};
@@ -63,6 +55,7 @@ export class CrosswordScene extends Scene
         const coverScale = Math.max(this.scale.width / bg.width, this.scale.height / bg.height);
         bg.setScale(coverScale);
 
+        // makes a dark overlay keeping the bg visible but faint
         this.add.rectangle(
             this.scale.width / 2, this.scale.height / 2,
             this.scale.width, this.scale.height,
@@ -70,24 +63,24 @@ export class CrosswordScene extends Scene
         );
     }
 
-    // the "CROSSWORD" 
+    // the "wordquest" 
     drawTitle()
     {
-        if (this.textures.exists('crossword-logo'))
+        if (this.textures.exists('wordquest-logo'))
         {
-            const title = this.add.image(this.scale.width / 2, 46, 'crossword-logo');
+            const title = this.add.image(this.scale.width / 2, 46, 'wordquest-logo');
             // title.setDisplaySize(Math.min(360, title.width), Math.min(90, title.height) * (Math.min(360, title.width) / title.width));
             title.setScale(0.4);
         }
         else
         {
-            console.warn('CrosswordScene: "crossword-logo" asset not found yet — using plain text instead. Drop it at public/assets/crossword-title.png.');
-            this.add.text(this.scale.width / 2, 40, 'CROSSWORD', {
+            console.warn('CrosswordScene: "wordquest-logo" asset not found yet — using plain text instead. Drop it at public/assets/wordquest-logo.png.');
+            this.add.text(this.scale.width / 2, 40, 'WORDQUEST', {
                 fontFamily: 'Nunito', fontSize: 30, fontStyle: 'bold', color: '#F5EFE0'
             }).setOrigin(0.5);
         }
 
-        this.add.text(this.scale.width / 2, 86,
+        this.add.text(this.scale.width / 2, 100,
             '9 words, 3 areas — click a clue, then type your answer.',
             { fontFamily: 'Nunito', fontSize: 14, color: '#E4D3A5' }
         ).setOrigin(0.5);
@@ -196,7 +189,7 @@ export class CrosswordScene extends Scene
         return hintY + 26 + 26;
     }
 
-    // Cells are Graphics objects rather than plain rectangles specifically
+    // cells are Graphics objects rather than plain rectangles specifically
     // so they can be rounded — Phaser's basic rectangle shape can't have
     // rounded corners on its own.
     drawCell(graphics, x, y, size, state)
@@ -216,6 +209,7 @@ export class CrosswordScene extends Scene
         graphics.strokeRoundedRect(x, y, size, size, 6);
     }
 
+    // selects a clue
     selectWord(wordId)
     {
         if (this.solvedWordIds.has(wordId)) return;

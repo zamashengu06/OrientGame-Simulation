@@ -42,32 +42,32 @@ export class LevelIntroScene extends Scene
     // this is the full-screen background image, blurred and dimmed 
     drawBackground()
     {
-        if (!this.textures.exists('level-intro'))
+        if (!this.textures.exists('homepage-bg'))
         {
-            console.warn('LevelIntroScene: "level-intro" background not found — using a plain colour instead.');
+            console.warn('LevelIntroScene: "homepage-bg" background not found — using a plain colour instead.');
             return;
         }
 
-        const bg = this.add.image(this.scale.width / 2, this.scale.height / 2, 'level-intro');
+        //scale to cover the entire screen
+        const bg = this.add.image(this.scale.width / 2, this.scale.height / 2, 'homepage-bg');
         const coverScale = Math.max(this.scale.width / bg.width, this.scale.height / bg.height);
         bg.setScale(coverScale);
 
-        // Blur is a WebGL-only "postFX" effect — quality/x/y/strength/colour/steps.
-        // Kept fairly strong so the image reads as soft atmosphere, not a sharp photo.
-        if (bg.postFX)
+        // blurs the background to make less distracting -- dont think it works tho
+        if (bg.preFX)
         {
-            bg.postFX.addBlur(1, 0, 0, 2, 0xffffff, 4);
+            bg.preFX.addBlur(4,4,2);
         } else {
             console.warn('LevelIntroScene: blur effect not supported here — showing background without blur.');
         }
         
 
-        // Dark scrim on top of the blur so the gold/white text stays readable
+        // makes a dark scrim on top of the blur so the gold/white text stays readable
         // regardless of how bright the underlying image is.
         this.add.rectangle(
             this.scale.width / 2, this.scale.height / 2,
             this.scale.width, this.scale.height,
-            0x10175E, 0.55
+            0x10175E, 0.65
         );
     }
 
@@ -115,11 +115,11 @@ export class LevelIntroScene extends Scene
     buildGlassPanel()
     {
         const panelWidth = Math.min(720, this.scale.width * 0.85);
-        const panelHeight = Math.min(520, this.scale.height * 0.8);
+        const panelHeight = Math.min(520, this.scale.height * 0.75);
         const panelX = (this.scale.width - panelWidth) / 2;
         const panelY = (this.scale.height - panelHeight) / 2;
 
-        // Soft glow behind the panel  since Phaser has no native
+        // s with a soft glow behind the panel  since Phaser has no native
         // drop-shadow for shapes.
         const glow = this.add.graphics().setDepth(2);
         for (let i = 4; i >= 1; i--)
@@ -134,7 +134,7 @@ export class LevelIntroScene extends Scene
 
         // a glass panel itself — light, translucent, frosted-looking
         const panel = this.add.graphics().setDepth(3);
-        panel.fillStyle(0xF5EFE0, 0.14);
+        panel.fillStyle(0xF5EFE0, 0.30);
         panel.fillRoundedRect(panelX, panelY, panelWidth, panelHeight, 26);
         panel.lineStyle(2, 0xE3A857, 0.9);
         panel.strokeRoundedRect(panelX, panelY, panelWidth, panelHeight, 26);
@@ -142,7 +142,7 @@ export class LevelIntroScene extends Scene
         // a subtle inner highlight line near the top, to sell the
         // "glass" feel a little further
         panel.lineStyle(1, 0xFFFFFF, 0.25);
-        panel.strokeRoundedRect(panelX + 6, panelY + 6, panelWidth - 12, 40, 20);
+        panel.strokeRoundedRect(panelX + 6, panelY + 6, panelWidth - 12, 58, 25);
 
         this.layoutContent(panelX, panelY, panelWidth, panelHeight);
     }
@@ -150,48 +150,70 @@ export class LevelIntroScene extends Scene
     layoutContent(panelX, panelY, panelWidth, panelHeight)
     {
         const centerX = panelX + panelWidth / 2;
-        let y = panelY + 46;
+        
+        //title
+        const titleY = panelY + 35;
 
-        this.add.text(centerX, y, this.intro.title, {
+        this.add.text(centerX, titleY, this.intro.title, {
             fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#E3A857',
         }).setOrigin(0.5).setDepth(4);
-        y += 56;
+        //y += 56;
+        let y = panelY + 95;
 
         this.intro.bodyLines.forEach((line) => {
             const t = this.add.text(centerX, y, line, {
-                fontFamily: 'Nunito', fontSize: 17, color: '#FFFDF5',
+                fontFamily: 'Nunito', fontSize: 18, fontStyle: 'bold',color: '#FFFDF5',
                 wordWrap: { width: panelWidth - 80 }, align: 'center'
             }).setOrigin(0.5).setDepth(4);
             y += t.height + 10;
         });
 
-        y += 18;
+        y += 15;
 
+        //bullet text
         const bulletGap = 36;
-        const bulletTexts = this.intro.bullets.map((b) => `✦ ${b}`);
-        const totalBulletsWidth = bulletTexts.reduce((sum, b) => sum + b.length * 9 + bulletGap, 0);
+
+        const bulletObjects = this.intro.bullets.map((b) => {
+            return this.add.text(0, 0, `✦ ${b}`, {
+                fontFamily: 'Nunito',
+                fontSize: 16,
+                fontStyle: 'bold',
+                color: '#E3A857',
+                stroke: '#10175E',
+                strokeThickness: 3
+            }).setVisible(false);
+        });
+
+        const totalBulletsWidth =
+            bulletObjects.reduce((sum, text) => sum + text.width, 0)
+            + bulletGap * (bulletObjects.length - 1);
+
         let bulletX = centerX - totalBulletsWidth / 2;
 
-        bulletTexts.forEach((bulletLabel) => {
-            const bulletText = this.add.text(bulletX, y, bulletLabel, {
-                fontFamily: 'Nunito', fontSize: 15, fontStyle: 'bold', color: '#E3A857'
-            }).setDepth(4);
+        bulletObjects.forEach((bulletText) => {
+            bulletText
+                .setPosition(bulletX, y)
+                .setVisible(true)
+                .setDepth(4);
+
             bulletX += bulletText.width + bulletGap;
         });
-        y += 50;
 
+        
+        y += 55;
+        // mission statement
         this.intro.missionLines.forEach((line, i) => {
             const t = this.add.text(centerX, y, line, {
                 fontFamily: 'Nunito',
-                fontSize: i === 0 ? 19 : 15,
-                fontStyle: i === 0 ? 'bold' : 'normal',
-                color: i === 0 ? '#FFFDF5' : '#E4D3A5',
+                fontSize: i === 0 ? 22 : 17,
+                fontStyle: 'bold',
+                color: i === 0 ? '#FFFFFF' : '#F5EFE0',
                 wordWrap: { width: panelWidth - 90 }, align: 'center'
             }).setOrigin(0.5).setDepth(4);
-            y += t.height + 8;
+            y += t.height + 10;
         });
 
-        y += 22;
+        y += 50;
         this.showStartButton(centerX, y);
     }
 

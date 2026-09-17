@@ -60,7 +60,7 @@ export class Preloader extends Scene
 
         this.load.image('level-intro', 'level-intro.png');
         this.load.image('crossword-bg', 'crossword-bg.png');
-        this.load.image('crossword-logo', 'crossword-title.png');
+        this.load.image('wordquest-logo', 'wordquest-logo.png');
 
         //sounds for the picking choices thingie
         this.load.audio('correctAnswer', 'correctAnswer.wav');

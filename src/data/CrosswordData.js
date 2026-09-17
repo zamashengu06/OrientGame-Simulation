@@ -33,16 +33,16 @@ export const CrosswordWords = [
     {
         id: 'consent',
         category: 'OIC',
-        categoryLabel: 'Sex, Consent & Respect',
+        categoryLabel: 'Sex health & boundaries',
         answer: 'CONSENT',
         clue: 'The principle that requires an active and voluntary "yes," especially relating to sexual activity.',
         hard: true,
-        hint: "It starts with C — it's the opposite of just assuming someone is okay with something.",
+        hint: "It starts with C — it is to give permission for something to happen.",
     },
     {
         id: 'respect',
         category: 'OIC',
-        categoryLabel: 'Sex, Consent & Respect',
+        categoryLabel: 'Sex health & boundaries',
         answer: 'RESPECT',
         clue: "Treating another person's boundaries and choices with consideration.",
         hard: true,
@@ -51,7 +51,7 @@ export const CrosswordWords = [
     {
         id: 'support',
         category: 'OIC',
-        categoryLabel: 'Sex, Consent & Respect',
+        categoryLabel: 'Sex health & boundaries',
         answer: 'SUPPORT',
         clue: 'What OIC provides to survivors.',
         hard: true,
@@ -62,7 +62,7 @@ export const CrosswordWords = [
     {
         id: 'mental',
         category: 'SWS',
-        categoryLabel: 'Health & Wellbeing',
+        categoryLabel: 'Wellbeing',
         answer: 'MENTAL',
         clue: 'One aspect of wellbeing that is important to look after.',
         hard: true,
@@ -71,7 +71,7 @@ export const CrosswordWords = [
     {
         id: 'counselling',
         category: 'SWS',
-        categoryLabel: 'Health & Wellbeing',
+        categoryLabel: 'Wellbeing',
         answer: 'COUNSELLING',
         clue: 'What service can students access for emotional or psychological challenges?',
         hard: true,
@@ -80,7 +80,7 @@ export const CrosswordWords = [
     {
         id: 'stress',
         category: 'SWS',
-        categoryLabel: 'Health & ellbeing',
+        categoryLabel: 'Wellbeing',
         answer: 'STRESS',
         clue: 'Something university students may experience that SWS can help you manage.',
         hard: true,

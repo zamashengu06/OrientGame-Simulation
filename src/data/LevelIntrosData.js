@@ -10,7 +10,7 @@ export const LevelIntros = {
         bullets: ['Safety', 'Personal Boundaries', 'Wellbeing'],
         missionLines: [
             "Your mission:",
-            "Complete the crossword — we've hidden what you need to know.",
+            "Complete the Word Quest — we've hidden what you need to know.",
             "9 words, 3 areas. Can you uncover them all?",
         ],
         nextScene: 'CrosswordScene',
