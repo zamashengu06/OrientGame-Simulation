@@ -19,17 +19,17 @@ export const Destinations = {
         backgroundKey:'cs-background',
         npcHeadKey: 'npc-head',
         messages:[
-            "Quest complete 🎉! You have found the Career Services Builing by Hoerikwaggo on your left",
+            "Quest complete 🎉! You have found the Career Services office by Hoerikwaggo on your right",
             "Career Services is available to help you learn about career opportunities, develop your employability skills, and access support for planning your future career."
         ]
 
     },
-    //next destination goes here, use same format above please
+
     DisabilityServices: {
         backgroundKey: 'sb-background',
         npcHeadKey: 'npc-head',
         messages: [
-            "Quest complete! 🎉 You found the Disability Services Office at Steve Biko Building!",
+            "Quest complete! 🎉 You have found the Disability Services Office at Steve Biko Building!",
             "Your disability shouldn't be a barrier to your UCT journey. Disability Services can help put the right support and accomodations in place so you can focus on what matters - making the most of your time at UCT. 💙",
 
         ]

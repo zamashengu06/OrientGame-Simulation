@@ -13,6 +13,7 @@ import {PickingChoicesScene} from './scenes/PickingChoicesScene';
 import { AvatarPreviewScene } from './scenes/AvatarPreviewScene';
 import { LevelIntroScene } from './scenes/LevelIntroScene';
 import { CrosswordScene } from './scenes/CrosswordScene';
+import {ScoreScene} from './scenes/ScoreScene';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -38,7 +39,8 @@ const config = {
         CampusMap,
         AvatarPreviewScene,
         LevelIntroScene,
-        CrosswordScene,
+        CrosswordScene, 
+        ScoreScene,
     ],
     entities:[Avatar]
 };
