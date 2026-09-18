@@ -41,6 +41,13 @@ export class Preloader extends Scene
         this.load.image('campus-map', 'campus-map.webp');
         this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});
 
+        this.load.image('landscape picture-graduation', 'landscape picture-graduation.png');
+        this.load.image('uct_logo', 'UCT-logo.png');
+        this.load.image('ribbon_gold', 'GoldRibbon.png');
+        this.load.image('ribbon_silver', 'silverRibbon.png');
+        this.load.image('ribbon_bronze', 'bronze.png');
+        this.load.image('rugbyField', 'Rugby Field.png');
+
 
         this.load.image('fa-background', 'fa-background.png');
         this.load.image('sciquest-load', 'gamelogo.svg');

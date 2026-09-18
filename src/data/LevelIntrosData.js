@@ -44,6 +44,24 @@ export const LevelIntros = {
             "5 people, 5 roles. Get them all right before time runs out!",
         ],
         nextScene: 'Matching Scene',
+    },
+    4: {
+        title: 'Welcome to Level 4',
+        bodyLines: [
+            "UCT has some technical services such as your wifi, ICTS, etc that you need to know about",
+            "Knowing what these are and the serives they each provide is essential to your uni life here!",
+        ],
+        bullets: ['WIFI', 'Amathuba', 'PeopleSoft'],
+        missionLines: [
+            "Your mission:",
+            "This one is different - it's called Whack-a-cateogry.",
+            "A wheel will spin and land on one of four categories",
+            "Once it lands, facts about that category will pop up on screen, some are true, some false.",
+            "Tap the correct ones as fast as you can before they disappear to earn points.",
+            "But watch out, tapping a wrong one costs you points",
+            "Once you done with all categories, you will see you final score.",
+             "Ready? Lets go!",
+        ],
+        nextScene: 'CategoriesQuizScene',
     }
-
 };
