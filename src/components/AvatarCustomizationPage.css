@@ -20,6 +20,26 @@
     z-index: 0;
 }
 
+.name-picker-row {
+    align-items: center;
+}
+
+.name-input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(245, 239, 224, 0.3);
+    font-size: 1rem;
+    background: #F5EFE0;
+    color: #10175E;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.name-input::placeholder {
+    color: rgba(16, 23, 94, 0.5);
+}
+
 .preview-panel {
     position: relative;
     z-index: 1;

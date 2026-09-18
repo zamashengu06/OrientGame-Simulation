@@ -10,7 +10,7 @@ export const gameState = {
     destination: null,  // // which building the player is headed to, e.g. 'FinancialAid'
     avatarConfig: null,
     score :0,
-    levelScores: {},
+    levelScores: { 1: 0, 2: 0, 3: 0, 4: 0},
     completedScenarios: [], //scenario keys the player has finished
 
     musicOn: true,
