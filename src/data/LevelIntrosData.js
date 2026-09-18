@@ -31,6 +31,19 @@ export const LevelIntros = {
         ],
         nextScene: 'CrosswordScene',
     },
+    3: {
+        title: 'Welcome to Level 3',
+        bodyLines: [
+            "You've learned about the people who keep this campus running.",
+            "But do you really understand to what they actually do?",
+        ],
+        bullets: ['Leadership', 'Who to Ask', 'Role description'],
+        missionLines: [
+            "Your mission:",
+            "Complete the Match — connect each person to their role.",
+            "5 people, 5 roles. Get them all right before time runs out!",
+        ],
+        nextScene: 'Matching Scene',
+    }
 
-    // Khanyi and Zama yall can put yalls here
 };
