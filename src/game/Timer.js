@@ -59,7 +59,7 @@ export default class Timer{
     }
 
     showTimeUpMessage(){
-        return this.scene.add.text(
+        this.timerMessage = this.scene.add.text(
             this.scene.scale.width / 2,
             this.scene.scale.height * 0.4,
             "Time's up!",
@@ -73,6 +73,7 @@ export default class Timer{
             }
         ).setOrigin(0.5)
         .setDepth(1000);
+        return this.timerMessage;
     }
 
     tick(){
@@ -81,7 +82,9 @@ export default class Timer{
 
         if(this.remaining<=0){
             this.timerEvent.remove();
+            
             this.showTimeUpMessage();
+            //this.destroy();
             this.scene.time.delayedCall(50, () => this.over?.());
 
         }
@@ -89,6 +92,10 @@ export default class Timer{
     }
 
     destroy(){this.timerEvent.remove();
+        if (this.timerMessage){
+            this.timerMessage.destroy();
+            this.timerMessage = null;
+        }
         if (this.timerSound){
             this.timerSound.stop();
             this.timerSound.destroy();
