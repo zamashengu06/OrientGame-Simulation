@@ -12,4 +12,8 @@ export const gameState = {
     score :0,
     levelScores: {},
     completedScenarios: [], //scenario keys the player has finished
+
+    musicOn: true,
+    soundOn: true,
+    gameStarted: false, // has the player interacted with the game yet - phaser?
 }

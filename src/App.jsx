@@ -44,7 +44,9 @@ function App() {
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => setScreen('customize')} />}   
+            {screen === 'home' && <HomePage onPlay={() => {
+                gameState.gameStarted = true;
+                setScreen('customize')}} />}   
             {screen === 'intro' && (
                 <Intro
                    onIntroComplete={(name) => {   // what happens when intro is finished - the players name is set to the App
@@ -67,6 +69,7 @@ function App() {
                 />
             )}
 
+            
             {screen === 'levels' && (
                 <LevelsPage 
                 onSelectLevel = {(levelId)=>{
@@ -75,6 +78,7 @@ function App() {
                     EventBus.emit('level-selected', levelId); 
                     setScreen('game');}
                 }
+                onGoHome = {() => setScreen('home')}
                 /> 
             )} 
             

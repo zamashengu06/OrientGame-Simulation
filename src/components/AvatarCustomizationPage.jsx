@@ -2,6 +2,7 @@ import { AvatarOptions } from "../data/avatarOptions";
 import { skinTones } from "../data/avatarOptions";
 import { EventBus } from "../game/EventBus";
 import React, {useState} from "react";
+import { Home } from "lucide-react";
 import AvatarPreview from "./AvatarPreview";
 import "./Intro.css";
 import "./avatarCustomizationPage.css";
@@ -59,13 +60,22 @@ function SexPicker({ currentSex, onChange }) {
     );
 }
 
-export default function AvatarCustomizationPage({ initialConfig, onConfirm }) {
+export default function AvatarCustomizationPage({ initialConfig, onConfirm , onGoHome}) {
     const [draftConfig, setDraftConfig] = useState(initialConfig);
     const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
 
     return (
         
-        <div className="customization-page">                 
+        <div className="customization-page"> 
+            {/* Home button  */}
+            <button
+                className="levels-home-btn"
+                onClick={onGoHome}
+                aria-label="Back to home"
+            >
+                <Home size={20} />
+            </button>
+
 
             <div className="preview-panel">                   
                 <div className="preview-frame"> 

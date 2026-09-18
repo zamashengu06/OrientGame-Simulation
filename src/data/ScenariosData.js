@@ -101,7 +101,7 @@ export function getScenarioKeysForLevel(levelId) {
 
 //level 1 is always open, any later level unlocks once every scenario belonging to the previous level has been completed by the player.
 export function isLevelUnlocked(levelId, completedScenarios = []) {
-    if(levelId == 1) return true;
+    if(levelId == 1 || levelId == 2) return true;
 
     const previousLevelScenarios = getScenarioKeysForLevel(levelId - 1);
 
