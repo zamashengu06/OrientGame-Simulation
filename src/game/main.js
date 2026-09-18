@@ -17,6 +17,8 @@ import {ScoreScene} from './scenes/ScoreScene';
 
 import { MatchingScene } from './scenes/MatchingScene';
 import { PauseMenuScene } from './scenes/PauseMenuScene';
+import { CategoriesQuizScene } from './scenes/CategoriesQuizScene';
+import { GraduateScene } from './scenes/GraduationScene';
 
 
 // Find out more information about the Game Config at:
@@ -47,6 +49,8 @@ const config = {
         CrosswordScene, 
         ScoreScene,
         PauseMenuScene,
+        CategoriesQuizScene,
+        GraduateScene,
     ],
     entities:[Avatar]
 };
