@@ -4,6 +4,8 @@ import { Scene } from "phaser";
 import Timer from "../Timer.js"
 import { soundManager } from '../SoundManager';
 import { gameState } from "../gameState.js";
+import { addPauseButton } from "../Pausebutton.js";
+
 /* CampusMap scene:
 a scene in Phaser is basically one full screen of the game like a slide in a slideshow
  */
@@ -25,7 +27,7 @@ const LOCATIONS = {
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
     DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
-    CareerServices: {x:504, y:97, label: 'Career Services'},
+    CareerServices: {x:464, y:97, label: 'Career Services'},
 
 
     // will add more buildings here as we build more scenrio scenes)
@@ -61,15 +63,15 @@ const ROUTES = {
         { x: 615, y:251 },
         { x: 545, y:220 },
         { x: 548, y:174 },
-        { x: 471, y:147 },
-        { x: 471, y:147 },
+        { x: 451, y:146 },
+        { x: 483, y:118 },
 
 
     ],
     'CareerServices->DisabilityServices': [
-        {x: 540, y: 97},
-        {x: 571, y: 101},
-        {x: 586, y: 116},
+        {x: 516, y: 85},
+        {x: 548, y: 88},
+        {x: 572, y: 104},
 
     ],
 }
@@ -157,9 +159,12 @@ export class CampusMap extends Scene {
         });
 
 
+        addPauseButton(this);
         // How does React know when a scene is ready and running?
         EventBus.emit('current-scene-ready', this);
         // via the EventBus
+
+
     }
 
 

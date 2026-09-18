@@ -3,6 +3,7 @@ import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { Destinations } from '../../data/Destinationsdata'
 import { getNextScenarioId } from '../../data/ScenariosData.js';
+import { addPauseButton } from '../Pausebutton.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
 // this.scene.start('FinancialAidDialogue', {
@@ -34,7 +35,7 @@ export class DestinationDialogue extends Scene
         this.drawBackground();
         this.buildDialogueBox();
         this.startDialogue();
- 
+        addPauseButton(this);
         EventBus.emit('current-scene-ready', this);
     }
 

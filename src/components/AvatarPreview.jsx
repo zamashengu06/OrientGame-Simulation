@@ -15,6 +15,7 @@ export default function AvatarPreview({width = 280, height = 430, mode = 'body',
     const gameRef = useRef(null);
 
     useEffect(() => {
+        
         gameRef.current = new Phaser.Game({
             type: Phaser.AUTO,
             width,
@@ -24,8 +25,15 @@ export default function AvatarPreview({width = 280, height = 430, mode = 'body',
             // scene: [AvatarPreviewScene]
         });
 
-        gameRef.current.scene.add('AvatarPreviewScene', AvatarPreviewScene, false);        
+        
+
+        gameRef.current.scene.add('AvatarPreviewScene', AvatarPreviewScene, false);   
+        
+        
+
         gameRef.current.scene.start('AvatarPreviewScene', {mode, avatarScale, avatarOffsetY, faceOffsetX, faceOffsetY});
+
+        
 
         //clean up this mini game instance when the component unmounnts,
         //so switching screens does not leave it running in the background

@@ -3,7 +3,7 @@ import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
 import { soundManager } from '../SoundManager';
 import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
-import { getScenarioKeysForLevel } from '../../data/ScenariosData';
+
 
 export class Preloader extends Scene
 {
@@ -38,7 +38,7 @@ export class Preloader extends Scene
         this.load.setPath('assets');
         this.load.image('score', "scoreBadge.png");
         this.load.image('scoreT', "score.png");
-        this.load.image('campus-map', 'campus-map.webp');
+        
         //this.load.image('avatar', 'avatar.png')
         //this.load.image('fa-background', 'fa-background.png');
         this.load.svg('gamelogo', 'gamelogo.svg');
@@ -74,6 +74,14 @@ export class Preloader extends Scene
 
         this.load.image("clock", "clock.png");
         this.load.audio('timeUpSound', "approachingTimeUp.mp3");
+
+        // for the naivagtion
+        this.load.image('pause-icon', 'icons/pause-icon.png');
+        this.load.image('volume2-icon', 'icons/volume2-icon.png');
+        this.load.image('volumex-icon', 'icons/volumex-icon.png');
+        this.load.image('music-icon', 'icons/music-icon.png');
+        this.load.image('music-icon', 'icons/logout-icon.png');
+        this.load.image('music-icon', 'icons/x-icon.png');
         
         
 
@@ -81,25 +89,28 @@ export class Preloader extends Scene
 
     create ()
     {
+        
         if (!this.scene.isActive('ScoreScene')) {
             this.scene.launch('ScoreScene');
         }
         soundManager.init(this);
-        soundManager.playMusic();
+
+        if (gameState.gameStarted && gameState.musicOn) 
+        {
+            soundManager.playMusic();
+        }
+        
         
         const startLevel = (levelId) => {
 
             const scenarioKeys = getAllScenarioKeysOrdered(levelId);
             const firstScenarioId = scenarioKeys[0];
 
-       
+            if (levelId >= 1 && levelId <=4) {
+                this.scene.start('LevelIntroScene', {levelId});
+            
+            } 
 
-            if (gameState.selectedLevel === 2) {
-                this.scene.start('LevelIntroScene', {levelId: 2});
-
-            } else {
-                this.scene.start('PredicamentScene', { scenarioId: firstScenarioId}); // level 1 as normal
-            }
 
             // if(firstScenarioId) {
             //     this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
@@ -112,7 +123,8 @@ export class Preloader extends Scene
         if (gameState.selectedLevel) {
             startLevel(gameState.selectedLevel);
 
-        } else {
+        } 
+        else {
             EventBus.once('level-selected', (levelId) => {
                 gameState.selectedLevel = levelId;
                 startLevel(levelId)

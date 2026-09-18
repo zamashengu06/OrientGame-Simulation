@@ -1,5 +1,6 @@
 import "./Intro.css";   //importing the styling rules 
 import React, { useEffect, useState } from "react";
+import { Home } from "lucide-react";
 import welcomepage from "/assets/Welcoming.png"; 
 import {Game} from "../game/scenes/Game";
 import { Preloader } from "../game/scenes/Preloader";  
@@ -7,7 +8,7 @@ import AvatarPreview from "../components/AvatarPreview";
 
 const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on
 
-export default function intro({ onIntroComplete }) { //this controls which of the 3 screens is currently showing between the welcome background or the prompting the user for their name or the speech bubble.
+export default function intro({ onIntroComplete, onGoHome }) { //this controls which of the 3 screens is currently showing between the welcome background or the prompting the user for their name or the speech bubble.
 
     const [step, setStep] = useState("welcome");  // step ="welcome", we are currently on the welcome screen | setStep() - change which screen we are on 
     const [name, setName] = useState("");   //useState is empty because the player hasnt yet typed the name, one they do, setName will update it 
@@ -30,6 +31,16 @@ export default function intro({ onIntroComplete }) { //this controls which of th
 
     return (     //where react decides what should appear on the screen 
         <div className="intro-root">               {/*the box that contains the entire introduction screen*/}
+            {/* Home button  */}
+      
+            <button
+                className="levels-home-btn"
+                onClick={onGoHome}
+                aria-label="Back to home"
+            >
+                <Home size={20} />
+            </button>   
+                           
             <img src={welcomepage} alt="" aria-hidden="true" className="intro-bg" />     {/*use the image provided for the welcoming intro - connect it to the  styling css which determines where and how big the background is*/}
             <div className="intro-scrim" />     
 

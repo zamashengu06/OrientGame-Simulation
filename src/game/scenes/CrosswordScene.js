@@ -2,6 +2,7 @@ import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 import { CrosswordWords } from '../../data/CrosswordData.js';
 import { gameState } from '../gameState.js';
+import { addPauseButton } from '../Pausebutton.js';
 
 /*
 WordQuestScene
@@ -37,7 +38,7 @@ export class CrosswordScene extends Scene
         this.buildClueBoards();
 
         this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
-
+        addPauseButton(this);
         EventBus.emit('current-scene-ready', this);
     }
 

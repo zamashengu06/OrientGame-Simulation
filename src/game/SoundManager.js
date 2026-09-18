@@ -3,7 +3,7 @@ class SoundManager {
         this.sound = null;   // will hold the global instnce
         this.correctSound = null;
         this.wrongSound = null;
-        this.backgroundbackgroundMusicSound = null;
+        this.backgroundMusicSound = null;
         this.initialized = false;
     }
 
@@ -19,6 +19,8 @@ class SoundManager {
     }
         
     playMusic() {
+        if (!this.backgroundMusicSound) return;
+        
         if (!this.backgroundMusicSound.isPlaying) {
             this.backgroundMusicSound.play();
         }
@@ -42,6 +44,12 @@ class SoundManager {
 
     playWrong(config = {}) {
         this.wrongSound?.play(config);
+    }
+
+    // this mutes the sound effects (not backgroundmusic)
+    muteSound(muted = true ) {
+        this.correctSound?.setMute(muted);
+        this.wrongSound?.setMute(muted);
     }
 }
 

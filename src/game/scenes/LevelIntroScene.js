@@ -2,6 +2,7 @@ import { EventBus } from '../EventBus';
 import Phaser, { Scene } from 'phaser';
 import { LevelIntros } from '../../data/LevelIntrosData.js';
 
+import { addPauseButton } from '../Pausebutton.js';
 /*
 LevelIntroScene
 
@@ -35,7 +36,7 @@ export class LevelIntroScene extends Scene
         this.drawBackground(); 
         this.drawFloatingStars();
         this.buildGlassPanel();
-
+        addPauseButton(this);
         EventBus.emit('current-scene-ready', this);
     }
 
@@ -233,6 +234,6 @@ export class LevelIntroScene extends Scene
         const hitZone = this.add.zone(x, y, btnWidth, btnHeight).setInteractive({ useHandCursor: true }).setDepth(6);
         hitZone.on('pointerover', () => btnBg.setAlpha(0.85));
         hitZone.on('pointerout', () => btnBg.setAlpha(1));
-        hitZone.on('pointerdown', () => this.scene.start(this.intro.nextScene));
+        hitZone.on('pointerdown', () => this.scene.start(this.intro.nextScene, this.intro.nextSceneData));
     }
 }

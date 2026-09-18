@@ -69,6 +69,26 @@
     display: block;
 }
 
+.levels-home-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(245,239,224,0.35);
+  background: rgba(16,23,94,0.35);
+  color: #F5EFE0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+}
+.levels-home-btn:hover {
+  background: rgba(16,23,94,0.55);
+}
+
 
 .levels-title {
     position: relative; /* sits above the scrim */

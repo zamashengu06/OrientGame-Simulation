@@ -11,7 +11,7 @@ import { isLevelUnlocked } from "../data/ScenariosData";
 import { useEffect, useState } from "react";
 import { EventBus } from "../game/EventBus";
 
-export default function LevelsPage({ onSelectLevel }) {
+export default function LevelsPage({ onSelectLevel, onGoHome }) {
     // onSelectLevel is a callback received from App.jsx, same relationship Intro has with onIntroComplete.
     // We don't need to receive "levels" as a prop right now since we're importing it directly here for testing -
     // this can move up to App.jsx later once level data comes from Firestore instead of a static file.

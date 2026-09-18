@@ -14,6 +14,7 @@ import { AvatarPreviewScene } from './scenes/AvatarPreviewScene';
 import { LevelIntroScene } from './scenes/LevelIntroScene';
 import { CrosswordScene } from './scenes/CrosswordScene';
 import {ScoreScene} from './scenes/ScoreScene';
+import { PauseMenuScene } from './scenes/PauseMenuScene';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -41,6 +42,7 @@ const config = {
         LevelIntroScene,
         CrosswordScene, 
         ScoreScene,
+        PauseMenuScene,
     ],
     entities:[Avatar]
 };
