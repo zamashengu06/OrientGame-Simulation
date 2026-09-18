@@ -299,6 +299,10 @@ export class CrosswordScene extends Scene
             this.solvedWordIds.add(wordId);
             this.selectedWordId = null;
 
+            
+            gameState.score = (gameState.score || 0) + 10;
+            EventBus.emit('score-updated', gameState.score);
+
             if (this.solvedWordIds.size === CrosswordWords.length)
             {
                 this.time.delayedCall(500, () => this.onCrosswordComplete());

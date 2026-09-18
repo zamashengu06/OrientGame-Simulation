@@ -83,15 +83,19 @@ export default class Timer{
         if(this.remaining<=0){
             this.timerEvent.remove();
             
-            this.showTimeUpMessage();
+            this.timeUpText = this.showTimeUpMessage();
             //this.destroy();
-            this.scene.time.delayedCall(50, () => this.over?.());
+            this.scene.time.delayedCall(1200, () => this.over?.());
 
         }
 
     }
 
-    destroy(){this.timerEvent.remove();
+    destroy(){
+        this.timerEvent.remove();
+        this.clockImage?.destroy();
+        this.timerText?.destroy();
+        this.timeUpText?.destroy();
         if (this.timerMessage){
             this.timerMessage.destroy();
             this.timerMessage = null;

@@ -311,6 +311,7 @@ export class CampusMap extends Scene {
 
     awardScore(score){
         gameState.score = (gameState.score || 0)+ score;
+        gameState.level[1] = (gameState.levelScores[1] || 0) + score;
         EventBus.emit('score-updated', gameState.score);
     }
 
