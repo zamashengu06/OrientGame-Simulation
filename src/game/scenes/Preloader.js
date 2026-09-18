@@ -2,7 +2,7 @@ import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { EventBus } from '../EventBus';
 import { soundManager } from '../SoundManager';
-import { getAllScenarioKeysOrdered } from '../../data/ScenariosData';
+import { getAllScenarioKeysOrdered, getScenarioKeysForLevel } from '../../data/ScenariosData';
 
 
 export class Preloader extends Scene
@@ -17,19 +17,6 @@ export class Preloader extends Scene
         //  We loaded this image in our Boot Scene, so we can display it here
         this.add.image(512, 384, 'background');
 
-        //  A simple progress bar. This is the outline of the bar.
-        //this.add.rectangle(512, 384, 468, 32).setStrokeStyle(1, 0xffffff);
-
-        //  This is the progress bar itself. It will increase in size from the left based on the % of progress.
-        //const bar = this.add.rectangle(512-230, 384, 4, 28, 0xffffff);
-
-        //  Use the 'progress' event emitted by the LoaderPlugin to update the loading bar
-        //this.load.on('progress', (progress) => {
-
-            //  Update the progress bar (our bar is 464px wide, so 100% = 464px)
-            //bar.width = 4 + (460 * progress);
-
-        //});
     }
 
     preload ()
@@ -75,6 +62,14 @@ export class Preloader extends Scene
         this.load.image("clock", "clock.png");
         this.load.audio('timeUpSound', "approachingTimeUp.mp3");
 
+        //load images for the matching game
+        this.load.image("Dean", "dean.png");
+        this.load.image("Deputy", "deputyDean.png");
+        this.load.image("ViceC", "ViceC.png");
+        this.load.image("Gary", "garyS.png");
+        this.load.image("MoKajee", "MoKajee.png");
+        this.load.image("matchBG", "uctMatchBG.png"); 
+
         // for the naivagtion
         this.load.image('pause-icon', 'icons/pause-icon.png');
         this.load.image('volume2-icon', 'icons/volume2-icon.png');
@@ -83,8 +78,6 @@ export class Preloader extends Scene
         this.load.image('music-icon', 'icons/logout-icon.png');
         this.load.image('music-icon', 'icons/x-icon.png');
         
-        
-
     }
 
     create ()
@@ -103,7 +96,7 @@ export class Preloader extends Scene
         
         const startLevel = (levelId) => {
 
-            const scenarioKeys = getAllScenarioKeysOrdered(levelId);
+            const scenarioKeys = getScenarioKeysForLevel(levelId);
             const firstScenarioId = scenarioKeys[0];
 
             if (levelId >= 1 && levelId <=4) {

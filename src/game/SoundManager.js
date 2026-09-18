@@ -12,7 +12,7 @@ class SoundManager {
         if (this.initialized) return;   // guard against double-init 
 
         this.sound = scene.sound;   
-        this.correctSound = this.sound.add('correctAnswer');
+        this.correctSound = this.sound.add('correctAnswer', {volume: 0.7});
         this.wrongSound = this.sound.add('wrongAnswer', { volume: 2 });
         this.backgroundMusicSound = this.sound.add('GameSound', { loop: true, volume: 0.3})
         this.initialized = true;
