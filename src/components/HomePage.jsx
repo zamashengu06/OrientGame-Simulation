@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { preloadAvatarAtlas } from "./AvatarPreview";
 import { gameState } from "../game/gameState";
 import { 
   Play,
@@ -41,6 +42,7 @@ export default function HomePage({ onPlay }) {
 
   // this runs once when the homepage first loads. its when the loading bar shows
   useEffect(() => {
+    preloadAvatarAtlas(); // starts the wamr up in the background
     const start = performance.now();
     let frame;
     const tick = (now) => {
