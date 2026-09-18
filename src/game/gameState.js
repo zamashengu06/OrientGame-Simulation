@@ -9,5 +9,11 @@ export const gameState = {
     selectedLevel: null,
     destination: null,  // // which building the player is headed to, e.g. 'FinancialAid'
     avatarConfig: null,
+    score :0,
+    levelScores: {},
     completedScenarios: [], //scenario keys the player has finished
+
+    musicOn: true,
+    soundOn: true,
+    gameStarted: false, // has the player interacted with the game yet - phaser?
 }

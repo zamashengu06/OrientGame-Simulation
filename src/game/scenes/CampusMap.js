@@ -1,6 +1,10 @@
 import { EventBus } from "../EventBus";
 import Phaser from 'phaser';
 import { Scene } from "phaser";
+import Timer from "../Timer.js"
+import { soundManager } from '../SoundManager';
+import { gameState } from "../gameState.js";
+import { addPauseButton } from "../Pausebutton.js";
 
 /* CampusMap scene:
 a scene in Phaser is basically one full screen of the game like a slide in a slideshow
@@ -23,7 +27,7 @@ const LOCATIONS = {
     JaggerLibrary: {x: 483, y: 221, label: 'Jagger Library'},
     Beattie: {x: 449, y: 335, label: 'Beattie'},
     DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
-    CareerServices: {x:504, y:97, label: 'Career Services'},
+    CareerServices: {x:464, y:97, label: 'Career Services'},
 
 
     // will add more buildings here as we build more scenrio scenes)
@@ -59,15 +63,15 @@ const ROUTES = {
         { x: 615, y:251 },
         { x: 545, y:220 },
         { x: 548, y:174 },
-        { x: 471, y:147 },
-        { x: 471, y:147 },
+        { x: 451, y:146 },
+        { x: 483, y:118 },
 
 
     ],
     'CareerServices->DisabilityServices': [
-        {x: 540, y: 97},
-        {x: 571, y: 101},
-        {x: 586, y: 116},
+        {x: 516, y: 85},
+        {x: 548, y: 88},
+        {x: 572, y: 104},
 
     ],
 }
@@ -107,6 +111,13 @@ export class CampusMap extends Scene {
 
     create() 
     {
+        this.maxScore = 10;
+        this.attempts=0;
+        this.answered = false;
+        this.triedChoices = new Set();
+        this.buildingRings = [];
+
+
         this.cameras.main.setBackgroundColor(0x000000); // fills the empty spaces with black
         this.setupMapScale();
 
@@ -143,11 +154,17 @@ export class CampusMap extends Scene {
 
         this.showMessage(`🧭Find your way to ${to.label} - tap the right building!.`);
         
+        this.timer = new Timer(this, {
+                    x:80, y: 60, durationMs: 10000, over:()=> this.handleTimeUp()
+        });
 
 
+        addPauseButton(this);
         // How does React know when a scene is ready and running?
         EventBus.emit('current-scene-ready', this);
         // via the EventBus
+
+
     }
 
 
@@ -157,7 +174,7 @@ export class CampusMap extends Scene {
     {
         const scaleX = this.scale.width / MAP_IMAGE_WIDTH;
         const scaleY = this.scale.height / MAP_IMAGE_HEIGHT;
-        this.mapScale = Math.min(scaleX, scaleY); // 1.3 // max = cover(fill the screen but crops) min= contain(shows whole map)
+        this.mapScale = Math.max(scaleX, scaleY); // 1.3 // max = cover(fill the screen but crops) min= contain(shows whole map)
 
         // how far we need to nudge the map right and left to center it
 
@@ -221,20 +238,38 @@ export class CampusMap extends Scene {
         ring.on('pointerout', () => ring.setStrokeStyle(3, 0xE3A857));
         ring.on('pointerdown', () => this.handleBuildingClick(key, loc, ring)); // when clicked either it correct or incorrect and responds accordingly
 
+        this.buildingRings.push({ key, loc, ring }); 
     }
 
     // when a building is clicked
     handleBuildingClick(key, loc, ring) 
     {
-        if (this. hasArrived) return; //ignore taps once we're already travelling/done
+        if (this.hasArrived) return; //ignore taps once we're already travelling/done
+        
+        if (!this.triedChoices.has(key)) {
+            this.triedChoices.add(key);
+            this.attempts++;
+        } else {
+            soundManager.playWrong();
+            return; // already tried this exact button before — ignore the click entirely
+        }
+
+        
         if (key === this.correctKey)
         {
+            //add the score based on the number of attempts
+            const scoreAwarded = this.maxScore - this.attempts - 1;
+            this.awardScore(scoreAwarded);
+            this.timer.destroy();
+
             this.hasArrived = true; 
             this.disableAllClickableRings();
             this.showMessage(`🎯Nice navigating! Heading to ${loc.label}...`);
+            soundManager.playCorrect();
             this.animateTravel(LOCATIONS[this.fromKey], loc); // make the avatar blip move
         } else {
             // quick shake + red flash, then let them try again
+
             ring.setStrokeStyle(3, 0xE04B4B);
             this.tweens.add({
                 targets: ring,
@@ -244,8 +279,39 @@ export class CampusMap extends Scene {
                 repeat: 4,
                 onComplete: () => ring.setStrokeStyle(3, 0xE3A857), // after a while, it goes back to normal
             });
+            soundManager.playWrong();
             this.showMessage("That's not it — try another building, explorer!");
         }
+    }
+
+    handleTimeUp(){
+        if(this.hasArrived) return;
+
+        this.hasArrived= true;
+        this.disableAllClickableRings();
+
+        const scoreAwarded = 0;
+        this.awardScore(scoreAwarded);
+
+        
+        const correctEntry = this.buildingRings.find(entry => entry.key === this.correctKey);
+        if (correctEntry) {
+            correctEntry.ring.setStrokeStyle(4, 0x4F6B4A);
+            correctEntry.ring.setFillStyle(0x4F6B4A, 0.35);
+        }
+        this.timer.destroy();
+
+        //Travel to the correct building after the time is up
+        const correctLoc = LOCATIONS[this.correctKey];
+        this.showMessage(` Heading to ${correctLoc.label}...This was the correct building.`);
+
+        
+        this.animateTravel(LOCATIONS[this.fromKey], correctLoc);
+    }
+
+    awardScore(score){
+        gameState.score = (gameState.score || 0)+ score;
+        EventBus.emit('score-updated', gameState.score);
     }
 
     // after the right choice is picked...

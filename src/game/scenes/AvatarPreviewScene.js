@@ -8,6 +8,7 @@ import { Avatar } from '../entities/Avatar.js';
 import { gameState } from '../gameState.js';
 import { EventBus } from '../EventBus.js';
 
+
 export class AvatarPreviewScene extends Scene {
     constructor() {
         super('AvatarPreviewScene');
@@ -23,12 +24,15 @@ export class AvatarPreviewScene extends Scene {
 
     preload()
     {
+        
         this.load.setPath('assets');
         this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
-
+        
     }
 
     create() {
+        
+        
         this.avatar = new Avatar(this, this.scale.width /2, this.scale.height * this.avatarOffsetY, 
             gameState.avatarConfig ?? {
                 body: 'Body/BodyF_01.png',
@@ -39,6 +43,8 @@ export class AvatarPreviewScene extends Scene {
                 eyes:"Face/Blinking_Eyes0000.png" ,
                 sex:'F'
             });
+
+        
         //this.avatar.setScale(this.avatarScale);
 
 
@@ -51,7 +57,7 @@ export class AvatarPreviewScene extends Scene {
         }
         EventBus.removeListener('avatar-preview-update');
         EventBus.on('avatar-preview-update', this.managePreviewUpdate, this);
-
+        
         EventBus.emit('current-scene-ready', this);
     }
         

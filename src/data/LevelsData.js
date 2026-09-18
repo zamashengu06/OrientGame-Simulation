@@ -8,17 +8,17 @@ export const Levels = [
 
     }, 
     {
-        id:2,
+        id: 2,
         name: 'Level 2',
-        description: "Getting to know your campus",
+        description: "Everything sex, health & safety",
         completed : false,
-        unlocked: false
+        unlocked: true,
 
     },
     {
-        id:3,
+        id: 3,
         name: 'Level 3',
-        description: "Sex health and safety",
+        description: "Get to know the important people for your journey",
         completed : false,
         unlocked: false
 

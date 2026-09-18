@@ -34,12 +34,18 @@ function App() {
     useEffect(() => {
         // Fired by GameOver.js when the player backs out to the menu
         EventBus.on('return-to-home', () => setScreen('home'));
-        return () => EventBus.removeListener('return-to-home');
+        EventBus.on('return-to-levels', ()=> setScreen('levels'));
+        return () => {
+            EventBus.removeListener('return-to-levels');
+            EventBus.removeListener('return-to-home');
+        };
     }, []);
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => setScreen('customize')} />}   
+            {screen === 'home' && <HomePage onPlay={() => {
+                gameState.gameStarted = true;
+                setScreen('customize')}} />}   
             {screen === 'intro' && (
                 <Intro
                    name={playerName}
@@ -62,6 +68,7 @@ function App() {
                 />
             )}
 
+            
             {screen === 'levels' && (
                 <LevelsPage 
                 onSelectLevel = {(levelId)=>{
@@ -70,6 +77,7 @@ function App() {
                     EventBus.emit('level-selected', levelId); 
                     setScreen('game');}
                 }
+                onGoHome = {() => setScreen('home')}
                 /> 
             )} 
             

@@ -12,6 +12,7 @@ import {Scene} from "phaser";
 import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
 import { gameState } from '../gameState.js';
+import { addPauseButton } from '../Pausebutton.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -23,6 +24,7 @@ export class PredicamentScene extends Scene
     }
 
     init(data) {
+        
         this.scenarioId = data.scenarioId;
         this.scenario = Scenarios[this.scenarioId];
 
@@ -32,11 +34,19 @@ export class PredicamentScene extends Scene
     }
 
     create() {
+        
         this.cameras.main.setBackgroundColor(0x10175E);   //setting up the background color
 
-        if (this.textures.exists('image'))
+        const backgroundKey = {
+            financialAid: 'image',
+            careerServices: 'fa-background',
+            disabilityServices: 'cs-background'
+        }[this.scenarioId];
+
+        if (backgroundKey && this.textures.exists(backgroundKey))
         {
-            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'image');
+            const bg = this.add.image(this.scale.width/2, this.scale.height/2, backgroundKey);
+
             const coverScale = Math.max(this.scale.width / bg.width, this.scale.height/bg.height);  //making sure the image is big enough to  cover my background
             bg.setScale(coverScale);
         }
@@ -53,6 +63,8 @@ export class PredicamentScene extends Scene
         if(gameState.avatarConfig?.tint) {
             this.avatar.setTint(gameState.avatarConfig.tint);
         }
+        // make them sad when they explain their story
+        this.avatar.setLayer('expression', 'Face/Sad.png');
 
         const bubbleWidth = this.scale.width * 0.55;
         const bubbleHeight = 140;
@@ -70,7 +82,7 @@ export class PredicamentScene extends Scene
 
         //the dialogue
         this.playDialogueLine(1, lines);
-
+        addPauseButton(this);
         EventBus.emit('current-scene-ready', this);
 
     }
