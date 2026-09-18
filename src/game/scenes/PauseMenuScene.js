@@ -30,7 +30,7 @@ export class PauseMenuScene extends Scene
     create()
     {
         // will have a dark backdrop over the frozen scene behind us
-        this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x10175E, 0.75).setOrigin(0, 0);
+        this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x10175E, 1).setOrigin(0, 0);
 
         this.buildPanel();
         this.showMainMenu();

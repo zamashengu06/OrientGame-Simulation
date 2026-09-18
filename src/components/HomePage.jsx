@@ -26,7 +26,7 @@ import {
  */ 
 
 // this is how long the fake loading bar takes to fill up (millisecs)
-const TOTAL_LOAD_MS = 2200;
+const TOTAL_LOAD_MS = 3500;
 
 // HOMEPAGE REACT COMPONENT
 export default function HomePage({ onPlay }) {
@@ -452,12 +452,14 @@ export default function HomePage({ onPlay }) {
               </button>
             </div>
 
+            {/* How to play*/}
             <button
               className="og-htp-toggle"
               onClick={() => setHowToPlayOpen((v) => !v)}
             >
               <HelpCircle size={17} /> How to play
             </button>
+
             {howToPlayOpen && (
               <div className="og-htp-body">
                 <p>
@@ -485,7 +487,12 @@ export default function HomePage({ onPlay }) {
     </p>
 
     <p>
-      🎓 <strong>Complete all three levels, earn your graduation badge,
+      👋 <strong>Level 4 — Master the UCT systems</strong><br />
+      Put your technical knowledge to the test as you learn how to navigate essential UCT systems.
+    </p>
+
+    <p>
+      🎓 <strong>Complete all four levels, earn your graduation badge,
       and you’re ready to start your UCT adventure!</strong>
     </p>
 
@@ -494,6 +501,13 @@ export default function HomePage({ onPlay }) {
     </p>
               </div>
             )}
+
+           <div
+              style={{
+                borderBottom: '1px solid rgba(16,23,94,0.1)'
+              }}
+            />
+
             {/* Leaderboards and Stats button */}
             <button
               className="og-htp-toggle"
@@ -501,6 +515,12 @@ export default function HomePage({ onPlay }) {
             >
               <Trophy size={17} /> Leaderboards & Stats
             </button>
+
+            <div
+              style={{
+                borderBottom: '1px solid rgba(16,23,94,0.1)'
+              }}
+            />
 
             {/* Log out button */}
             <button
