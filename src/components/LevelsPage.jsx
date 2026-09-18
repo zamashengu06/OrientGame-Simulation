@@ -15,11 +15,20 @@ export default function LevelsPage({ onSelectLevel }) {
     // We don't need to receive "levels" as a prop right now since we're importing it directly here for testing -
     // this can move up to App.jsx later once level data comes from Firestore instead of a static file.
     const[score, setScore] = useState(gameState.score || 0);
+    const[levels, setLevels] = useState(Levels);
+
 
     useEffect(() =>{
         const handleScoreUpdate = (newScore) => setScore(newScore);
+        const handleLevelsUpdated = () => setLevels([...Levels]);
+
         EventBus.on('score-updated', handleScoreUpdate);
-        return ()=> EventBus.off('score-updated', handleScoreUpdate);
+        EventBus.on('levels-updated', handleLevelsUpdated);
+        
+        return ()=> {
+            EventBus.off('score-updated', handleScoreUpdate);
+            EventBus.off('levels-updated', handleLevelsUpdated);   
+        }
     }, []);
 
 return(
@@ -33,8 +42,8 @@ return(
             </div>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">
-            {Levels.map((level) =>  {
-                const unlocked = isLevelUnlocked(level.id, gameState.completedScenarios);
+            {levels.map((level) =>  {
+                const unlocked = level.unlocked;
                       return (   
                         // turning each object in the Levels array into a button
                          <button
