@@ -207,7 +207,7 @@ export class PickingChoicesScene extends Scene {
     }
 
     awardScore(score){
-        gameState.score = (gameState.score || 0)+ score;
+        gameState.score = (gameState.score || 0) + score;
         EventBus.emit('score-updated', gameState.score);
     }
     
