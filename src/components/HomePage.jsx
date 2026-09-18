@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { gameState } from "../game/gameState";
 import { 
   Play,
   Settings,
@@ -7,7 +8,10 @@ import {
   VolumeX,
   Music,
   HelpCircle,
+  Trophy,
+  LogOut,
 } from "lucide-react";
+
 
 // we are navigating to the folder that has the svg files we need 
 // anything in public/ gets automatially served as-is at the site root
@@ -30,8 +34,8 @@ export default function HomePage({ onPlay }) {
   const [progress, setProgress] = useState(0); // loading bar is filled from 0% to 100%
   const [ready, setReady] = useState(false); // once 100%, goes to the main menu
   const [settingsOpen, setSettingsOpen] = useState(false); // settings popup
-  const [soundOn, setSoundOn] = useState(true); // not yet wired to real audio yet; just UI
-  const [musicOn, setMusicOn] = useState(true); // placeholder for now
+  const [soundOn, setSoundOn] = useState(gameState.soundOn); // not yet wired to real audio yet; just UI
+  const [musicOn, setMusicOn] = useState(gameState.musicOn); // placeholder for now
   const [howToPlayOpen, setHowToPlayOpen] = useState(false); // opens/closes to display "how to play" in settings
   const [toast, setToast] = useState(null); // popup message
 
@@ -412,7 +416,13 @@ export default function HomePage({ onPlay }) {
               <button
                 className="og-toggle"
                 data-on={soundOn}
-                onClick={() => setSoundOn((v) => !v)}
+                onClick={() => {
+                  setSoundOn((v) => {
+                    const newValue = !v;
+                    gameState.soundOn = newValue;
+                    return newValue;
+                  });
+                }}
                 aria-label="Toggle sound effects"
               >
                 <span className="og-toggle-dot" />
@@ -426,7 +436,14 @@ export default function HomePage({ onPlay }) {
               <button
                 className="og-toggle"
                 data-on={musicOn}
-                onClick={() => setMusicOn((v) => !v)}
+                onClick={() => {
+                  setMusicOn((v) => {
+                    const newValue =!v;
+                    gameState.musicOn = newValue;
+                    return newValue; 
+                  });
+
+                }}
                 aria-label="Toggle music"
               >
                 <span className="og-toggle-dot" />
@@ -475,11 +492,28 @@ export default function HomePage({ onPlay }) {
     </p>
               </div>
             )}
+            {/* Leaderboards and Stats button */}
+            <button
+              className="og-htp-toggle"
+              onClick={() => showToast("Leaderboards & stats are coming soon!")}
+            >
+              <Trophy size={17} /> Leaderboards & Stats
+            </button>
+
+            {/* Log out button */}
+            <button
+              className="og-htp-toggle"
+              style={{ color: '#E04B4B' }}
+              onClick={() => showToast("Log out isn't set up yet — no accounts exist!")}
+            >
+              <LogOut size={17} /> Log Out
+            </button>
           </div>
         </div>
       )}
+      
 
-      {toast && <div className="og-toast">{toast}</div>}
+      
     </div>
   );
 }

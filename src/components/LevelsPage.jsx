@@ -4,13 +4,14 @@ import lockIcon from "/lock.png";
 import gameLogo from "/assets/gamelogo.svg"
 import scoreBadgeIcon from "/assets/scoreBadge.png";
 import scoreLabelIcon from "/assets/score.png";
+import { Home } from 'lucide-react';
 
 import { gameState } from "../game/gameState";
 import { isLevelUnlocked } from "../data/ScenariosData";
 import { useEffect, useState } from "react";
 import { EventBus } from "../game/EventBus";
 
-export default function LevelsPage({ onSelectLevel }) {
+export default function LevelsPage({ onSelectLevel, onGoHome }) {
     // onSelectLevel is a callback received from App.jsx, same relationship Intro has with onIntroComplete.
     // We don't need to receive "levels" as a prop right now since we're importing it directly here for testing -
     // this can move up to App.jsx later once level data comes from Firestore instead of a static file.
@@ -31,6 +32,14 @@ return(
                 <span className="score-badge-text">{score}</span>
                 <img src={scoreLabelIcon} alt="score label" className="score-label-img" />
             </div>
+            {/* Home button  */}
+            <button
+                className="levels-home-btn"
+                onClick={onGoHome}
+                aria-label="Back to home"
+            >
+                <Home size={20} />
+            </button>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">
             {Levels.map((level) =>  {

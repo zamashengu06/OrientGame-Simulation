@@ -13,6 +13,7 @@ import { Scenarios } from '../../data/ScenariosData.js';
 import Timer from "../Timer.js"
 import { EventBus } from '../EventBus.js';
 import { soundManager } from '../SoundManager';
+import { addPauseButton } from '../Pausebutton.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -43,8 +44,14 @@ export class PickingChoicesScene extends Scene {
        
         this.cameras.main.setBackgroundColor(0x10175E);      //set the background colour
 
-        if(this.textures.exists('image')) {
-            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'image');
+        const backgroundKey = {
+            financialAid: 'image',
+            careerServices: 'fa-background',
+            disabilityServices: 'cs-background'
+        }[this.scenarioId];
+
+        if(backgroundKey && this.textures.exists(backgroundKey)) {
+            const bg = this.add.image(this.scale.width/2, this.scale.height/2, backgroundKey);
             const coverScale = Math.max(this.scale.width / bg.width, this.scale.height/bg.height);
             bg.setScale(coverScale);
         }
@@ -93,6 +100,8 @@ export class PickingChoicesScene extends Scene {
         this.timer = new Timer(this, {
             x:80, y: 60, durationMs: 15000, over:()=> this.handleTimeUp()
         });
+
+        addPauseButton(this);
 
     }
     

@@ -8,7 +8,7 @@ export const Levels = [
 
     }, 
     {
-        id:2,
+        id: 2,
         name: 'Level 2',
         description: "Everything sex, health & safety",
         completed : false,
@@ -16,7 +16,7 @@ export const Levels = [
 
     },
     {
-        id:3,
+        id: 3,
         name: 'Level 3',
         description: "Get to know the important people for your journey",
         completed : false,
