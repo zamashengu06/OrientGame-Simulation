@@ -51,7 +51,7 @@ function SexPicker({ currentSex, onChange }) {
 
     return (
         <div className="picker-row sex-picker-row">
-            <span>Body type</span>
+            <span>Sex</span>
             <button className={currentSex === 'F' ? 'selected' : ''} onClick={() => select('F')}
             >Female</button>
             <button className={currentSex === 'M' ? 'selected' : ''} onClick={() => select('M')}

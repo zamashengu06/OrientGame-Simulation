@@ -44,7 +44,7 @@ export const LevelIntros = {
             "5 people, 5 roles. Get them all right before time runs out!",
         ],
         nextScene: 'Matching Scene',
-    },
+    }, 
     4: {
         title: 'Welcome to Level 4',
         bodyLines: [

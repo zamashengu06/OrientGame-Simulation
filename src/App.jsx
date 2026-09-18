@@ -77,6 +77,7 @@ function App() {
                     gameState.selectedLevel = levelId;
                     EventBus.emit('level-selected', levelId); 
                     setScreen('game');}
+
                 }
                 onGoHome = {() => setScreen('home')}
                 /> 
