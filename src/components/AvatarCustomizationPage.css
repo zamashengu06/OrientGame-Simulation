@@ -6,6 +6,8 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    /*background-color: #10175E;*/
+    
 }
 
 .customization-page::before {

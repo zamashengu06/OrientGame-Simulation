@@ -1,11 +1,19 @@
+
+import Phaser from "phaser";
+import { soundManager } from "./SoundManager";
+
 export default class Timer{
+
+    init(){
+
+    }
     constructor(scene, config){
         this.scene = scene;
         this.remaining = config.durationMs;
         this.over = config.over;
         this.createTimerUI(config.x, config.y, config.durationMs);
         this.timerSound = null;
-
+        this.timerMessage= config.timeOverMessage;
         this.timerEvent = scene.time.addEvent({
             delay:1000,
             callback: this.tick,
@@ -13,7 +21,9 @@ export default class Timer{
             loop:true
 
         });
-   
+        
+        
+
     }
 
     createTimerUI(x,y){
@@ -45,8 +55,8 @@ export default class Timer{
         
         if (this.remaining == 5000){
             this.timerText.setColor('#970101');
-            this.timerSound= this.scene.sound.add('timeUpSound');
-            this.timerSound.play({seek: 5, duration: 7, volume: 1.5});
+            this.timerSound= soundManager.timerSound;
+            soundManager.playTimer({seek: 5, duration: 7, volume: 1.5});
             
         }
         else if (this.remaining <= 5000){
@@ -59,44 +69,82 @@ export default class Timer{
     }
 
     showTimeUpMessage(){
-        this.timerMessage = this.scene.add.text(
-            this.scene.scale.width / 2,
-            this.scene.scale.height * 0.4,
-            "Time's up!",
-            {
-                fontFamily: 'Georgia',
-                fontSize: 60,
-                color: '#fff7d9',
-                backgroundColor: '#650202b4',
-                padding: { x: 16, y: 8 },
-                fontStyle: 'bold'
-            }
-        ).setOrigin(0.5)
-        .setDepth(1000);
+        const messageInfo = this.timerMessage;
+        const message = messageInfo.text ;
+        const marginR = messageInfo.marginRight;
+        const marginT = messageInfo.marginTop;
+        const padX= messageInfo.padX;
+        const padY= messageInfo.padY;
+        const sceneWidth = this.scene.scale.width;
+        const wrapW = messageInfo.wrap;
+        const alignment = messageInfo.align;
+
+        const style = {
+            fontFamily: 'Ariel',
+            fontSize: 25,
+            color: "#b60d0d",
+            fontStyle: 'bold', align: alignment,
+        }
+
+        if (wrapW) {
+            style.wordWrap=  {width: wrapW}
+        };
+
+        this.timerMessage = this.scene.add.text(0, 0,message, style).setDepth(51);
+
+        const bubbleWidth =  this.timerMessage.width + padX * 3;
+        const newMarginR = marginR === 0 ? (sceneWidth - bubbleWidth) / 4 : marginR; 
+          
+        const bubbleX = (sceneWidth - bubbleWidth)/2  + newMarginR;
+        const bubbleY = marginT + padY;
+
+        this.timerMessage.setPosition(bubbleX, bubbleY);     
+        console.log({
+            bubbleWidth, newMarginR, marginR, sceneWidth,
+            bubbleX, bubbleY,padX,
+            textWidth:  this.timerMessage.width,
+            active:  this.timerMessage.active,
+            visible:  this.timerMessage.visible,
+            onCamera: this.scene.cameras.main.worldView.contains(bubbleX, bubbleY),
+            });
         return this.timerMessage;
     }
 
     tick(){
         this.remaining-=1000;
-        this.updateTimerUI()
+        this.updateTimerUI();
 
         if(this.remaining<=0){
             this.timerEvent.remove();
-            
-            this.timeUpText = this.showTimeUpMessage();
-            //this.destroy();
-            this.scene.time.delayedCall(1200, () => this.over?.());
-
+            this.scene.time.delayedCall(600, () => this.over?.());
+            this.scene.time.delayedCall(800, ()=> this.showTimeUpMessage());
         }
 
     }
 
+    pause() 
+    {
+        if (this.timerSound?.isPlaying) 
+        {
+            this.timerSound.pause();
+        }
+    }
+
+    resume()
+    {
+        if (this.timerSound?.isPaused)
+        {
+            this.timerSound.resume();
+        }
+    }
+
     destroy(){
+        
         this.timerEvent.remove();
-        this.clockImage?.destroy();
-        this.timerText?.destroy();
-        this.timeUpText?.destroy();
-        if (this.timerMessage){
+        this.scene.time.delayedCall(800, ()=> this.clockImage?.destroy());
+        this.scene.time.delayedCall(800, ()=> this.timerText?.destroy());
+
+        if (this.timerMessage instanceof Phaser.GameObjects.Text){
             this.timerMessage.destroy();
             this.timerMessage = null;
         }

@@ -51,8 +51,8 @@ return(
             </button>
         <h2 className="levels-title">Select a Level</h2>
         <div className="levels-grid">
-            {Levels.map((level) =>  {
-                const unlocked = isLevelUnlocked(level.id, gameState.completedScenarios);   //change this please khanyi
+            {levels.map((level) =>  {
+                const unlocked = level.unlocked;
                       return (   
                         // turning each object in the Levels array into a button
                          <button

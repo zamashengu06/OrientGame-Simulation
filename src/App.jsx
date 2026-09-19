@@ -13,7 +13,7 @@ import AvatarCustomizationPage from './components/AvatarCustomizationPage';
 import { getLevel4Items } from './database/itemsService';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'levels ' | 'game'
+    const [screen, setScreen] = useState('home');  
     const [playerName, setPlayerName] = useState('');  //adding a player name sate next to the existing screen state
     const [selectedLevel, setSelectedLevel]= useState(null);  // storing the level the player chooses
     const [destination, setDestination] = useState(null); // which building the player picked in PickingChoices
@@ -56,6 +56,7 @@ function App() {
                 <Intro
                    name={playerName}
                    onIntroComplete={() => setScreen('levels')}
+                   onGoHome = {() => setScreen('home')}
                 />
             )}
 
@@ -71,6 +72,7 @@ function App() {
                         gameState.playerName = name;
                         setScreen("intro");
                     }}
+                    onGoHome = {() => setScreen('home')}
                 />
             )}
 
@@ -82,6 +84,7 @@ function App() {
                     gameState.selectedLevel = levelId;
                     EventBus.emit('level-selected', levelId); 
                     setScreen('game');}
+
                 }
                 onGoHome = {() => setScreen('home')}
                 /> 

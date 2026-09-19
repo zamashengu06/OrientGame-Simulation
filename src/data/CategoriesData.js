@@ -9,12 +9,12 @@ export const CategoriesData = {
     icts: {
         name: "ICTS",
         items: [
-            { text: "Fixes your UCT laptop", correct: true },
+            { text: "Fixes my UCT laptop", correct: true },
             { text: "Sorts out my tuition fees", correct: false },
             { text: "Helps with WiFi problems", correct: true },
             { text: "Provides tech support on campus", correct: true },
-            { text: "Bookes my residence room", correct: false },
-            { text: "Helps with reseting my student email and password", correct: true },
+            { text: "Books my residence room", correct: false },
+            { text: "Helps with resetting my student email and password", correct: true },
         ],
     },
 
@@ -26,6 +26,7 @@ export const CategoriesData = {
             { text: "Is a printing service", correct: false },
             { text: "Uses my student number and password to log in", correct: true },
             { text: "Works at other universities too", correct: true },
+            { text: "Charges me on my financial statement for using it", correct: false}
             
         ],
     },
@@ -33,23 +34,23 @@ export const CategoriesData = {
     amathuba: {
         name: "AMATHUBA",
         items: [
-            { text: "Is where i pay your fees", correct: false },
-            { text: "Where i can find course materials", correct: true },
-            { text: "Where i book accomodation", correct: false },
-            { text: "Where lectures post announcements and grades", correct: true },
-            { text: "Where I submt assigments online", correct: true },
-            { text: "UCT's online learning platform", correct: true },
+            { text: "Where I can pay for my fees", correct: false },
+            { text: "Where I can find course materials", correct: true },
+            { text: "Where I book accomodation", correct: false },
+            { text: "Where lecturers post announcements and grades", correct: true },
+            { text: "Where I submit assigments online", correct: true },
+            { text: "Is UCT's online learning platform", correct: true },
         ],
     },
 
     peoplesoft: {
         name: "PEOPLESOFT",
         items: [
-            { text: "Fixes your laptop", correct: false },
-            { text: "Where i submit assignments", correct: false },
-            { text: "Where i register for classes", correct: true },
-            { text: "Shows my fees and financial statements", correct: true },
-            { text: "Where i check for my exam results", correct: true },
+            { text: "Where I book accomodation for the next year", correct: false },
+            { text: "Where I submit assignments online", correct: false },
+            { text: "Where I register for classes", correct: true },
+            { text: "Shows my academic record and financial statements", correct: true },
+            { text: "Where I check for my exam results", correct: true },
             { text: "Helps with reseting my student email and password", correct: false },
         ],
     },

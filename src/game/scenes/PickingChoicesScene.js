@@ -76,7 +76,7 @@ export class PickingChoicesScene extends Scene {
             const bubbleX = (this.scale.width - bubbleWidth) / 2;
             const bubbleY = 20;
 
-            this.createSpeechBubble(bubbleX, bubbleY, bubbleWidth, bubbleHeight, this.questionText);
+            this.question = this.createSpeechBubble(bubbleX, bubbleY, bubbleWidth, bubbleHeight, this.questionText);
         }
          // these values decide where the answer buttons will start and 
          // and where they will appear on the screen
@@ -98,7 +98,14 @@ export class PickingChoicesScene extends Scene {
         });
         
         this.timer = new Timer(this, {
-            x:80, y: 60, durationMs: 15000, over:()=> this.handleTimeUp()
+            x:80, y: 60, durationMs: 15000, over:()=> this.handleTimeUp(), 
+             timeOverMessage:{ text: `🧭Time's Over!! The correct answer is highlighted in green`, 
+                        marginRight: 25, 
+                        marginTop:50,
+                        padX:18,
+                        padY:10, 
+                        alignment: 'center'
+                }
         });
 
         addPauseButton(this);
@@ -124,11 +131,16 @@ export class PickingChoicesScene extends Scene {
         bubble.strokeRoundedRect(x, y, width, height, 16);
 
         const bubbleText = this.add.text(x + width / 2, y + height / 2, text, {
-            fontFamily: 'Nunito', fontSize: 18, color: '#10175E',
+            fontFamily: 'Nunito', fontSize: 22, color: '#10175E',
             wordWrap: { width: width - 40 }, align: 'center'
         }).setOrigin(0.5)
 
         return { bubble, bubbleText };     // send both the bubble and its text back in case we need to use them later 
+    }
+
+    removeQuestionText(question){
+        if (this.question.bubbleText)
+            this.question.bubbleText.destroy();
     }
     
     // this function decides what happens after the player clicks one of the answer buttons
@@ -145,15 +157,13 @@ export class PickingChoicesScene extends Scene {
 
         if(choice.correct) {
             this.answered = true;
-            this.timer.destroy();
-
             const fraction = this.getAttemptsFraction(this.attempts);
             const scoreAwarded = this.maxScore* fraction;
             this.awardScore(scoreAwarded)
 
             btnBg.setStrokeStyle(3, 0x4F6B4A);
             soundManager.playCorrect();
-
+            this.timer.destroy();
             //mark this scenario as done - this is what levels page checks to decide whether the next level should unlock
             if(!gameState.completedScenarios.includes(this.scenarioId)) {
                 gameState.completedScenarios.push(this.scenarioId);
@@ -173,6 +183,7 @@ export class PickingChoicesScene extends Scene {
     }
 
     handleTimeUp(){
+        this.removeQuestionText();
         if(this.answered) return;
 
         this.answered= true;
@@ -189,7 +200,7 @@ export class PickingChoicesScene extends Scene {
 
             }
         });   
-        this.timer.destroy();
+        
         const xCoord = this.scale.width * 0.78;
         const yCoord= (this.scale.height * 0.45)+ 280;
         const continueBtn = this.add.rectangle(
@@ -205,7 +216,7 @@ export class PickingChoicesScene extends Scene {
             'Continue',
                 { fontFamily: 'Arial', fontSize: 20, color: '#FFFDf5'}
         ).setOrigin(0.5);
-
+        //this.timer.destroy();
         continueBtn.setInteractive({ useHandCursor: true });
         continueBtn.on('pointerdown', () => {
             const { destination, campusMap } = this.scenario.onCorrect;
@@ -216,9 +227,12 @@ export class PickingChoicesScene extends Scene {
     }
 
     awardScore(score){
-        gameState.score = (gameState.score || 0)+ score;
-        gameState.levelScores[1] = (gameState.levelScores[1] || 0) + score;
-        EventBus.emit('score-updated', gameState.score);
+
+        // in-progress session total
+        gameState.sessionScore = (gameState.sessionScore || 0) + score;
+
+        
+        EventBus.emit('score-updated', gameState.score + gameState.sessionScore); 
     }
     
 }

@@ -12,12 +12,13 @@ import Timer from '../Timer';
 import { gameState } from "../gameState";
 import { EventBus } from "../EventBus";
 import { soundManager } from "../SoundManager";
+import { addPauseButton } from "../Pausebutton";
 
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
 const ITEM_LIFETIME_MS = 3200;  //how long an item stays before vanishing
 const CORRECT_POINTS = 10;
-const WRONG_POINTS = -10;
+const WRONG_POINTS = -5;
 const MAX_ACTIVE_ITEMS = 2;     //how many moles can be up at the same time
 
 //wheel tuning
@@ -53,46 +54,90 @@ export class CategoriesQuizScene extends Scene {
     }
 
     create() {
+        addPauseButton(this);
         this.scene.bringToTop('ScoreScene');
         this.cameras.main.setBackgroundColor(0x10175E);
 
         
-        if (this.textures.exists('image'))
+        if (this.textures.exists('rugbyField'))
         {
-            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'image');
+            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'rugbyField');
             const coverScale = Math.max(this.scale.width / bg.width, this.scale.height/bg.height);  //making sure the image is big enough to  cover my background
             bg.setScale(coverScale);
             bg.setDepth(-10);
         }
         
         const { width, height } = this.scale;
-        
-        this.categoryText = this.add
-           .text(width / 2, height / 2 - 170, "", {
-            fontSize : "40px",
-            color: "#000000",
-            fontStyle: "bold",
-           })
-           .setOrigin(0.5)
-           .setDepth(10);
-
         this.countdownText = this.add
-           .text(width / 2, height / 2 - 220, "", { fontSize: "85px", color: "#f80909"})
+           .text(width / 2, height / 2, "", { fontSize: "85px", color: "#f80909"})
            .setOrigin(0.5)
            .setDepth(10);
 
         this.showWheel();
+        this.timerMessagePosition= {marginTop: 140, marginRight: 0};
+
+        
     }
 
     updateScore(delta) {
-        gameState.score += delta;
-        gameState.levelScores[4] += delta;
-        EventBus.emit('score-updated', gameState.score);
+    
+        gameState.sessionScore = (gameState.sessionScore || 0) + delta;
+        if (gameState.sessionScore>0)
+            EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
+        // if (gameState.score==0 && delta<0){
+        //     gameState.score;
+        // }
+        // else{
+        //     gameState.score += delta;
+        //     gameState.levelScores[4] += delta;
+        //     EventBus.emit('score-updated', gameState.score);
+        // }
+    }
+
+    // generic method for showing the text in a game
+    showMessage (text, textColor = '#10175E')
+    {
+        if (this.messageText) this.messageText.destroy(); 
+        if (this.messageBubble) this.messageBubble.destroy();
+        const marginRight = 200;
+        const marginTop = 140;
+        const paddingX = 18;
+        const paddingY = 10;
+
+        this.messageText = this.add.text(0,0, text, {
+            fontFamily: 'Arial', fontSize: 25, fontStyle: 'bold', color: textColor,
+             align: 'center'
+        } ).setDepth(51);
+
+        const bubbleWidth = this.messageText.width + paddingX * 2;
+        const bubbleHeight = this.messageText.height + paddingY * 2.5;
+        const bubbleX = (this.scale.width - bubbleWidth) / 2;
+        const bubbleY = marginTop;
+
+        this.messageBubble = this.add.graphics().setDepth(50);
+        this.messageBubble.fillStyle(0xF5EFE0, 0.92);
+        this.messageBubble.fillRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+        this.messageBubble.lineStyle(2, 0xE3A857, 1);
+        this.messageBubble.strokeRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+ 
+        this.messageText.setPosition(bubbleX + paddingX, bubbleY + paddingY);
+ 
+    }
+
+     removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
+
+
     }
 
     //----------------Wheel----------------------------
 
     showWheel() {
+        if (this.roundTimer){
+            this.roundTimer.destroy();
+        }
+
         if (this.remainingCategories.length === 0) {
             this.showResults();
             return;
@@ -107,7 +152,7 @@ export class CategoriesQuizScene extends Scene {
         const centerX = width / 2;
         const centerY = height / 2 + 20;
 
-        this.categoryText.setAlpha(1);
+        //this.categoryText.setAlpha(1);
         this.wheelContainer = this.add.container(centerX, centerY);
 
         const segAngle = (Math.PI * 2) / this.remainingCategories.length;
@@ -159,22 +204,24 @@ export class CategoriesQuizScene extends Scene {
             0xffcc00
         );
 
-        this.spinPromptText = this.add
-        .text(centerX, centerY + WHEEL_RADIUS - 400, "Tap to spin!", {
-            fontSize: "45px",
-            color: "#000000",
-            fontStyle: "bold",
-        })
-        .setOrigin(0.5)
-        .setDepth(10);
+        // this.spinPromptText = this.add
+        // .text(centerX, centerY + WHEEL_RADIUS - 400, "Tap to spin!", {
+        //     fontSize: "45px",
+        //     color: "#000000",
+        //     fontStyle: "bold",
+        // })
+        // .setOrigin(0.5)
+        // .setDepth(10);
 
-        this.tweens.add({
-            targets: this.spinPromptText,
-            alpha: { from: 1, to: 0.4 },
-            duration: 600,
-            yoyo: true,
-            repeat: -1,
-        });
+        this.showMessage("Tap to spin!")
+
+        // this.tweens.add({
+        //     targets: this.spinPromptText,
+        //     alpha: { from: 1, to: 0.4 },
+        //     duration: 600,
+        //     yoyo: true,
+        //     repeat: -1,
+        // });
 
         //Big invisible hit zone so the player can tap anywhere near the wheel
         this.wheelHitZone = this.add
@@ -190,8 +237,8 @@ export class CategoriesQuizScene extends Scene {
         if (this.wheelSpining) return;
         this.wheelSpining = true;
         this.wheelHitZone.disableInteractive();
-        this.tweens.killTweensOf(this.spinPromptText);
-        this.spinPromptText.setAlpha(0.4);
+        //this.tweens.killTweensOf(this.spinPromptText);
+        //this.spinPromptText.setAlpha(0.4);
 
 
         const segments = this.remainingCategories.length;
@@ -223,13 +270,12 @@ export class CategoriesQuizScene extends Scene {
         const key = this.remainingCategories[winningIndex];
         const category = CategoriesData[key];
 
-        this.categoryText.setText(category.name);
+        this.showMessage(`CATEGORY: ${category.name}` );
 
         //brief pause so the player can register the result before it clears
-        this.time.delayedCall(600, () => {
+        this.time.delayedCall(500, () => {
             this.wheelContainer.destroy();
             this.wheelPointer.destroy();
-            this.spinPromptText.destroy();
             this.wheelHitZone.destroy();
 
 
@@ -237,6 +283,8 @@ export class CategoriesQuizScene extends Scene {
             this.remainingCategories.splice(winningIndex, 1);
             this.currentCategory = category;
             this.recentItems = [];
+            this.solvedItems = new Set();                                          // NEW
+            this.correctRemaining = category.items.filter(i => i.correct).length;
             this.runCountdown();
         });
     }
@@ -247,36 +295,38 @@ export class CategoriesQuizScene extends Scene {
         const key = this.remainingCategories[0];
         const category = CategoriesData[key];
         const { width, height } = this.scale;
-        const centerX = width / 2;
-        const centerY = height / 2 + 20;
+        const centerX = width / 2 - 60;
+        const centerY = height / 2 -150;
 
-        this.categoryText.setAlpha(1).setText(category.name);
+        this.showMessage(`FINAL CATEGORY: ${category.name}`);
 
-        const banner = this.add
-             .text(centerX, centerY - 40, "Final Category!", {
-                fontSize: "50px",
-                color: "#000000",
-                fontStyle: "bold",
-             })
-             .setOrigin(0.5)
-             .setDepth(10)
-             .setScale(0);
+        // const banner = this.add
+        //      .text(centerX, centerY - 40, "Final Category!", {
+        //         fontSize: "50px",
+        //         color: "#000000",
+        //         fontStyle: "bold",
+        //      })
+        //      .setOrigin(0.5)
+        //      .setDepth(10)
+        //      .setScale(0);
         
-        this.tweens.add({
-            targets: banner,
-            scale: 1,
-            duration: 300,
-            ease: "Back.easeOut",
-        });
+        // this.tweens.add({
+        //     targets: banner,
+        //     scale: 1,
+        //     duration: 300,
+        //     ease: "Back.easeOut",
+        // });
 
         this.spawnConfetti(centerX, centerY);
 
         //give the player a moment to enjoy the confetti before the round starts
         this.time.delayedCall(1600, () => {
-            banner.destroy();
+            //banner.destroy();
             this.remainingCategories.splice(0, 1);
             this.currentCategory = category;
             this.recentItems = [];
+            this.solvedItems = new Set();                                          // NEW
+            this.correctRemaining = category.items.filter(i => i.correct).length;
             this.runCountdown();
 
         });
@@ -323,7 +373,6 @@ export class CategoriesQuizScene extends Scene {
 
                 } else {
                     this.countdownText.setText("");
-                    this.categoryText.setAlpha(0.4);
                     this.startRound();
                 }
             },
@@ -335,9 +384,17 @@ export class CategoriesQuizScene extends Scene {
 
         this.roundTimer = new Timer(this, {
             x: 80,
-            y: 30,
+            y: 70,
             durationMs: Round_Duration_MS,
-            over: () => this.endRound(),
+            over: () => this.endRound(), timeOverMessage: {
+                text:"🧭Time's Over!",
+                marginRight: 25, 
+                marginTop:140,
+                padX:18,
+                padY:10, 
+                alignment: 'center'
+
+            }
         });  
         
         this.spawnTimer = this.time.addEvent({
@@ -351,14 +408,17 @@ export class CategoriesQuizScene extends Scene {
     }
 
     endRound() {
+        //this.showMessage("Time's Over", "#f80909");
+        this.removeShowMessageText();
         this.spawnTimer?.remove();
         this.roundTimer?.destroy();
         this.clearAllMoles();
         this.teardownHoles();
         //Back to the wheel with whatever categories are left. showWheel()
         // itself falls through to the results screen once none remain.
-        this.time.delayedCall(500, () => this.showWheel());
+        this.time.delayedCall(1000, () => this.showWheel());
     }
+
 
     // --------Holes (fixed spawn points) -------
     
@@ -423,9 +483,11 @@ export class CategoriesQuizScene extends Scene {
 
     pickItem() {
         const pool = this.currentCategory.items;
+        const notSolved = pool.filter((item) => !this.solvedItems.has(item.text));
+
         //avoid repeating the last couple of items if the pool is big enough
-        const available = pool.filter((item) => !this.recentItems.includes(item.text));
-        const choices = available.length > 0 ? available : pool;
+        const available = notSolved.filter((item) => !this.recentItems.includes(item.text));
+        const choices = available.length > 0 ? available : notSolved;
         const item = choices[Math.floor(Math.random() * choices.length)];
 
         this.recentItems.push(item.text);
@@ -451,6 +513,7 @@ export class CategoriesQuizScene extends Scene {
         const mole = this.add.container(hole.x, hole.y);
         mole.setScale(0);
         mole.correct = item.correct;
+        mole.item = item;
         mole.hole = hole;
 
         const label = this.add.text(0, 0, item.text, {
@@ -506,6 +569,13 @@ export class CategoriesQuizScene extends Scene {
             soundManager.playCorrect();
             this.updateScore(CORRECT_POINTS);
             this.showFloatingScore(mole.x, mole.y, `+${CORRECT_POINTS}`, "#0df356");
+            this.solvedItems.add(mole.item.text);
+            this.correctRemaining--;
+
+            if (this.correctRemaining <= 0) {
+                this.completeCategoryEarly();
+            }
+
         } else {
             soundManager.playWrong();
             this.updateScore(WRONG_POINTS);
@@ -523,6 +593,16 @@ export class CategoriesQuizScene extends Scene {
             onComplete: () => this.popDownAndRemove(mole),
         });
 
+    }
+
+    completeCategoryEarly() {
+        this.showMessage("✅ All correct answers found!"); // different message than the timeout case
+        this.spawnTimer?.remove();
+        this.clearAllMoles();
+        this.teardownHoles();
+        this.roundTimer?.destroy();
+
+        this.time.delayedCall(1000, () => this.showWheel());
     }
 
     popDownAndRemove(mole) {
@@ -569,24 +649,28 @@ export class CategoriesQuizScene extends Scene {
     // ---------Results and Next Scene-------------------
 
     showResults() {
-        this.categoryText.setText("Quiz Complete!").setAlpha(1);
-        
+        // submitting final score
+        gameState.score += gameState.sessionScore;
+        gameState.levelScores[4] = (gameState.levelScores[4] || 0) + gameState.sessionScore;
+        gameState.sessionScore = 0;
 
-        const continueText = this.add
-            .text(this.scale.width / 2, this.scale.height / 2 + 90, "Tap to continue", {
-                fontSize:  "75px",
-                color: "#000000",
-                fontStyle: "bold",
-            })
-            .setOrigin(0.5)
-            .setDepth(10);
-        this.tweens.add({
-            targets: continueText,
-            alpha: { from:1, to: 0.4 },
-            duration: 600,
-            yoyo: true,
-            repeat: -1,
-        });
+        this.showMessage(" ✅Quiz Complete! \n Are you ready for graduation? ");
+        
+       const text = this.add.text(this.scale.width / 2, 600, "YESSS!! I have always been ready", {
+            fontFamily: 'Arial',
+            fontSize: '22px',
+            fontStyle: 'bold',
+            color: '#FFFDF5',
+            align: 'center',
+            backgroundColor: '#202A7A',
+            padding: { x: 20, y: 15 }  
+        }).setOrigin(0.5).setDepth(1);
+
+        // Border: a stroked rectangle matching the text's bounds
+        const b = text.getBounds();
+        this.add.rectangle(b.centerX, b.centerY, b.width, b.height)
+            .setStrokeStyle(3, 0xE3A857)   // thickness, color
+            .setDepth(2);
 
             
         const goToGraduation = () => {

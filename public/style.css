@@ -6,6 +6,27 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+
+@keyframes screen-flip-in {
+  from { opacity: 0; transform: rotateY(-15deg); }
+  to { opacity: 1; transform: rotateY(0deg); }
+}
+
+.customization-page {
+    
+    animation: screen-flip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+}
+.intro-root {
+    animation: screen-flip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+}
+.levels-root {
+    animation: screen-flip-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+}
+
+
 #app {
     width: 100%;
     height: 100vh;
@@ -13,6 +34,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    perspective: 1000px;
 }
 
 #game-container {

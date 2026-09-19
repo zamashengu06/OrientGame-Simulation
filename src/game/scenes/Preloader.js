@@ -82,8 +82,8 @@ export class Preloader extends Scene
         this.load.image('volume2-icon', 'icons/volume2-icon.png');
         this.load.image('volumex-icon', 'icons/volumex-icon.png');
         this.load.image('music-icon', 'icons/music-icon.png');
-        this.load.image('music-icon', 'icons/logout-icon.png');
-        this.load.image('music-icon', 'icons/x-icon.png');
+        this.load.image('logout-icon', 'icons/logout-icon.png');
+        this.load.image('x-icon', 'icons/x-icon.png');
         
     }
 
@@ -101,34 +101,13 @@ export class Preloader extends Scene
         }
         
         
-        const startLevel = (levelId) => {
-
-            const scenarioKeys = getScenarioKeysForLevel(levelId);
-            const firstScenarioId = scenarioKeys[0];
-
-            if (levelId >= 1 && levelId <=4) {
-                this.scene.start('LevelIntroScene', {levelId});
-            
-            } 
-
-
-            // if(firstScenarioId) {
-            //     this.scene.start('PredicamentScene', { scenarioId: firstScenarioId});
-
-            // } else {
-            //     console.warn('Preloader: no scenarios found for level ${levelId');
-            // }
+       const startLevel = (levelId) => {
+            this.scene.start('LevelIntroScene', { levelId });
         };
+         
     
         if (gameState.selectedLevel) {
-            startLevel(gameState.selectedLevel);
-
-        } 
-        else {
-            EventBus.once('level-selected', (levelId) => {
-                gameState.selectedLevel = levelId;
-                startLevel(levelId)
-            });
+            this.scene.start('LevelIntroScene', { levelId: gameState.selectedLevel });
             
         }
         

@@ -29,8 +29,9 @@ export class PauseMenuScene extends Scene
 
     create()
     {
+        
         // will have a dark backdrop over the frozen scene behind us
-        this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x10175E, 0.75).setOrigin(0, 0);
+        this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x10175E, 1).setOrigin(0, 0);
 
         this.buildPanel();
         this.showMainMenu();
@@ -368,12 +369,20 @@ export class PauseMenuScene extends Scene
         this.scene.stop();
         if (this.pausedSceneKey)
         {
+            const pausedScene = this.scene.get(this.pausedSceneKey);
+
             this.scene.resume(this.pausedSceneKey);
+
+            pausedScene.timer?.resume();
         }
     }
 
     quitLevel()
     {
+        // discard whatever was earned in the level thus far - not added to final score
+        gameState.sessionScore =0;
+        EventBus.emit('score-updated', gameState.score);
+
         this.scene.stop();
         if (this.pausedSceneKey)
         {

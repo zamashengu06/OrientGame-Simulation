@@ -3,6 +3,10 @@ import { Scene } from 'phaser';
 import { CrosswordWords } from '../../data/CrosswordData.js';
 import { gameState } from '../gameState.js';
 import { addPauseButton } from '../Pausebutton.js';
+import { completeGameAndAdvance } from '../LevelFlow.js';
+import { soundManager } from '../SoundManager.js';
+import  Timer  from '../Timer.js';
+
 
 /*
 WordQuestScene
@@ -14,6 +18,8 @@ const CATEGORY_STYLE = {
     OIC: { accent: 0xE3A857, panelTint: 0xE3A857 },
     SWS: { accent: 0xE04B4B, panelTint: 0xE04B4B },
 };
+
+const CROSSWORD_DURATION_MS = 120000;
 
 export class CrosswordScene extends Scene
 {
@@ -29,6 +35,7 @@ export class CrosswordScene extends Scene
         this.typedLetters = '';
         this.solvedWordIds = new Set();
         this.wordRows = {};
+        this.timesUp = false;
     }
 
     create()
@@ -39,6 +46,8 @@ export class CrosswordScene extends Scene
 
         this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
         addPauseButton(this);
+
+        this.timer = new Timer(this, {x: 80, y: 60, durationMs: CROSSWORD_DURATION_MS, over: () => this.handleTimeUp()});
         EventBus.emit('current-scene-ready', this);
     }
 
@@ -82,7 +91,7 @@ export class CrosswordScene extends Scene
         }
 
         this.add.text(this.scale.width / 2, 100,
-            '9 words, 3 areas — click a clue, then type your answer.',
+            '9 words, 3 areas — click a clue, type your answer and press ENTER!.',
             { fontFamily: 'Nunito', fontSize: 14, color: '#E4D3A5' }
         ).setOrigin(0.5);
     }
@@ -213,6 +222,7 @@ export class CrosswordScene extends Scene
     // selects a clue
     selectWord(wordId)
     {
+        if (this.timesUp) return
         if (this.solvedWordIds.has(wordId)) return;
 
         this.selectedWordId = wordId;
@@ -293,6 +303,7 @@ export class CrosswordScene extends Scene
 
         if (isCorrect)
         {
+            soundManager.playCorrect();
             row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'correct'));
             row.hintButton.setVisible(false);
             row.hintLabel.setVisible(false);
@@ -300,8 +311,9 @@ export class CrosswordScene extends Scene
             this.selectedWordId = null;
 
             
-            gameState.score = (gameState.score || 0) + 10;
-            EventBus.emit('score-updated', gameState.score);
+            gameState.sessionScore = (gameState.sessionScore || 0) + 10;
+            
+            EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
 
             if (this.solvedWordIds.size === CrosswordWords.length)
             {
@@ -310,6 +322,7 @@ export class CrosswordScene extends Scene
         }
         else
         {
+            soundManager.playWrong();
             row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'wrong'));
 
             this.tweens.add({
@@ -329,12 +342,19 @@ export class CrosswordScene extends Scene
 
     onCrosswordComplete()
     {
+        this.timer?.destroy(); 
+        // now actually submiting the points
+        gameState.score += gameState.sessionScore;
+        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
+        gameState.sessionScore = 0; // reset
+
         ['cps', 'oic', 'studentWellness'].forEach((key) => {
             if (!gameState.completedScenarios.includes(key))
             {
                 gameState.completedScenarios.push(key);
             }
         });
+        
 
         const overlay = this.add.rectangle(
             this.scale.width / 2, this.scale.height / 2,
@@ -353,7 +373,94 @@ export class CrosswordScene extends Scene
         ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
-            EventBus.emit('return-to-levels');
+            completeGameAndAdvance(this, 'crossWordGame');
+            this.scene.stop('CrosswordScene');
         });
     }
+
+    handleTimeUp() 
+    {
+        if (this.timesUp) return; // guard against this firing more than once
+        this.timesUp = true;
+ 
+        this.selectedWordId = null;
+ 
+        Object.entries(this.wordRows).forEach(([wordId, row]) => {
+            if (this.solvedWordIds.has(wordId)) return; // leave the player's own correct answers alone
+ 
+            row.cellTexts.forEach((cell, i) => {
+                cell.letter.setText(row.word.answer[i]);
+            });
+            row.cellTexts.forEach((cell) => this.drawCell(cell.graphics, cell.x, cell.y, cell.size, 'revealed'));
+            row.hintButton.setVisible(false);
+            row.hintLabel.setVisible(false);
+        });
+
+        gameState.score += gameState.sessionScore;
+        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
+        gameState.sessionScore = 0; // reset
+
+        ['cps', 'oic', 'studentWellness'].forEach((key) => {
+            if (!gameState.completedScenarios.includes(key))
+            {
+                gameState.completedScenarios.push(key);
+            }
+        });
+
+        this.showMessg();
+        
+
+        const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
+            'Back to Levels',
+            { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
+              backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
+        ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
+ 
+        btnText.on('pointerdown', () => {
+            this.scene.stop('CrosswordScene');
+            EventBus.emit('return-to-levels');
+        });
+
+        
+
+    }
+
+    showMessg() 
+        {
+            const headingBg = this.add.graphics()
+                .setDepth(50);
+
+            headingBg.fillStyle(0xF5EFE0, 0.95);
+            headingBg.fillRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            headingBg.lineStyle(2, 0xE3A857, 1);
+            headingBg.strokeRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            // Heading text
+            this.add.text(
+                350,
+                69,
+                "Here's what you missed!",
+                {
+                    fontFamily: 'Nunito',
+                    fontSize: 24,
+                    fontStyle: 'bold',
+                    color: '#10175E'
+                }
+            ).setOrigin(0.5).setDepth(51);
+        }
+
+
 }
