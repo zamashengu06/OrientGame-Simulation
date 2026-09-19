@@ -407,7 +407,7 @@ export class CrosswordScene extends Scene
         gameState.score += gameState.sessionScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
         gameState.sessionScore = 0; // reset
-        saveLevelResult(2, false); // false - currently a timed out game doest unlock level 3
+        saveLevelResult(2, true); // 
 
         ['cps', 'oic', 'studentWellness'].forEach((key) => {
             if (!gameState.completedScenarios.includes(key))
