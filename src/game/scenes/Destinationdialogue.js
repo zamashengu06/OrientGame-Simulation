@@ -283,6 +283,9 @@ export class DestinationDialogue extends Scene
  
 
     goToNextScene() {
+        if (this.scenarioId && !gameState.completedScenarios.includes(this.scenarioId)) {
+        gameState.completedScenarios.push(this.scenarioId);
+        }
         const nextScenarioId = getNextScenarioId(this.scenarioId);
         const currentLevelId = GameRegistry[this.scenarioId]?.levelId;
         const nextLevelId = nextScenarioId ? GameRegistry[nextScenarioId]?.levelId : null;
