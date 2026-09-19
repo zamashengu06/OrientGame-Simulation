@@ -376,7 +376,7 @@ export class CategoriesQuizScene extends Scene {
 
         this.roundTimer = new Timer(this, {
             x: 80,
-            y: 30,
+            y: 70,
             durationMs: Round_Duration_MS,
             over: () => this.endRound(), timeOverMessage: {
                 text:"🧭Time's Over!",

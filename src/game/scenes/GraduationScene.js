@@ -1,6 +1,8 @@
 import { Scene } from 'phaser';
 import { Avatar } from '../entities/Avatar.js';
 import { gameState } from '../gameState.js';
+import { EventBus } from '../EventBus.js';
+import { jsPDF } from 'jspdf';
 
 // --UCT brand-ish palette -----
 const UCT_NAVY = 0X0a1f5c;
@@ -77,7 +79,7 @@ export class GraduateScene extends Scene {
 
        if(canBuildAvatar) {
         this.avatarSprite = new Avatar(this, -150, 400, gameState.avatarConfig);
-        this.avatarSprite.setScale(0.45);
+        this.avatarSprite.setScale(0.20);
        }else {
         console.warn('GraduateScene: gameState.avatarConfig or the avatar is missin');
         this.avatarSprite = this.add.circle(-150, 400, 15, UCT_SKY).setStrokeStyle(4, UCT_WHITE);
@@ -103,7 +105,7 @@ export class GraduateScene extends Scene {
         const tableTop = 90;
         const rowHeight = 42;
         const levelKeys = Object.keys(this.levelScores).sort();
-        const tableHeight = 60 + levelKeys.length * rowHeight + 70;
+        const tableHeight = 80 + levelKeys.length * rowHeight + 70;
         const tableWidth = 380;
 
         this.tableElements = [];
@@ -201,7 +203,7 @@ export class GraduateScene extends Scene {
                 .setOrigin(1, 0.5)
                 .setDepth(5)
                 .setAlpha(0);
-            this.tableElements.push(totalLabel, totalCounter);
+            this.tableElements.push(divider, totalLabel, totalCounter);
 
             
             
@@ -276,83 +278,144 @@ export class GraduateScene extends Scene {
 
     
 
-    revealRibbon() {
-        const centerX = this.scale.width / 2;
+    revealRibbon(x, y) {
         const key = `ribbon_${this.tier}`; // 'ribbon_gold' | 'ribbon_silver' | 'ribbon_bronze'
-        const targetSize = 80; 
-        
-        const ribbon = this.add.image(centerX, 260, key)
-             .setDepth(6)
-             .setAlpha(0)
-             .setScale(0);
 
-        const finalScaleX = targetSize/ ribbon.width;
-        const finalScaleY = targetSize/ ribbon.width;
-        
+        if (!this.textures.exists(key)) {
+            console.warn(`GraduateScene: texture "${key}" missing - skipping badge.`);
+            this.time.delayedCall(2200, () => this.hideCertificate());
+            return;
+        }
+
+        const targetSize = 80;
+        const ribbon = this.add.image(x, y, key)
+            .setDepth(8)
+            .setAlpha(0)
+            .setScale(0);
+
+        // added to certElements so it fades out and is destroyed with the rest of the certificate
+        this.certElements.push(ribbon);
+
+        const finalScale = targetSize / Math.max(ribbon.width, ribbon.height);
 
         this.tweens.add({
             targets: ribbon,
-            scaleX: finalScaleX,
-            scaleY: finalScaleY,
+            scale: finalScale,
             alpha: 1,
             duration: 500,
             ease: 'Back.easeOut',
             onComplete: () => {
-                this.playConfetti();
-                this.time.delayedCall(500, () => this.showResultsLine());
+                this.playConfetti(x, y);
+                this.time.delayedCall(2200, () => this.hideCertificate());
             },
         });
     }
 
-    playConfetti() {
+    playConfetti(x, y) {
         if (!this.textures.exists('spark')) return;
         const quantity = this.tier === 'gold' ? 40 : this.tier === 'silver' ? 25 : 15;
-        const particles = this.add.particles('spark');
+        const particles = this.add.particles('spark').setDepth(9); // above the certificate (depth 6-8)
         particles.createEmitter({
-            x: this.scale.width / 2,
-            y: 260,
+            x,
+            y,
             speed: { min: 100, max: 300 },
             angle: { min: 0, max: 360 },
             lifespan: 1200,
             quantity,
             scale: { start: 0.5, end: 0 },
         });
-        this.time.delayedCall(1000, () => particles.destroy());
+        this.time.delayedCall(1300, () => particles.destroy());
     }
 
     // reuslt text at the bottom of the ribbon
     showResultsLine() {
-        const centerX = this.scale.width /2;
+        const centerX = this.scale.width / 2;
+        const centerY = this.scale.height / 2;
+        const bubbleW = 620;
+        const bubbleH = 260;
+        const left = centerX - bubbleW / 2;
+        const top = centerY - bubbleH / 2 - 50;
+
+        // one rounded bubble, outlined in the tier colour
+        const bubble = this.add.graphics().setDepth(6).setAlpha(0);
+        bubble.fillStyle(UCT_WHITE, 0.97);
+        bubble.fillRoundedRect(left, top, bubbleW, bubbleH, 20);
+        bubble.lineStyle(5, this.tierColor(this.tier), 1);
+        bubble.strokeRoundedRect(left, top, bubbleW, bubbleH, 20);
 
         const headline = this.add
-            .text(centerX, 360, this.tierHeadLine(this.tier), {
-                fontSize: '28px',
-                color: '#0e0d0d',
+            .text(centerX, top + 42, this.tierHeadLine(this.tier), {
+                fontSize: '30px',
+                color: '#0a1f5c',
                 fontStyle: 'bold',
             })
-            .setOrigin(0.5)
-            .setDepth(6)
-            .setAlpha(0);
+            .setOrigin(0.5).setDepth(7).setAlpha(0);
 
-        const bubble = this.add
-            .rectangle(centerX, 430, 600, 90, 0xffffff, 0.95)
-            .setStrokeStyle(3, UCT_NAVY)
-            .setDepth(6)
-            .setAlpha(0);
-        
-        const line = this.add
-            .text(centerX, 430, this.tierClosingLine(this.tier), {
+        const closingLine = this.add
+            .text(centerX, top + 105, this.tierClosingLine(this.tier), {
                 fontSize: '18px',
                 color: '#0a1f5c',
-                wordWrap: { width: 560},
+                wordWrap: { width: bubbleW - 60 },
                 align: 'center',
             })
-            .setOrigin(0.5)
-            .setDepth(7)
-            .setAlpha(0);
+            .setOrigin(0.5).setDepth(7).setAlpha(0);
 
-        this.tweens.add({ targets: [headline, bubble, line], alpha: 1, duration: 600 })
+        const divider = this.add
+            .graphics().setDepth(7).setAlpha(0)
+            .lineStyle(2, UCT_SKY, 1)
+            .lineBetween(left + 40, top + 152, left + bubbleW - 40, top + 152);
 
+        const showOff = this.add
+            .text(centerX, top + 200, 'Show off your result! Download your certificate and share it with your friends and family.', {
+                fontSize: '16px',
+                fontStyle: 'italic',
+                color: '#333333',
+                wordWrap: { width: bubbleW - 60 },
+                align: 'center',
+            })
+            .setOrigin(0.5).setDepth(7).setAlpha(0);
+
+        // download button
+        const btnY = top + bubbleH + 55;
+        const button = this.add
+            .rectangle(centerX, btnY, 320, 54, UCT_NAVY)
+            .setStrokeStyle(3, this.tierColor(this.tier))
+            .setDepth(7).setAlpha(0);
+
+        const buttonLabel = this.add
+            .text(centerX, btnY, 'Download Certificate (PDF)', {
+                fontSize: '19px',
+                color: '#ffffff',
+                fontStyle: 'bold',
+            })
+            .setOrigin(0.5).setDepth(8).setAlpha(0);
+
+        this.tweens.add({
+            targets: [bubble, headline, closingLine, divider, showOff, button, buttonLabel],
+            alpha: 1,
+            duration: 600,
+            onComplete: () => {
+                // only clickable once it's visible
+                button.setInteractive({ useHandCursor: true });
+                button.on('pointerover', () => button.setFillStyle(UCT_SKY));
+                button.on('pointerout', () => button.setFillStyle(UCT_NAVY));
+                button.on('pointerdown', () => {
+                    this.downloadCertificate();
+                    buttonLabel.setText('Downloaded ✓');
+                    this.time.delayedCall(2000, () => buttonLabel.setText('Download Certificate (PDF)'));
+
+                    this.time.delayedCall(1500, () => {
+                        this.cameras.main.once('camerafadeoutcomplete', () => {
+                            // gameState.levelScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+                            // gameState.selectedLevel = null;
+
+                            EventBus.emit('return-to-home');   
+                        });
+                        this.cameras.main.fadeOut(500, 0, 0, 0);
+                    });
+                });
+            },
+        });
     }
 
     // -------Step 4: Certificate ----------------
@@ -361,6 +424,7 @@ export class GraduateScene extends Scene {
         const centerY = this.scale.height / 2;
         const certW = 720;
         const certH = 440;
+        
 
         this.certElements = [];
 
@@ -446,12 +510,12 @@ export class GraduateScene extends Scene {
                 fontSize: '14px',
                 color: '#555555',
             })
-            .setOrigin(0.5)
+            .setOrigin(0, 0.5)   // anchor from the left edge so it can't spill past the border
             .setDepth(7)
             .setAlpha(0);
-        
+
         const signature = this.add
-            .text(centerX + certW / 2 - 40, centerY + certH / 2 - 38, 'University of Cape Town', {
+            .text(centerX + certW / 2 - 40, centerY + certH / 2 - 40, 'University of Cape Town', {
                 fontSize: '13px',
                 color: '#555555',
                 align: 'right',
@@ -466,7 +530,8 @@ export class GraduateScene extends Scene {
             targets: this.certElements,
             alpha: 1,
             duration: 800,
-            onComplete: () => this.time.delayedCall(2200, () => this.hideCertificate())
+            // badge stamps onto the certificate once the text has faded in
+            onComplete: () => this.revealRibbon(centerX, centerY + 115),
         });
 
     
@@ -482,10 +547,10 @@ export class GraduateScene extends Scene {
             targets: this.certElements,
             alpha: 0,
             duration: 500,
-            onComplete: () => {
+           onComplete: () => {
                 this.certElements.forEach((el) => el.destroy());
                 this.certElements = [];
-                this.time.delayedCall(300, () => this.revealRibbon());
+                this.time.delayedCall(300, () => this.showResultsLine());
             },
         });
     }
@@ -493,11 +558,100 @@ export class GraduateScene extends Scene {
     tierClosingLine(tier) {
         const lines = {
             gold: "Wow.... I actually made it. O-week, the chaos, the choices",
-            silver: "I did not get everything right, but i got enough right",
+            silver: "I did not get everything right, but I got enough right",
             bronze: "Okay not everything went smoothly out there",
         };
         return lines[tier];
     }
 
+    downloadCertificate() {
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const W = doc.internal.pageSize.getWidth();   // 297
+        const H = doc.internal.pageSize.getHeight();  // 210
+        const cx = W / 2;
+
+        // phaser hex colour (0xRRGGBB) -> [r, g, b]
+        const rgb = (hex) => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+        const navy = rgb(UCT_NAVY);
+        const sky = rgb(UCT_SKY);
+
+        // borders (navy outer, sky-blue inner)
+        doc.setDrawColor(...navy);
+        doc.setLineWidth(1.6);
+        doc.rect(10, 10, W - 20, H - 20);
+        doc.setDrawColor(...sky);
+        doc.setLineWidth(0.6);
+        doc.rect(16, 16, W - 32, H - 32);
+
+        // logo (top-left) if loaded
+        this.addTextureToPdf(doc, 'uct_logo', 26, 24, 26);
+
+        // title
+        doc.setTextColor(...navy);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(36);
+        doc.text('CERTIFICATE', cx, 42, { align: 'center' });
+
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(16);
+        doc.setTextColor(51, 51, 51);
+        doc.text('of Achievement', cx, 52, { align: 'center' });
+
+        // presented to
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.setTextColor(85, 85, 85);
+        doc.text('THIS CERTIFICATE IS PRESENTED TO', cx, 78, { align: 'center' });
+
+        // name + underline
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(30);
+        doc.setTextColor(...navy);
+        doc.text(this.avatarName, cx, 94, { align: 'center' });
+        doc.setDrawColor(...navy);
+        doc.setLineWidth(0.5);
+        doc.line(cx - 60, 99, cx + 60, 99);
+
+        // achievement text
+        doc.setFontSize(13);
+        doc.setTextColor(51, 51, 51);
+        const achievement = doc.splitTextToSize(
+            `for completing UCT Orientation Week with a score of ${this.totalScore}.`,
+            W - 80
+        );
+        doc.text(achievement, cx, 112, { align: 'center' });
+
+        // tier badge
+        this.addTextureToPdf(doc, `ribbon_${this.tier}`, cx - 14, 126, 28);
+
+        // footer: date (left) and institution (right), both inside the inner border
+        doc.setFontSize(11);
+        doc.setTextColor(85, 85, 85);
+        doc.text(this.getDateString(), 26, H - 26);
+        doc.text('University of Cape Town', W - 26, H - 26, { align: 'right' });
+
+        const safeName = this.avatarName.replace(/[^\w-]+/g, '_');
+        doc.save(`${safeName}_SciQuest_Certificate.pdf`);
+    }
+
+    // draws a loaded Phaser texture into the PDF, fitted inside a square box
+    addTextureToPdf(doc, key, x, y, box) {
+        if (!this.textures.exists(key)) return;
+        try {
+            const img = this.textures.get(key).getSourceImage();
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            canvas.getContext('2d').drawImage(img, 0, 0);
+
+            const scale = box / Math.max(img.width, img.height);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            doc.addImage(canvas.toDataURL('image/png'), 'PNG', x + (box - w) / 2, y + (box - h) / 2, w, h);
+        } catch (e) {
+            console.warn(`GraduateScene: could not add "${key}" to the PDF.`, e);
+        }
+    }
     //---------
 }
+
