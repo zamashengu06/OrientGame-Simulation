@@ -16,6 +16,7 @@ import { soundManager } from '../SoundManager';
 import { addPauseButton } from '../Pausebutton.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
+import { recordAttempt } from '../../database/progressService.js';
 
 /*This creates a Picking Choices scene which is responsible for
 showing the question and answer choices.*/
@@ -155,6 +156,8 @@ export class PickingChoicesScene extends Scene {
             return; // already tried this exact button before — ignore the click entirely
         }
 
+        recordAttempt({levelId: 1, itemId: this.scenarioId, num: this.attempts, isCorrect: !!choice.correct});
+
         if(choice.correct) {
             this.answered = true;
             const fraction = this.getAttemptsFraction(this.attempts);
@@ -187,6 +190,7 @@ export class PickingChoicesScene extends Scene {
         if(this.answered) return;
 
         this.answered= true;
+        recordAttempt({ levelId: 1, itemId: this.scenarioId, num: this.attempts + 1, isCorrect: false, isTimeOut: true });
         const scoreAwarded =  0;
         this.awardScore(scoreAwarded);
 

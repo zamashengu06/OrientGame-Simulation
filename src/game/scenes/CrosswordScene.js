@@ -6,6 +6,7 @@ import { addPauseButton } from '../Pausebutton.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
 import { soundManager } from '../SoundManager.js';
 import  Timer  from '../Timer.js';
+import { recordAttempt, saveLevelResult } from '../../database/progressService.js';
 
 
 /*
@@ -36,6 +37,8 @@ export class CrosswordScene extends Scene
         this.solvedWordIds = new Set();
         this.wordRows = {};
         this.timesUp = false;
+
+        this.wordAttempts = {};
     }
 
     create()
@@ -301,6 +304,11 @@ export class CrosswordScene extends Scene
         const row = this.wordRows[wordId];
         const isCorrect = this.typedLetters === row.word.answer;
 
+        if (this.typedLetters.length > 0) {
+            this.wordAttempts[wordId] = (this.wordAttempts[wordId] || 0) + 1;
+            recordAttempt({levelId: 2, itemId:wordId, num: this.wordAttempts[wordId], isCorrect});
+        }
+
         if (isCorrect)
         {
             soundManager.playCorrect();
@@ -347,6 +355,7 @@ export class CrosswordScene extends Scene
         gameState.score += gameState.sessionScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
         gameState.sessionScore = 0; // reset
+        saveLevelResult(2);
 
         // ['cps', 'oic', 'studentWellness'].forEach((key) => {
         //     if (!gameState.completedScenarios.includes(key))
@@ -386,7 +395,7 @@ export class CrosswordScene extends Scene
  
         Object.entries(this.wordRows).forEach(([wordId, row]) => {
             if (this.solvedWordIds.has(wordId)) return; // leave the player's own correct answers alone
- 
+            recordAttempt({ levelId: 2, itemId: wordId, num: (this.wordAttempts[wordId] || 0) + 1, isCorrect: false, isTimeOut: true });
             row.cellTexts.forEach((cell, i) => {
                 cell.letter.setText(row.word.answer[i]);
             });
@@ -398,6 +407,7 @@ export class CrosswordScene extends Scene
         gameState.score += gameState.sessionScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
         gameState.sessionScore = 0; // reset
+        saveLevelResult(2, false); // false - currently a timed out game doest unlock level 3
 
         ['cps', 'oic', 'studentWellness'].forEach((key) => {
             if (!gameState.completedScenarios.includes(key))

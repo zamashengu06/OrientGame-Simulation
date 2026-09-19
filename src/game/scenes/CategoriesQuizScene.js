@@ -14,6 +14,8 @@ import { EventBus } from "../EventBus";
 import { soundManager } from "../SoundManager";
 import { addPauseButton } from "../Pausebutton";
 
+import { recordAttempt, saveLevelResult } from "../../database/progressService";
+
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
 const ITEM_LIFETIME_MS = 3200;  //how long an item stays before vanishing
@@ -51,6 +53,7 @@ export class CategoriesQuizScene extends Scene {
 
         this.holes = [];
         this.activeMoles = [];
+        this.itemTaps = {};
     }
 
     create() {
@@ -564,6 +567,9 @@ export class CategoriesQuizScene extends Scene {
     handleTap(mole) {
         if (!this.activeMoles.includes(mole))return; //already gone
         mole.vanishTimer?.remove();
+        const itemId = `${this.currentCategory.name}:${mole.item.text}`;
+        this.itemTaps[itemId] = (this.itemTaps[itemId] || 0) +1;
+        recordAttempts({levelId: 4, itemId, num: this.itemTaps[itemId], isCorrect: !! mole.correct});
 
         if (mole.correct) {
             soundManager.playCorrect();
@@ -653,6 +659,8 @@ export class CategoriesQuizScene extends Scene {
         gameState.score += gameState.sessionScore;
         gameState.levelScores[4] = (gameState.levelScores[4] || 0) + gameState.sessionScore;
         gameState.sessionScore = 0;
+        saveLevelResult(4);
+        
 
         this.showMessage(" ✅Quiz Complete! \n Are you ready for graduation? ");
         
@@ -660,7 +668,7 @@ export class CategoriesQuizScene extends Scene {
             fontFamily: 'Arial',
             fontSize: '22px',
             fontStyle: 'bold',
-            color: '#FFFDF5',
+            color: '#dfc664',
             align: 'center',
             backgroundColor: '#202A7A',
             padding: { x: 20, y: 15 }  

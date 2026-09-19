@@ -6,6 +6,7 @@ import { getNextScenarioId, Scenarios } from '../../data/ScenariosData.js';
 import { addPauseButton } from '../Pausebutton.js';
 import { GameRegistry } from '../../data/GameRegistry.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
+import { saveLevelResult } from '../../database/progressService.js';
 
 
 const TYPING_SPEED_MS = 28; // lower = faster tying, higher = slower
@@ -292,14 +293,17 @@ export class DestinationDialogue extends Scene
             this.scene.start('PredicamentScene', { scenarioId: nextScenarioId });
         } else {
             
-            completeGameAndAdvance(this, this.scenarioId);
+            
             // load final scoring to gamestate.score
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
             gameState.sessionScore = 0; // reset
-            EventBus.emit('return-to-levels');
- 
+            saveLevelResult(1);
+            
+            completeGameAndAdvance(this, this.scenarioId);
+
         }
+        
 
         
     }
