@@ -158,7 +158,7 @@ export class CampusMap extends Scene {
                     x:80, y: 60, durationMs: 10000,  over:()=> this.handleTimeUp()
                 , 
                 timeOverMessage:{ text: "🧭Time's Over!! Heading to the right building!", 
-                    marginRight: 410 , 
+                    marginRight: 400 , 
                     marginTop:122 ,
                     padX:18,
                     padY:10,
@@ -297,11 +297,9 @@ export class CampusMap extends Scene {
 
     handleTimeUp(){
         if(this.hasArrived) return;
-        this.removeShowMessageText();
-
-        this.hasArrived= true;
         this.disableAllClickableRings();
-
+        this.removeShowMessageText();
+        this.hasArrived= true;
         const scoreAwarded = 0;
         this.awardScore(scoreAwarded);
 
@@ -311,13 +309,7 @@ export class CampusMap extends Scene {
             correctEntry.ring.setStrokeStyle(4, 0x4F6B4A);
             correctEntry.ring.setFillStyle(0x4F6B4A, 0.35);
         }
-        // this.timer.destroy();
-
-        //Travel to the correct building after the time is up
         const correctLoc = LOCATIONS[this.correctKey];
-        // this.showMessage(` Heading to ${correctLoc.label}...This was the correct building.`);
-
-        
         this.animateTravel(LOCATIONS[this.fromKey], correctLoc);
     }
 

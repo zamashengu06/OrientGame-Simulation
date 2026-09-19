@@ -24,7 +24,7 @@ export class AvatarPreviewScene extends Scene {
 
     preload()
     {
-        
+        if(this.textures.exists("avatar")) return;
         this.load.setPath('assets');
         this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
         
@@ -43,9 +43,6 @@ export class AvatarPreviewScene extends Scene {
                 eyes:"Face/Blinking_Eyes0000.png" ,
                 sex:'F'
             });
-
-        
-        //this.avatar.setScale(this.avatarScale);
 
 
         if (this.mode == 'face') {

@@ -227,8 +227,6 @@ export class PickingChoicesScene extends Scene {
     }
 
     awardScore(score){
-
-        // in-progress session total
         gameState.sessionScore = (gameState.sessionScore || 0) + score;
 
         

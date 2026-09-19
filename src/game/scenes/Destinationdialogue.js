@@ -246,8 +246,8 @@ export class DestinationDialogue extends Scene
         this.dialogueFinished = true;
         this.continueIndicator.setVisible(false);
  
-        const btnWidth = 170;
-        const btnHeight = 60;
+        const btnWidth = 150;
+        const btnHeight = 50;
         const btnX = this.boxBounds.x + this.boxBounds.width - btnWidth / 2 - 24;
         const btnY = this.boxBounds.y + this.boxBounds.height - btnHeight / 2 - 16;
  
