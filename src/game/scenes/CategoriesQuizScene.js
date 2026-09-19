@@ -12,6 +12,7 @@ import Timer from '../Timer';
 import { gameState } from "../gameState";
 import { EventBus } from "../EventBus";
 import { soundManager } from "../SoundManager";
+import { addPauseButton } from "../Pausebutton";
 
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
@@ -53,6 +54,7 @@ export class CategoriesQuizScene extends Scene {
     }
 
     create() {
+        addPauseButton(this);
         this.scene.bringToTop('ScoreScene');
         this.cameras.main.setBackgroundColor(0x10175E);
 
@@ -85,9 +87,9 @@ export class CategoriesQuizScene extends Scene {
     }
 
     updateScore(delta) {
-        gameState.score += delta;
-        gameState.levelScores[4] += delta;
-        EventBus.emit('score-updated', gameState.score);
+        gameState.sessionScore = (gameState.sessionScore || 0) + delta;
+        
+        EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
     }
 
     //----------------Wheel----------------------------
@@ -569,6 +571,12 @@ export class CategoriesQuizScene extends Scene {
     // ---------Results and Next Scene-------------------
 
     showResults() {
+
+        // submitting final score
+        gameState.score += gameState.sessionScore;
+        gameState.levelScores[4] = (gameState.levelScores[4] || 0) + gameState.sessionScore;
+        gameState.sessionScore = 0;
+
         this.categoryText.setText("Quiz Complete!").setAlpha(1);
         
 

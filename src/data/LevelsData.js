@@ -20,7 +20,7 @@ export const Levels = [
         name: 'Level 3',
         description: "Get to know the important people for your journey",
         completed : false,
-        unlocked: false
+        unlocked: false,
 
     },
         
@@ -29,7 +29,7 @@ export const Levels = [
         name: 'Level 4',
         description: "lets get technical",
         completed : false,
-        unlocked: true,
+        unlocked: false,
     }
 
 ];

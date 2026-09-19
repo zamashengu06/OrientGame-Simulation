@@ -34,9 +34,11 @@ export function addPauseButton(scene)
     bg.on('pointerover', () => bg.setFillStyle(0x10175E, 0.8));
     bg.on('pointerout', () => bg.setFillStyle(0x10175E, 0.55));
     bg.on('pointerdown', () => {
+        
         scene.scene.pause();
         scene.scene.launch('PauseMenuScene', { pausedSceneKey: scene.scene.key });
+        scene.scene.bringToTop('PauseMenuScene');
     });
-
+    
     return { bg, icon };
 }

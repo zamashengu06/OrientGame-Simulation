@@ -29,7 +29,7 @@ export const LevelIntros = {
             "Complete the Word Quest — we've hidden what you need to know.",
             "9 words, 3 areas. Can you uncover them all?",
         ],
-        nextScene: 'CrosswordScene',
+        nextScene: 'CrosswordScene', 
     },
     3: {
         title: 'Welcome to Level 3',
@@ -43,7 +43,7 @@ export const LevelIntros = {
             "Complete the Match — connect each person to their role.",
             "5 people, 5 roles. Get them all right before time runs out!",
         ],
-        nextScene: 'Matching Scene',
+        nextScene: 'MatchingScene', nextSceneData: {scenerioId: 'matching-test'}
     }, 
     4: {
         title: 'Welcome to Level 4',

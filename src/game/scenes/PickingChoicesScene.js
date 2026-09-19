@@ -216,9 +216,12 @@ export class PickingChoicesScene extends Scene {
     }
 
     awardScore(score){
-        gameState.score = (gameState.score || 0)+ score;
-        gameState.levelScores[1] = (gameState.levelScores[1] || 0) + score;
-        EventBus.emit('score-updated', gameState.score);
+
+        // in-progress session total
+        gameState.sessionScore = (gameState.sessionScore || 0) + score;
+
+        
+        EventBus.emit('score-updated', gameState.score + gameState.sessionScore); 
     }
     
 }
