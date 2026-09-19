@@ -14,6 +14,7 @@ import Timer from "../Timer.js"
 import { EventBus } from '../EventBus.js';
 import { soundManager } from '../SoundManager';
 import { addPauseButton } from '../Pausebutton.js';
+import { trackAttempt  } from '../../database/progressService.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
@@ -154,6 +155,7 @@ export class PickingChoicesScene extends Scene {
             soundManager.playWrong();
             return; // already tried this exact button before — ignore the click entirely
         }
+        trackAttempt('level1', this.scenarioId, choice.correct, false, this.attempts);
 
         if(choice.correct) {
             this.answered = true;
@@ -187,6 +189,7 @@ export class PickingChoicesScene extends Scene {
         if(this.answered) return;
 
         this.answered= true;
+        trackAttempt('level1', this.scenarioId, false, true, this.attempts + 1);
         const scoreAwarded =  0;
         this.awardScore(scoreAwarded);
 

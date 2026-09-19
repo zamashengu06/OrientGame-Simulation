@@ -5,6 +5,7 @@ import Timer from "../Timer.js"
 import { soundManager } from '../SoundManager';
 import { gameState } from "../gameState.js";
 import { addPauseButton } from "../Pausebutton.js";
+import { trackAttempt } from "../../database/progressService.js";
 
 /* CampusMap scene:
 a scene in Phaser is basically one full screen of the game like a slide in a slideshow
@@ -264,6 +265,8 @@ export class CampusMap extends Scene {
             soundManager.playWrong();
             return; // already tried this exact button before — ignore the click entirely
         }
+        
+        if (this.scenarioId) trackAttempt('level1', `${this.scenarioId}-map`, key === this.correctKey, false, this.attempts);
 
         
         if (key === this.correctKey)
@@ -300,6 +303,7 @@ export class CampusMap extends Scene {
         this.removeShowMessageText();
 
         this.hasArrived= true;
+        if(this.scenarioId) trackAttempt('level1', `${this.scenarioId}-map`, false, true, this.attemps + 1);
         this.disableAllClickableRings();
 
         const scoreAwarded = 0;

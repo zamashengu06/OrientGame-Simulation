@@ -6,6 +6,7 @@ import { getNextScenarioId, Scenarios } from '../../data/ScenariosData.js';
 import { addPauseButton } from '../Pausebutton.js';
 import { GameRegistry } from '../../data/GameRegistry.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
+import { finishLevel } from '../../database/progressService.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
 // this.scene.start('FinancialAidDialogue', {
@@ -300,9 +301,11 @@ export class DestinationDialogue extends Scene
             
             completeGameAndAdvance(this, this.scenarioId);
             // load final scoring to gamestate.score
+            const levelScore = gameState.sessionScore;
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
             gameState.sessionScore = 0; // reset
+            finishLevel('level1', Math.max(0, levelScore), true);
             EventBus.emit('return-to-levels');
  
         }

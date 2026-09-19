@@ -1,11 +1,13 @@
 import Phaser, { Scene } from "phaser";
 import { EventBus } from "../EventBus";
 import { gameState } from "../gameState.js";
-import { MatchingData} from "../../data/MatchingData.js"
+import { MatchingData, groupRounds} from "../../data/MatchingData.js"
 import { soundManager } from "../SoundManager.js";
 import Timer from "../Timer.js";
 import { completeGameAndAdvance } from '../LevelFlow.js';
 import { addPauseButton } from "../Pausebutton.js";
+import { getLevelItems } from "../../database/levelContent.js";
+import { finishLevel, trackAttempt } from "../../database/progressService.js";
 
 
 export class MatchingScene extends Scene {
@@ -21,7 +23,7 @@ export class MatchingScene extends Scene {
         this.currentRoundIndex = 0;
     }
 
-    create() {
+    async create() {
         addPauseButton(this);
         this.cameras.main.setBackgroundColor(0x10175E);
         const matchBg = this.add.image(this.scale.width/2, this.scale.height/2, 'matchBG');
@@ -35,6 +37,15 @@ export class MatchingScene extends Scene {
         );
 
         this.lineGraphics = this.add.graphics();
+         
+        try {
+            const rounds = groupRounds(await getLevelItems('level3'));
+            if (rounds.length > 0) this.rounds = rounds;
+        }catch (e) {
+            console.warn('MatchingScene: using local rounds', e);
+        }
+
+
         this.buildRound(this.currentRoundIndex);
 
         // let React know this scene is up and running 
@@ -277,6 +288,7 @@ export class MatchingScene extends Scene {
         if (this.matchedPairs.has(id)) return;
 
         const isCorrect = this.selectedLeft.id === id;
+        trackAttempt('level3', `r${this.currentRoundIndex + 1}-${this.selectedLeft.id}`, isCorrect);
 
         if (isCorrect) {
             soundManager.playCorrect();
@@ -335,6 +347,7 @@ export class MatchingScene extends Scene {
         // draw the connecting line + highligh
         this.pairs.forEach(pair => {
             if (this.matchedPairs.has(pair.id)) return; 
+            trackAttempt('level3', `r${this.currentRoundIndex + 1}-${pair.id}`, false, true);
 
             const leftEntry = this.leftButtons.find(e => e.id === pair.id);
             const rightEntry = this.rightButtons.find(e => e.id === pair.id);
@@ -410,9 +423,11 @@ export class MatchingScene extends Scene {
         }
 
         // submitting final score
+        const levelScore = gameState.sessionScore;
         gameState.score += gameState.sessionScore;
         gameState.levelScores[3] = (gameState.levelScores[3] || 0) + gameState.sessionScore;
         gameState.sessionScore =0;
+        finishLevel('level3', Math.max(0, levelScore), true);
         completeGameAndAdvance(this, 'matchingGame');
         // this.time.delayedCall(800, () => {
         

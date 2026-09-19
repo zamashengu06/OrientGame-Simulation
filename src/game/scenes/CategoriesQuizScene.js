@@ -5,14 +5,17 @@ regarding the cateogry picked randomly, if player picks the correct item, they g
 no points, once done next category gets picked- then the final results screen pops up. 
 */
 
-import { CategoriesData, shuffleArray } from "../../data/CategoriesData";
-import Phaser from 'phaser';
+import { CategoriesData, shuffleArray, groupByCategory } from "../../data/CategoriesData";
+import Phaser, { Game } from 'phaser';
 import { Scene } from 'phaser';
 import Timer from '../Timer'; 
 import { gameState } from "../gameState";
 import { EventBus } from "../EventBus";
 import { soundManager } from "../SoundManager";
 import { addPauseButton } from "../Pausebutton";
+import { getLevelItems } from "../../database/levelContent";
+import { recordAttempt, completeLevel, updateGameState} from "../../database/progressService"
+
 
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
@@ -43,17 +46,18 @@ export class CategoriesQuizScene extends Scene {
 
     init() {
         if (gameState.score === undefined) gameState.score = 0;
+        this.categories = CategoriesData;
         //categories left to be spun for. Order here just controls the wheel
         // layout, no selection odds - the wheel picks randomly each spin
-        this.remainingCategories = shuffleArray(Object.keys(CategoriesData));
+        this.remainingCategories = shuffleArray(Object.keys(this.categories));
         //this.activeItem = null;
-        this.recentItems = [];    //avoids immediate repeats within a round
-
+        this.recentItems = [];    //avoids immediate repeats within a roun
+        this.attempsCounts = {};
         this.holes = [];
         this.activeMoles = [];
     }
 
-    create() {
+    async create() {
         addPauseButton(this);
         this.scene.bringToTop('ScoreScene');
         this.cameras.main.setBackgroundColor(0x10175E);
@@ -72,6 +76,19 @@ export class CategoriesQuizScene extends Scene {
            .text(width / 2, height / 2, "", { fontSize: "85px", color: "#f80909"})
            .setOrigin(0.5)
            .setDepth(10);
+        
+        try {
+            const grouped = groupByCategory(await getLevelItems("level4"));
+            if (Object.keys(grouped).length > 0) {
+                this.categories = grouped;
+                this.remainingCategories = shuffleArray(Object.keys(grouped));
+            }
+        }catch (e) {
+         console.warn("Using local cateogries", e);
+        }
+
+        console.log('Level 4 source:', this.categories === CategoriesData ? "LOCAL : FIRESTORE");
+        
 
         this.showWheel();
         this.timerMessagePosition= {marginTop: 140, marginRight: 0};
@@ -158,7 +175,7 @@ export class CategoriesQuizScene extends Scene {
         const segAngle = (Math.PI * 2) / this.remainingCategories.length;
 
         this.remainingCategories.forEach((key, i) => {
-            const category = CategoriesData[key];
+            const category = this.categories[key];
             const startAngle = i * segAngle;
             const endAngle = startAngle + segAngle;
             const midAngle = startAngle + segAngle / 2;
@@ -268,7 +285,7 @@ export class CategoriesQuizScene extends Scene {
 
     onWheelStopped(winningIndex) {
         const key = this.remainingCategories[winningIndex];
-        const category = CategoriesData[key];
+        const category = this.categories[key];
 
         this.showMessage(`CATEGORY: ${category.name}` );
 
@@ -293,7 +310,7 @@ export class CategoriesQuizScene extends Scene {
 
     showFinalCategoryCelebration() {
         const key = this.remainingCategories[0];
-        const category = CategoriesData[key];
+        const category = this.categories[key];
         const { width, height } = this.scale;
         const centerX = width / 2 - 60;
         const centerY = height / 2 -150;
@@ -556,9 +573,19 @@ export class CategoriesQuizScene extends Scene {
         });
 
         mole.vanishTimer = this.time.delayedCall(ITEM_LIFETIME_MS, () => {
+            if (mole.correct) this.logAttempt(mole, false, true);
             this.popDownAndRemove(mole);
         });
         this.activeMoles.push(mole);
+    }
+
+    logAttempt(mole, isCorrect, isTimeOut) {
+        const playerId = gameState.playerId;
+        if (!playerId || !mole.item.id) return;
+        const id = mole.item.id;
+        this.attempsCounts[id] = (this.attempsCounts[id] || 0) + 1;
+        recordAttempt(playerId, "level4", id, this.attempsCounts[id], isCorrect, isTimeOut)
+          .catch((e) => console.warn("recordAttempt filed", e));
     }
 
     handleTap(mole) {
@@ -567,6 +594,7 @@ export class CategoriesQuizScene extends Scene {
 
         if (mole.correct) {
             soundManager.playCorrect();
+            this.logAttempt(mole, true, false);
             this.updateScore(CORRECT_POINTS);
             this.showFloatingScore(mole.x, mole.y, `+${CORRECT_POINTS}`, "#0df356");
             this.solvedItems.add(mole.item.text);
@@ -578,6 +606,7 @@ export class CategoriesQuizScene extends Scene {
 
         } else {
             soundManager.playWrong();
+            this.logAttempt(mole, false, false);
             this.updateScore(WRONG_POINTS);
             this.showFloatingScore(mole.x, mole.y, `${WRONG_POINTS}`, "#e60a0a");
             this.cameras.main.shake(120, 0.004);
@@ -650,9 +679,16 @@ export class CategoriesQuizScene extends Scene {
 
     showResults() {
         // submitting final score
-        gameState.score += gameState.sessionScore;
-        gameState.levelScores[4] = (gameState.levelScores[4] || 0) + gameState.sessionScore;
+        const levelScore = Math.max(0, gameState.sessionScore || 0);
+        gameState.score += levelScore
+        gameState.levelScores[4] = (gameState.levelScores[4] || 0) + levelScore;
         gameState.sessionScore = 0;
+
+        if (gameState.playerId) {
+            const passed = levelScore > 0;
+            completeLevel(gameState.playerId, "level4", levelScore, passed).catch(console.warn);
+            updateGameState(gameState.playerId, "graduation").catch(console.warn);
+        }
 
         this.showMessage(" ✅Quiz Complete! \n Are you ready for graduation? ");
         

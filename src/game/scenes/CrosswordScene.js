@@ -6,6 +6,8 @@ import { addPauseButton } from '../Pausebutton.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
 import { soundManager } from '../SoundManager.js';
 import  Timer  from '../Timer.js';
+import { getLevelItems } from '../../database/levelContent.js';
+import { finishLevel, trackAttempt } from '../../database/progressService.js';
 
 
 /*
@@ -36,12 +38,22 @@ export class CrosswordScene extends Scene
         this.solvedWordIds = new Set();
         this.wordRows = {};
         this.timesUp = false;
+        this.words = CrosswordWords;
     }
 
-    create()
+    async create()
     {
         this.drawBackground();
         this.drawTitle();
+
+        try{
+           const words = await getLevelItems('level2');
+           if (words.length > 0) this.words = words;
+        } catch (e) {
+            console.warn('CrosswordScene: using local words', e);
+        }
+
+
         this.buildClueBoards();
 
         this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
@@ -106,7 +118,7 @@ export class CrosswordScene extends Scene
         const boardHeight = Math.min(this.scale.height - topMargin - 30, 600);
 
         categories.forEach((cat, columnIndex) => {
-            const wordsInCategory = CrosswordWords.filter((w) => w.category === cat);
+            const wordsInCategory = this.words.filter((w) => w.category === cat);
             if (wordsInCategory.length === 0) return;
 
             const columnX = columnGap + columnIndex * (columnWidth + columnGap);
@@ -300,6 +312,7 @@ export class CrosswordScene extends Scene
     {
         const row = this.wordRows[wordId];
         const isCorrect = this.typedLetters === row.word.answer;
+        trackAttempt('level2', wordId, isCorrect);
 
         if (isCorrect)
         {
@@ -315,7 +328,7 @@ export class CrosswordScene extends Scene
             
             EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
 
-            if (this.solvedWordIds.size === CrosswordWords.length)
+            if (this.solvedWordIds.size === this.words.length)
             {
                 this.time.delayedCall(500, () => this.onCrosswordComplete());
             }
@@ -344,9 +357,11 @@ export class CrosswordScene extends Scene
     {
         this.timer?.destroy(); 
         // now actually submiting the points
-        gameState.score += gameState.sessionScore;
-        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
+        const levelScore = gameState.sessionScore;
+        gameState.score += levelScore;
+        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
         gameState.sessionScore = 0; // reset
+        finishLevel('level2', levelScore, true);
 
         ['cps', 'oic', 'studentWellness'].forEach((key) => {
             if (!gameState.completedScenarios.includes(key))
@@ -387,6 +402,7 @@ export class CrosswordScene extends Scene
  
         Object.entries(this.wordRows).forEach(([wordId, row]) => {
             if (this.solvedWordIds.has(wordId)) return; // leave the player's own correct answers alone
+            trackAttempt('level2', wordId, false, true);
  
             row.cellTexts.forEach((cell, i) => {
                 cell.letter.setText(row.word.answer[i]);
@@ -396,9 +412,11 @@ export class CrosswordScene extends Scene
             row.hintLabel.setVisible(false);
         });
 
-        gameState.score += gameState.sessionScore;
-        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
+        const levelScore = gameState.sessionScore;
+        gameState.score += levelScore;
+        gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
         gameState.sessionScore = 0; // reset
+        finishLevel('level2', levelScore, false);
 
         ['cps', 'oic', 'studentWellness'].forEach((key) => {
             if (!gameState.completedScenarios.includes(key))

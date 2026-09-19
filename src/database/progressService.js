@@ -11,6 +11,9 @@ import {
     serverTimestamp,
 } from "firebase/firestore";
 import { db } from "./firebaseConfig";
+import { gameState } from "../game/gameState";
+
+const attempsCounts = {};
 
 
 
@@ -37,10 +40,29 @@ export async function completeLevel(playerId, levelId, totalScore, passed) {
 }
 
 // Keep the player's "current level" pointer in sync as they progress.
-export async function updateGameSta(playerId, currentLevelId) {
+export async function updateGameState(playerId, currentLevelId) {
     const playerRef = doc(db, "players", playerId);
     await updateDoc(playerRef, {
         "gameState.currentLevelId": currentLevelId,
         "gameState.lastUpdate": serverTimestamp(),
     });
+}
+
+//fire - and forget attempt log for any level
+export function trackAttempt(levelId, itemId, isCorrect, isTimeOut = false, num) {
+    const playerId = gameState.playerId;
+    if (!playerId || !itemId) return;
+    const key = `${levelId}:${itemId}`;
+    attempsCounts[key] =  num ?? (attempsCounts[key] || 0) + 1;
+    recordAttempt(playerId, levelId, itemId, attempsCounts[key], isCorrect, isTimeOut)
+        .catch((e) => console.warn("recordAttempt failed", e));
+}
+
+
+//save the completion 
+export function finishLevel(levelId, totalScore, passed, nextLevelId) {
+    const playerId = gameState.playerId;
+    if (!playerId) return;
+    completeLevel(playerId, levelId, totalScore, passed).catch(console.warn);
+    if (nextLevelId) updateGameState(playerId, nextLevelId).catch(console.warn);
 }
