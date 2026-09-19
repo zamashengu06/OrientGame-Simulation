@@ -150,7 +150,6 @@ export default class Timer{
         }
         if (this.timerSound){
             this.timerSound.stop();
-            this.timerSound.destroy();
         }
     }
 }

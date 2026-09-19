@@ -16,7 +16,7 @@ class SoundManager {
         this.sound = scene.sound;   
         this.correctSound = this.sound.add('correctAnswer', {volume: 0.7});
         this.wrongSound = this.sound.add('wrongAnswer', { volume: 2 });
-        this.backgroundMusicSound = this.sound.add('GameSound', { loop: true, volume: 0.3})
+        this.backgroundMusicSound = this.sound.add('GameSound', { loop: true, volume: 0.3});
         this.timerSound = this.sound.add('timeUpSound');
         this.initialized = true;
     }

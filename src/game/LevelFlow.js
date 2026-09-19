@@ -2,7 +2,6 @@ import { gameState } from './gameState.js';
 import { EventBus } from './EventBus.js';
 import { GameRegistry, getGameKeysForLevel } from '../data/GameRegistry.js';
 import { Levels } from '../data/LevelsData.js';
-import { gameState } from './gameState.js';
 
 
 export function completeGameAndAdvance(scene, gameId) {

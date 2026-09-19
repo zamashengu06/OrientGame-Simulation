@@ -6,12 +6,6 @@ import { getNextScenarioId, Scenarios } from '../../data/ScenariosData.js';
 import { addPauseButton } from '../Pausebutton.js';
 import { GameRegistry } from '../../data/GameRegistry.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
-// HOW TO START THIS SCENE (Khanyi):
-// khanyi's ENTER button must call :
-// this.scene.start('FinancialAidDialogue', {
-//    nextScene: 'NextScenarioSceneKey'   // whatever scene comes after this one
-//  });
-
 
 
 const TYPING_SPEED_MS = 28; // lower = faster tying, higher = slower
@@ -252,8 +246,8 @@ export class DestinationDialogue extends Scene
         this.dialogueFinished = true;
         this.continueIndicator.setVisible(false);
  
-        const btnWidth = 150;
-        const btnHeight = 50;
+        const btnWidth = 170;
+        const btnHeight = 60;
         const btnX = this.boxBounds.x + this.boxBounds.width - btnWidth / 2 - 24;
         const btnY = this.boxBounds.y + this.boxBounds.height - btnHeight / 2 - 16;
  
