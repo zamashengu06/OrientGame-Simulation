@@ -4,6 +4,7 @@ import { gameState } from "../gameState.js";
 import { MatchingData} from "../../data/MatchingData.js"
 import { soundManager } from "../SoundManager.js";
 import Timer from "../Timer.js";
+import { completeGameAndAdvance } from '../LevelFlow.js';
 
 export class MatchingScene extends Scene {
     constructor() {
@@ -403,10 +404,7 @@ export class MatchingScene extends Scene {
         if (!gameState.completedScenarios.includes(this.scenarioId)) {
             gameState.completedScenarios.push(this.scenarioId);
         }
-
-        this.time.delayedCall(800, () => {
-            EventBus.emit('return-to-levels');
-        });
+        completeGameAndAdvance(this, 'matchingGame');
     }
 
     awardPoints(points) {

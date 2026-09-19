@@ -269,7 +269,7 @@ export class CampusMap extends Scene {
         if (key === this.correctKey)
         {
             //add the score based on the number of attempts
-            const scoreAwarded = this.maxScore - this.attempts - 1;
+            const scoreAwarded = this.maxScore - this.attempts + 1;
             this.awardScore(scoreAwarded);
 
             this.hasArrived = true; 

@@ -3,6 +3,7 @@ import { Scene } from 'phaser';
 import { CrosswordWords } from '../../data/CrosswordData.js';
 import { gameState } from '../gameState.js';
 import { addPauseButton } from '../Pausebutton.js';
+import { completeGameAndAdvance } from '../LevelFlow.js';
 
 /*
 WordQuestScene
@@ -335,6 +336,7 @@ export class CrosswordScene extends Scene
                 gameState.completedScenarios.push(key);
             }
         });
+        
 
         const overlay = this.add.rectangle(
             this.scale.width / 2, this.scale.height / 2,
@@ -353,6 +355,9 @@ export class CrosswordScene extends Scene
         ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
+            completeGameAndAdvance(this, 'crossWordGame');
+            this.scene.stop('CrosswordScene');
+            
             EventBus.emit('return-to-levels');
         });
     }
