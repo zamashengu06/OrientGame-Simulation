@@ -3,6 +3,7 @@ import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { Destinations } from '../../data/Destinationsdata'
 import { getNextScenarioId } from '../../data/ScenariosData.js';
+
 import { addPauseButton } from '../Pausebutton.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
@@ -281,6 +282,10 @@ export class DestinationDialogue extends Scene
     }
     
     // what will trigger the next scene (scenerio)
+
+    // when a player finishes reading the dialogue and hits buttn,
+    // this checks whether this scenerio was the LAST one in its own level
+    // if so, go to levels page
  
     goToNextScene ()
     {
@@ -294,6 +299,8 @@ export class DestinationDialogue extends Scene
         else {
  
         }
-    }
+
+        
+    } 
 
 }
