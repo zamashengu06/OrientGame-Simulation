@@ -51,6 +51,7 @@ function App() {
                 <Intro
                    name={playerName}
                    onIntroComplete={() => setScreen('levels')}
+                   onGoHome = {() => setScreen('home')}
                 />
             )}
 
@@ -66,6 +67,7 @@ function App() {
                         gameState.playerName = name;
                         setScreen("intro");
                     }}
+                    onGoHome = {() => setScreen('home')}
                 />
             )}
 

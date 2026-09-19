@@ -82,8 +82,8 @@ export class Preloader extends Scene
         this.load.image('volume2-icon', 'icons/volume2-icon.png');
         this.load.image('volumex-icon', 'icons/volumex-icon.png');
         this.load.image('music-icon', 'icons/music-icon.png');
-        this.load.image('music-icon', 'icons/logout-icon.png');
-        this.load.image('music-icon', 'icons/x-icon.png');
+        this.load.image('logout-icon', 'icons/logout-icon.png');
+        this.load.image('x-icon', 'icons/x-icon.png');
         
     }
 

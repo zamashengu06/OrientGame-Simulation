@@ -322,9 +322,9 @@ export class CampusMap extends Scene {
     }
 
     awardScore(score){
-        gameState.score = (gameState.score || 0)+ score;
-        gameState.levelScores[1] = (gameState.levelScores[1] || 0) + score;
-        EventBus.emit('score-updated', gameState.score);
+        gameState.sessionScore = (gameState.sessionScore || 0)+ score;
+        
+        EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
     }
 
     // after the right choice is picked...

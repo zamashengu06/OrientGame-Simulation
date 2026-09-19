@@ -5,6 +5,8 @@ import { MatchingData} from "../../data/MatchingData.js"
 import { soundManager } from "../SoundManager.js";
 import Timer from "../Timer.js";
 import { completeGameAndAdvance } from '../LevelFlow.js';
+import { addPauseButton } from "../Pausebutton.js";
+
 
 export class MatchingScene extends Scene {
     constructor() {
@@ -20,6 +22,7 @@ export class MatchingScene extends Scene {
     }
 
     create() {
+        addPauseButton(this);
         this.cameras.main.setBackgroundColor(0x10175E);
         const matchBg = this.add.image(this.scale.width/2, this.scale.height/2, 'matchBG');
         const coverScale = Math.max(this.scale.width / matchBg.width, this.scale.height/matchBg.height);
@@ -394,6 +397,7 @@ export class MatchingScene extends Scene {
     }
 
     advanceRound() {
+        
         this.currentRoundIndex++;
 
         if (this.currentRoundIndex < this.rounds.length) {
@@ -404,12 +408,23 @@ export class MatchingScene extends Scene {
         if (!gameState.completedScenarios.includes(this.scenarioId)) {
             gameState.completedScenarios.push(this.scenarioId);
         }
+
+        // submitting final score
+        gameState.score += gameState.sessionScore;
+        gameState.levelScores[3] = (gameState.levelScores[3] || 0) + gameState.sessionScore;
+        gameState.sessionScore =0;
         completeGameAndAdvance(this, 'matchingGame');
+        // this.time.delayedCall(800, () => {
+        
+        //     EventBus.emit('return-to-levels');
+        // });
+
     }
 
     awardPoints(points) {
-        gameState.score = (gameState.score || 0) + points;
-        EventBus.emit('score-updated', gameState.score);
+        gameState.sessionScore = (gameState.sessionScore || 0) + points;
+        if (gameState.sessionScore)
+            EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
     }
 
     handleAllMatched() {

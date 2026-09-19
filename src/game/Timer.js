@@ -1,4 +1,7 @@
+
 import Phaser from "phaser";
+import { soundManager } from "./SoundManager";
+
 export default class Timer{
 
     init(){
@@ -52,8 +55,8 @@ export default class Timer{
         
         if (this.remaining == 5000){
             this.timerText.setColor('#970101');
-            this.timerSound= this.scene.sound.add('timeUpSound');
-            this.timerSound.play({seek: 5, duration: 7, volume: 1.5});
+            this.timerSound= soundManager.timerSound;
+            soundManager.playTimer({seek: 5, duration: 7, volume: 1.5});
             
         }
         else if (this.remaining <= 5000){
@@ -119,7 +122,24 @@ export default class Timer{
 
     }
 
+    pause() 
+    {
+        if (this.timerSound?.isPlaying) 
+        {
+            this.timerSound.pause();
+        }
+    }
+
+    resume()
+    {
+        if (this.timerSound?.isPaused)
+        {
+            this.timerSound.resume();
+        }
+    }
+
     destroy(){
+        
         this.timerEvent.remove();
         this.scene.time.delayedCall(800, ()=> this.clockImage?.destroy());
         this.scene.time.delayedCall(800, ()=> this.timerText?.destroy());

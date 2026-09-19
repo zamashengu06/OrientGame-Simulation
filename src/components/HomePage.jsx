@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { preloadAvatarAtlas } from "./AvatarPreview";
 import { gameState } from "../game/gameState";
 import { 
   Play,
@@ -25,14 +26,22 @@ import {
  */ 
 
 // this is how long the fake loading bar takes to fill up (millisecs)
-const TOTAL_LOAD_MS = 2200;
+const TOTAL_LOAD_MS = 3500;
+
+//keeps track of whether the homepage has already finished loading
+let homepageHasLoaded = false;
 
 // HOMEPAGE REACT COMPONENT
 export default function HomePage({ onPlay }) {
   //on Play is a function passed dwon from App.jsx
   // when we call it --> switches the screen over to the phaser game
-  const [progress, setProgress] = useState(0); // loading bar is filled from 0% to 100%
-  const [ready, setReady] = useState(false); // once 100%, goes to the main menu
+  // const [progress, setProgress] = useState(0); // loading bar is filled from 0% to 100%
+  // const [ready, setReady] = useState(false); // once 100%, goes to the main menu
+  const [progress, setProgress] = useState(
+    homepageHasLoaded ? 100 : 0
+  );
+  const [ready, setReady] = useState(homepageHasLoaded);
+
   const [settingsOpen, setSettingsOpen] = useState(false); // settings popup
   const [soundOn, setSoundOn] = useState(gameState.soundOn); // not yet wired to real audio yet; just UI
   const [musicOn, setMusicOn] = useState(gameState.musicOn); // placeholder for now
@@ -41,6 +50,15 @@ export default function HomePage({ onPlay }) {
 
   // this runs once when the homepage first loads. its when the loading bar shows
   useEffect(() => {
+    // if the homepage has already loaded before,
+    // dont show the loading bar again.
+    if (homepageHasLoaded) {
+      preloadAvatarAtlas();
+      return;
+    }
+
+    // first time opening the homepage:
+    preloadAvatarAtlas(); // starts the wamr up in the background
     const start = performance.now();
     let frame;
     const tick = (now) => {
@@ -49,6 +67,7 @@ export default function HomePage({ onPlay }) {
       if (pct < 100) {
         frame = requestAnimationFrame(tick);
       } else {
+        homepageHasLoaded = true;
         setTimeout(() => setReady(true), 250);
       }
     };
@@ -450,12 +469,14 @@ export default function HomePage({ onPlay }) {
               </button>
             </div>
 
+            {/* How to play*/}
             <button
               className="og-htp-toggle"
               onClick={() => setHowToPlayOpen((v) => !v)}
             >
               <HelpCircle size={17} /> How to play
             </button>
+
             {howToPlayOpen && (
               <div className="og-htp-body">
                 <p>
@@ -483,7 +504,12 @@ export default function HomePage({ onPlay }) {
     </p>
 
     <p>
-      🎓 <strong>Complete all three levels, earn your graduation badge,
+      👋 <strong>Level 4 — Master the UCT systems</strong><br />
+      Put your technical knowledge to the test as you learn how to navigate essential UCT systems.
+    </p>
+
+    <p>
+      🎓 <strong>Complete all four levels, earn your graduation badge,
       and you’re ready to start your UCT adventure!</strong>
     </p>
 
@@ -492,6 +518,13 @@ export default function HomePage({ onPlay }) {
     </p>
               </div>
             )}
+
+           <div
+              style={{
+                borderBottom: '1px solid rgba(16,23,94,0.1)'
+              }}
+            />
+
             {/* Leaderboards and Stats button */}
             <button
               className="og-htp-toggle"
@@ -499,6 +532,12 @@ export default function HomePage({ onPlay }) {
             >
               <Trophy size={17} /> Leaderboards & Stats
             </button>
+
+            <div
+              style={{
+                borderBottom: '1px solid rgba(16,23,94,0.1)'
+              }}
+            />
 
             {/* Log out button */}
             <button

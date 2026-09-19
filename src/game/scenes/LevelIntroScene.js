@@ -1,6 +1,7 @@
 import { EventBus } from '../EventBus';
 import Phaser, { Scene } from 'phaser';
 import { LevelIntros } from '../../data/LevelIntrosData.js';
+import { gameState } from '../gameState.js';
 
 import { addPauseButton } from '../Pausebutton.js';
 /*
@@ -21,6 +22,7 @@ export class LevelIntroScene extends Scene
     {
         this.levelId = data?.levelId ?? null;
         this.intro = LevelIntros[this.levelId] ?? null;
+        gameState.sessionScore = 0; 
     }
 
     create()

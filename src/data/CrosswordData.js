@@ -15,7 +15,7 @@ export const CrosswordWords = [
         category: 'CPS',
         categoryLabel: 'Safety',
         answer: 'SAFETY',
-        clue: 'What is CPS primarily responsible for protecting on campus?',
+        clue: 'What is CPS primarily responsible for providing on campus?',
         hard: true,
         hint: "Think of another word for security.",
     },
