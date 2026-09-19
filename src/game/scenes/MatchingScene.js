@@ -7,6 +7,8 @@ import Timer from "../Timer.js";
 import { completeGameAndAdvance } from '../LevelFlow.js';
 import { addPauseButton } from "../Pausebutton.js";
 
+import { recordAttempt, saveLevelResult } from "../../database/progressService.js";
+
 
 export class MatchingScene extends Scene {
     constructor() {
@@ -130,6 +132,7 @@ export class MatchingScene extends Scene {
         this.leftButtons = [];
         this.rightButtons = [];
         this.triedWrongPairs = new Set();
+        this.pairAttempts = {};
 
         this.showMessage(round.instructions);
         const timerFactor = 20000 + (index*5000);
@@ -277,6 +280,10 @@ export class MatchingScene extends Scene {
         if (this.matchedPairs.has(id)) return;
 
         const isCorrect = this.selectedLeft.id === id;
+        const leftId = this.selectedLeft.id;
+        this.pairAttempts[leftId] = (this.pairAttempts[leftId] || 0) + 1;
+        recordAttempt({ levelId: 3, itemId: `round${this.currentRoundIndex + 1}:${leftId}`,
+                        num: this.pairAttempts[leftId], isCorrect });
 
         if (isCorrect) {
             soundManager.playCorrect();
@@ -335,6 +342,8 @@ export class MatchingScene extends Scene {
         // draw the connecting line + highligh
         this.pairs.forEach(pair => {
             if (this.matchedPairs.has(pair.id)) return; 
+            recordAttempt({ levelId: 3, itemId: `round${this.currentRoundIndex + 1}:${pair.id}`,
+                num: (this.pairAttempts[pair.id] || 0) + 1, isCorrect: false, isTimeOut: true });
 
             const leftEntry = this.leftButtons.find(e => e.id === pair.id);
             const rightEntry = this.rightButtons.find(e => e.id === pair.id);
@@ -413,6 +422,7 @@ export class MatchingScene extends Scene {
         gameState.score += gameState.sessionScore;
         gameState.levelScores[3] = (gameState.levelScores[3] || 0) + gameState.sessionScore;
         gameState.sessionScore =0;
+        saveLevelResult(3);
         completeGameAndAdvance(this, 'matchingGame');
         // this.time.delayedCall(800, () => {
         

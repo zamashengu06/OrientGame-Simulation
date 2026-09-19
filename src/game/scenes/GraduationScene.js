@@ -4,6 +4,8 @@ import { gameState } from '../gameState.js';
 import { EventBus } from '../EventBus.js';
 import { jsPDF } from 'jspdf';
 
+import { awardCertificate } from '../../database/progressService.js';
+
 // --UCT brand-ish palette -----
 const UCT_NAVY = 0X0a1f5c;
 const UCT_SKY = 0x7ec8e3;
@@ -21,6 +23,7 @@ export class GraduateScene extends Scene {
         this.totalScore = Object.values(this.levelScores).reduce((sum, s) => sum + s, 0);
 
         this.tier = this.getTier(this.totalScore);
+        awardCertificate(this.totalScore, this.tier);
     
         this.cameras.main.setBackgroundColor('#0a1f5c');
         this.bg = null;
