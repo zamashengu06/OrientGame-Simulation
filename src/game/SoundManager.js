@@ -4,6 +4,8 @@ class SoundManager {
         this.correctSound = null;
         this.wrongSound = null;
         this.backgroundMusicSound = null;
+        this.timerSound = null;
+        
         this.initialized = false;
     }
 
@@ -15,6 +17,7 @@ class SoundManager {
         this.correctSound = this.sound.add('correctAnswer', {volume: 0.7});
         this.wrongSound = this.sound.add('wrongAnswer', { volume: 2 });
         this.backgroundMusicSound = this.sound.add('GameSound', { loop: true, volume: 0.3})
+        this.timerSound = this.sound.add('timeUpSound');
         this.initialized = true;
     }
         
@@ -46,10 +49,15 @@ class SoundManager {
         this.wrongSound?.play(config);
     }
 
+    playTimer(config = {}) {
+        this.timerSound?.play(config);
+    }
+
     // this mutes the sound effects (not backgroundmusic)
     muteSound(muted = true ) {
         this.correctSound?.setMute(muted);
         this.wrongSound?.setMute(muted);
+        this.timerSound?.setMute(muted);
     }
 }
 

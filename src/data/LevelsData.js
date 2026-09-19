@@ -27,7 +27,7 @@ export const Levels = [
     {
         id: 4,
         name: 'Level 4',
-        description: "lets get technical",
+        description: "Lets get technical",
         completed : false,
         unlocked: false,
     }

@@ -1,3 +1,5 @@
+import { soundManager } from "./SoundManager";
+
 export default class Timer{
     constructor(scene, config){
         this.scene = scene;
@@ -45,8 +47,8 @@ export default class Timer{
         
         if (this.remaining == 5000){
             this.timerText.setColor('#970101');
-            this.timerSound= this.scene.sound.add('timeUpSound');
-            this.timerSound.play({seek: 5, duration: 7, volume: 1.5});
+            this.timerSound= soundManager.timerSound;
+            soundManager.playTimer({seek: 5, duration: 7, volume: 1.5});
             
         }
         else if (this.remaining <= 5000){
@@ -91,7 +93,24 @@ export default class Timer{
 
     }
 
+    pause() 
+    {
+        if (this.timerSound?.isPlaying) 
+        {
+            this.timerSound.pause();
+        }
+    }
+
+    resume()
+    {
+        if (this.timerSound?.isPaused)
+        {
+            this.timerSound.resume();
+        }
+    }
+
     destroy(){
+        
         this.timerEvent.remove();
         this.clockImage?.destroy();
         this.timerText?.destroy();

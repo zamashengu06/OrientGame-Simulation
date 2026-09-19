@@ -369,7 +369,11 @@ export class PauseMenuScene extends Scene
         this.scene.stop();
         if (this.pausedSceneKey)
         {
+            const pausedScene = this.scene.get(this.pausedSceneKey);
+
             this.scene.resume(this.pausedSceneKey);
+
+            pausedScene.timer?.resume();
         }
     }
 
