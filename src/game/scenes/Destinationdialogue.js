@@ -293,7 +293,6 @@ export class DestinationDialogue extends Scene
             this.scene.start('PredicamentScene', { scenarioId: nextScenarioId });
         } else {
             
-            
             // load final scoring to gamestate.score
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
