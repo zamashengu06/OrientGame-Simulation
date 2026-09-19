@@ -28,12 +28,20 @@ import {
 // this is how long the fake loading bar takes to fill up (millisecs)
 const TOTAL_LOAD_MS = 3500;
 
+//keeps track of whether the homepage has already finished loading
+let homepageHasLoaded = false;
+
 // HOMEPAGE REACT COMPONENT
 export default function HomePage({ onPlay }) {
   //on Play is a function passed dwon from App.jsx
   // when we call it --> switches the screen over to the phaser game
-  const [progress, setProgress] = useState(0); // loading bar is filled from 0% to 100%
-  const [ready, setReady] = useState(false); // once 100%, goes to the main menu
+  // const [progress, setProgress] = useState(0); // loading bar is filled from 0% to 100%
+  // const [ready, setReady] = useState(false); // once 100%, goes to the main menu
+  const [progress, setProgress] = useState(
+    homepageHasLoaded ? 100 : 0
+  );
+  const [ready, setReady] = useState(homepageHasLoaded);
+
   const [settingsOpen, setSettingsOpen] = useState(false); // settings popup
   const [soundOn, setSoundOn] = useState(gameState.soundOn); // not yet wired to real audio yet; just UI
   const [musicOn, setMusicOn] = useState(gameState.musicOn); // placeholder for now
@@ -42,6 +50,14 @@ export default function HomePage({ onPlay }) {
 
   // this runs once when the homepage first loads. its when the loading bar shows
   useEffect(() => {
+    // if the homepage has already loaded before,
+    // dont show the loading bar again.
+    if (homepageHasLoaded) {
+      preloadAvatarAtlas();
+      return;
+    }
+
+    // first time opening the homepage:
     preloadAvatarAtlas(); // starts the wamr up in the background
     const start = performance.now();
     let frame;
@@ -51,6 +67,7 @@ export default function HomePage({ onPlay }) {
       if (pct < 100) {
         frame = requestAnimationFrame(tick);
       } else {
+        homepageHasLoaded = true;
         setTimeout(() => setReady(true), 250);
       }
     };
