@@ -295,7 +295,7 @@ export class DestinationDialogue extends Scene
         if (stillSameLevel) {
             this.scene.start('PredicamentScene', { scenarioId: nextScenarioId });
         } else {
-
+            
             completeGameAndAdvance(this, this.scenarioId);
 
         }

@@ -557,8 +557,8 @@ export class GraduateScene extends Scene {
 
     tierClosingLine(tier) {
         const lines = {
-            gold: "Wow.... I actually made it. O-week, the chaos, the choices",
-            silver: "I did not get everything right, but I got enough right",
+            gold: "Wow.... You actually made it. O-week, the chaos, the choices",
+            silver: "You did not get everything right, but you got enough right",
             bronze: "Okay not everything went smoothly out there",
         };
         return lines[tier];
