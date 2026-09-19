@@ -299,9 +299,6 @@ export class DestinationDialogue extends Scene
         } else {
             
             completeGameAndAdvance(this, this.scenarioId);
-
-        }
-        else {
             // load final scoring to gamestate.score
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
@@ -311,6 +308,6 @@ export class DestinationDialogue extends Scene
         }
 
         
-    } 
+    }
 
 }
