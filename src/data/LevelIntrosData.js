@@ -35,7 +35,7 @@ export const LevelIntros = {
             "Find all 9 words across the three areas to complete the level.",
             "Ready? Let's go!",
         ],
-        nextScene: 'CrosswordScene', 
+        nextScene: 'CrosswordScene', nextSceneData: {scenarioId:'crossWordGame'},
     },
     3: {
         title: 'Welcome to Level 3',
@@ -52,7 +52,7 @@ export const LevelIntros = {
             "Get the matches right before time runs out to complete the level!",
             "Ready? Let's go!",
         ],
-        nextScene: 'MatchingScene', nextSceneData: {scenerioId: 'matching-test'}
+        nextScene: 'MatchingScene',nextSceneData: {scenarioId:'matchingGame'}
     }, 
     4: {
         title: 'Welcome to Level 4',
@@ -71,6 +71,6 @@ export const LevelIntros = {
             "Complete all four categories to see your final score.",
              "Ready? Lets go!",
         ],
-        nextScene: 'CategoriesQuizScene',
+        nextScene: 'CategoriesQuizScene',nextSceneData: {scenarioId:'whackAMoleGame'}
     }
 };

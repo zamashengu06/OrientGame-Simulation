@@ -26,6 +26,7 @@ export const CategoriesData = {
             { text: "Is a printing service", correct: false },
             { text: "Uses my student number and password to log in", correct: true },
             { text: "Works at other universities too", correct: true },
+            { text: "Charges me on my financial statement for using it", correct: false}
             
         ],
     },
@@ -33,24 +34,24 @@ export const CategoriesData = {
     amathuba: {
         name: "AMATHUBA",
         items: [
-            { text: "Where you pay your fees", correct: false },
+            { text: "Where I can pay for my fees", correct: false },
             { text: "Where I can find course materials", correct: true },
             { text: "Where I book accomodation", correct: false },
-            { text: "Where lectures post announcements and grades", correct: true },
-            { text: "Where I submit assignments online", correct: true },
-            { text: "UCT's online learning platform", correct: true },
+            { text: "Where lecturers post announcements and grades", correct: true },
+            { text: "Where I submit assigments online", correct: true },
+            { text: "Is UCT's online learning platform", correct: true },
         ],
     },
 
     peoplesoft: {
         name: "PEOPLESOFT",
         items: [
-            { text: "Where you can fix your laptop", correct: false },
-            { text: "Where I submit assignments", correct: false },
-            { text: "Where i register for classes", correct: true },
-            { text: "Shows my fees and financial statements", correct: true },
+            { text: "Where I book accomodation for the next year", correct: false },
+            { text: "Where I submit assignments online", correct: false },
+            { text: "Where I register for classes", correct: true },
+            { text: "Shows my academic record and financial statements", correct: true },
             { text: "Where I check for my exam results", correct: true },
-            { text: "Helps with resetting my student email and password", correct: false },
+            { text: "Helps with reseting my student email and password", correct: false },
         ],
     },
 };
