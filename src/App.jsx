@@ -12,7 +12,7 @@ import { gameState } from './game/gameState';
 import AvatarCustomizationPage from './components/AvatarCustomizationPage';
 
 function App() {
-    const [screen, setScreen] = useState('home'); // 'home' | 'intro' | 'levels ' | 'game'
+    const [screen, setScreen] = useState('home');  
     const [playerName, setPlayerName] = useState('');  //adding a player name sate next to the existing screen state
     const [selectedLevel, setSelectedLevel]= useState(null);  // storing the level the player chooses
     const [destination, setDestination] = useState(null); // which building the player picked in PickingChoices

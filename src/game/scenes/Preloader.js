@@ -101,28 +101,15 @@ export class Preloader extends Scene
         }
         
         
-        const startLevel = (levelId) => {
-
-            const scenarioKeys = getScenarioKeysForLevel(levelId);
-            const firstScenarioId = scenarioKeys[0];
-
-            if (levelId >= 1 && levelId <=4) {
-                this.scene.start('LevelIntroScene', {levelId});
-            
-            } 
-
-
-            
+       const startLevel = (levelId) => {
+            this.scene.start('LevelIntroScene', { levelId });
         };
+         
     
         if (gameState.selectedLevel) {
-            startLevel(gameState.selectedLevel);
-
-        } 
-        EventBus.on('level-selected', (levelId) => {
-                gameState.selectedLevel = levelId;
-                startLevel(levelId);
-        });
+            this.scene.start('LevelIntroScene', { levelId: gameState.selectedLevel });
+            
+        }
         
         
     }

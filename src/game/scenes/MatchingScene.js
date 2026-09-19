@@ -4,7 +4,9 @@ import { gameState } from "../gameState.js";
 import { MatchingData} from "../../data/MatchingData.js"
 import { soundManager } from "../SoundManager.js";
 import Timer from "../Timer.js";
+import { completeGameAndAdvance } from '../LevelFlow.js';
 import { addPauseButton } from "../Pausebutton.js";
+
 
 export class MatchingScene extends Scene {
     constructor() {
@@ -43,7 +45,6 @@ export class MatchingScene extends Scene {
     {
         if (this.messageText) this.messageText.destroy(); 
         if (this.messageBubble) this.messageBubble.destroy();
-        const marginRight = 200;
         const marginTop = 50;
         const paddingX = 18;
         const paddingY = 10;
@@ -133,7 +134,14 @@ export class MatchingScene extends Scene {
         this.showMessage(round.instructions);
         const timerFactor = 20000 + (index*5000);
         this.timer = new Timer(this, {
-                    x:80, y: 60, durationMs: timerFactor, over:()=> this.handleTimeUp()
+                    x:80, y: 60, durationMs: timerFactor, over:()=> this.handleTimeUp(),
+                    timeOverMessage:{ text: "🧭Time's Over!! These are the correct matches", 
+                        marginRight: 25, 
+                        marginTop:50,
+                        padX:18,
+                        padY:10, 
+                        alignment: 'center'
+                }
         });
 
         const shuffledRight = this.shuffleWithNoMatchingRow(this.pairs);
@@ -315,6 +323,7 @@ export class MatchingScene extends Scene {
     }
 
     handleTimeUp() {
+        this.removeShowMessageText();
         if (this.roundEnded) return;
         this.roundEnded = true;
        
@@ -337,11 +346,12 @@ export class MatchingScene extends Scene {
             }
         });
 
-        this.showMessage("Here are the correct matches.");
+        // this.showMessage("Here are the correct matches.");
         this.showContinueButton();
     }
 
     showContinueButton() {
+        
         const centerX = this.scale.width / 2 - 10;
         const centerY = this.scale.height * 0.9;
 
@@ -374,6 +384,11 @@ export class MatchingScene extends Scene {
             rightEntry.x - rightEntry.width / 2, rightEntry.y
         );
     }
+
+    removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
+    }
     
     
     isButtonPartOfMatchedPair(side, id) {
@@ -398,16 +413,18 @@ export class MatchingScene extends Scene {
         gameState.score += gameState.sessionScore;
         gameState.levelScores[3] = (gameState.levelScores[3] || 0) + gameState.sessionScore;
         gameState.sessionScore =0;
-
-        this.time.delayedCall(800, () => {
+        completeGameAndAdvance(this, 'matchingGame');
+        // this.time.delayedCall(800, () => {
         
-            EventBus.emit('return-to-levels');
-        });
+        //     EventBus.emit('return-to-levels');
+        // });
+
     }
 
     awardPoints(points) {
         gameState.sessionScore = (gameState.sessionScore || 0) + points;
-        EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
+        if (gameState.sessionScore)
+            EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
     }
 
     handleAllMatched() {

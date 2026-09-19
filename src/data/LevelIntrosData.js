@@ -29,7 +29,7 @@ export const LevelIntros = {
             "Complete the Word Quest — we've hidden what you need to know.",
             "9 words, 3 areas. Can you uncover them all?",
         ],
-        nextScene: 'CrosswordScene', 
+        nextScene: 'CrosswordScene', nextSceneData: {scenarioId:'crossWordGame'},
     },
     3: {
         title: 'Welcome to Level 3',
@@ -43,7 +43,7 @@ export const LevelIntros = {
             "Complete the Match — connect each person to their role.",
             "5 people, 5 roles. Get them all right before time runs out!",
         ],
-        nextScene: 'MatchingScene', nextSceneData: {scenerioId: 'matching-test'}
+        nextScene: 'MatchingScene',nextSceneData: {scenarioId:'matchingGame'}
     }, 
     4: {
         title: 'Welcome to Level 4',
@@ -62,6 +62,6 @@ export const LevelIntros = {
             "Once you done with all categories, you will see you final score.",
              "Ready? Lets go!",
         ],
-        nextScene: 'CategoriesQuizScene',
+        nextScene: 'CategoriesQuizScene',nextSceneData: {scenarioId:'whackAMoleGame'}
     }
 };

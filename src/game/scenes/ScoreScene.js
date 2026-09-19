@@ -17,14 +17,32 @@ export class ScoreScene extends Scene {
             fill: '#040522'
         }).setOrigin(0.4).setScale(1.2, 1.5);
 
+        const handleScoreUpdate = (newScore) => this.scoreText.setText(`${newScore}`);
+        const handleLevelSelected = (levelId) => {
+            gameState.selectedLevel = levelId;
+            this.scene.manager.getScenes(true).forEach((activeScene) => {
+                if (activeScene.scene.key !== 'ScoreScene') {
+                    this.scene.manager.stop(activeScene.scene.key);
+                }
+            });
+            this.scene.manager.start('LevelIntroScene', { levelId })
+        };
+        
+        const handleResize = (gameSize) => {
+            this.scoreImage.setPosition(gameSize.width - 110, 60);
+            this.scoreText.setPosition(gameSize.width - 100, 60);
+        };
         // listen for score changes from anywhere in the game
-        EventBus.on('score-updated', (newScore) => {
-            this.scoreText.setText(`${newScore}`);
+        EventBus.on('score-updated', handleScoreUpdate);
+        EventBus.on('level-selected', handleLevelSelected);
+        this.scale.on('resize', handleResize);
+
+        // persistent listener — catches EVERY level-selected event, not just the first,
+        // since this scene stays alive for the entire game session
+        this.events.once('shutdown', () => {
+            EventBus.off('score-updated', handleScoreUpdate);
+            EventBus.off('level-selected', handleLevelSelected);
+            this.scale.off('resize', handleResize);
         });
-        //place the scoreBadge accordinging the current scene width
-        this.scale.on('resize', (gameSize) => {
-        this.scoreImage.setPosition(gameSize.width - 110, 60);
-        this.scoreText.setPosition(gameSize.width - 100, 60);
-    });
     }
 }

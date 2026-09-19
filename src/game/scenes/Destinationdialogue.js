@@ -2,9 +2,10 @@ import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
 import { Destinations } from '../../data/Destinationsdata'
-import { getNextScenarioId } from '../../data/ScenariosData.js';
-
+import { getNextScenarioId, Scenarios } from '../../data/ScenariosData.js';
 import { addPauseButton } from '../Pausebutton.js';
+import { GameRegistry } from '../../data/GameRegistry.js';
+import { completeGameAndAdvance } from '../LevelFlow.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
 // this.scene.start('FinancialAidDialogue', {
@@ -251,8 +252,8 @@ export class DestinationDialogue extends Scene
         this.dialogueFinished = true;
         this.continueIndicator.setVisible(false);
  
-        const btnWidth = 130;
-        const btnHeight = 44;
+        const btnWidth = 150;
+        const btnHeight = 50;
         const btnX = this.boxBounds.x + this.boxBounds.width - btnWidth / 2 - 24;
         const btnY = this.boxBounds.y + this.boxBounds.height - btnHeight / 2 - 16;
  
@@ -285,13 +286,19 @@ export class DestinationDialogue extends Scene
 
     
  
-    goToNextScene ()
-    {
+
+    goToNextScene() {
         const nextScenarioId = getNextScenarioId(this.scenarioId);
+        const currentLevelId = GameRegistry[this.scenarioId]?.levelId;
+        const nextLevelId = nextScenarioId ? GameRegistry[nextScenarioId]?.levelId : null;
 
-        if(nextScenarioId) {
+        const stillSameLevel = nextScenarioId && nextLevelId === currentLevelId;
 
-            this.scene.start('PredicamentScene', {scenarioId: nextScenarioId });
+        if (stillSameLevel) {
+            this.scene.start('PredicamentScene', { scenarioId: nextScenarioId });
+        } else {
+            
+            completeGameAndAdvance(this, this.scenarioId);
 
         }
         else {
