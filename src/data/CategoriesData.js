@@ -9,12 +9,12 @@ export const CategoriesData = {
     icts: {
         name: "ICTS",
         items: [
-            { text: "Fixes your UCT laptop", correct: true },
+            { text: "Fixes my UCT laptop", correct: true },
             { text: "Sorts out my tuition fees", correct: false },
             { text: "Helps with WiFi problems", correct: true },
             { text: "Provides tech support on campus", correct: true },
-            { text: "Bookes my residence room", correct: false },
-            { text: "Helps with reseting my student email and password", correct: true },
+            { text: "Books my residence room", correct: false },
+            { text: "Helps with resetting my student email and password", correct: true },
         ],
     },
 
@@ -33,11 +33,11 @@ export const CategoriesData = {
     amathuba: {
         name: "AMATHUBA",
         items: [
-            { text: "Is where i pay your fees", correct: false },
-            { text: "Where i can find course materials", correct: true },
-            { text: "Where i book accomodation", correct: false },
+            { text: "Where you pay your fees", correct: false },
+            { text: "Where I can find course materials", correct: true },
+            { text: "Where I book accomodation", correct: false },
             { text: "Where lectures post announcements and grades", correct: true },
-            { text: "Where I submt assigments online", correct: true },
+            { text: "Where I submit assignments online", correct: true },
             { text: "UCT's online learning platform", correct: true },
         ],
     },
@@ -45,12 +45,12 @@ export const CategoriesData = {
     peoplesoft: {
         name: "PEOPLESOFT",
         items: [
-            { text: "Fixes your laptop", correct: false },
-            { text: "Where i submit assignments", correct: false },
+            { text: "Where you can fix your laptop", correct: false },
+            { text: "Where I submit assignments", correct: false },
             { text: "Where i register for classes", correct: true },
             { text: "Shows my fees and financial statements", correct: true },
-            { text: "Where i check for my exam results", correct: true },
-            { text: "Helps with reseting my student email and password", correct: false },
+            { text: "Where I check for my exam results", correct: true },
+            { text: "Helps with resetting my student email and password", correct: false },
         ],
     },
 };
