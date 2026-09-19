@@ -299,7 +299,7 @@ export class DestinationDialogue extends Scene
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
             gameState.sessionScore = 0; // reset
-            EventBus.emit('return=to=levels');
+            EventBus.emit('return-to-levels');
  
         }
 
