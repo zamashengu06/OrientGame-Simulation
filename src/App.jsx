@@ -12,6 +12,9 @@ import { gameState } from './game/gameState';
 import AvatarCustomizationPage from './components/AvatarCustomizationPage';
 
 
+import { ensurePlayerAuth } from './database/authService';
+import { savePlayerProfile } from './database/progressService';
+
 function App() {
     const [screen, setScreen] = useState('home');  
     const [playerName, setPlayerName] = useState('');  //adding a player name sate next to the existing screen state
@@ -43,7 +46,17 @@ function App() {
         };
     }, []);
 
-    
+
+    useEffect(() => {
+
+        // is this player already authenticated?
+        // YES - use existing UID
+        // NO - create anonymous acc
+        ensurePlayerAuth().catch((err) => 
+            console.warn('Anonymous sign-in failed:', err)
+        );
+    }, [])
+
 
     return (
         <div id="app">
@@ -68,6 +81,7 @@ function App() {
                         gameState.avatarConfig = finalConfig;
                         setPlayerName(name);
                         gameState.playerName = name;
+                        savePlayerProfile(name, finalConfig); // save player name
                         setScreen("intro");
                     }}
                     onGoHome = {() => setScreen('home')}

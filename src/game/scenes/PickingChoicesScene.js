@@ -157,6 +157,8 @@ export class PickingChoicesScene extends Scene {
         }
         trackAttempt('level1', this.scenarioId, choice.correct, false, this.attempts);
 
+        recordAttempt({levelId: 1, itemId: this.scenarioId, num: this.attempts, isCorrect: !!choice.correct});
+
         if(choice.correct) {
             this.answered = true;
             const fraction = this.getAttemptsFraction(this.attempts);
@@ -230,8 +232,6 @@ export class PickingChoicesScene extends Scene {
     }
 
     awardScore(score){
-
-        // in-progress session total
         gameState.sessionScore = (gameState.sessionScore || 0) + score;
 
         

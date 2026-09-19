@@ -10,6 +10,7 @@ import { getLevelItems } from '../../database/levelContent.js';
 import { finishLevel, trackAttempt } from '../../database/progressService.js';
 
 
+
 /*
 WordQuestScene
 
@@ -363,14 +364,12 @@ export class CrosswordScene extends Scene
         gameState.sessionScore = 0; // reset
         finishLevel('level2', levelScore, true);
 
-        ['cps', 'oic', 'studentWellness'].forEach((key) => {
-            if (!gameState.completedScenarios.includes(key))
-            {
-                gameState.completedScenarios.push(key);
-            }
-        });
-        
-
+        // ['cps', 'oic', 'studentWellness'].forEach((key) => {
+        //     if (!gameState.completedScenarios.includes(key))
+        //     {
+        //         gameState.completedScenarios.push(key);
+        //     }
+        // });
         const overlay = this.add.rectangle(
             this.scale.width / 2, this.scale.height / 2,
             this.scale.width, this.scale.height, 0x10175E, 0.92
@@ -388,9 +387,10 @@ export class CrosswordScene extends Scene
         ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
-            completeGameAndAdvance(this, 'crossWordGame');
             this.scene.stop('CrosswordScene');
         });
+
+        completeGameAndAdvance(this, 'crossWordGame');
     }
 
     handleTimeUp() 
@@ -435,8 +435,11 @@ export class CrosswordScene extends Scene
         ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
  
         btnText.on('pointerdown', () => {
+
+            // this.scene.stop('CrosswordScene');
+           // EventBus.emit('return-to-levels');
+            completeGameAndAdvance(this, 'crossWordGame');
             this.scene.stop('CrosswordScene');
-            EventBus.emit('return-to-levels');
         });
 
         

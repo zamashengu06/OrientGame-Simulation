@@ -3,6 +3,8 @@ import Phaser, { Scene } from 'phaser';
 import { LevelIntros } from '../../data/LevelIntrosData.js';
 import { gameState } from '../gameState.js';
 
+import { updateCurrentLevel } from '../../database/progressService.js';
+
 import { addPauseButton } from '../Pausebutton.js';
 /*
 LevelIntroScene
@@ -27,6 +29,8 @@ export class LevelIntroScene extends Scene
 
     create()
     {
+        if (this.levelId) updateCurrentLevel(this.levelId);
+        
         this.cameras.main.setBackgroundColor(0x10175E);
 
         if (!this.intro)
