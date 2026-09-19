@@ -6,7 +6,6 @@ import { getNextScenarioId, Scenarios } from '../../data/ScenariosData.js';
 import { addPauseButton } from '../Pausebutton.js';
 import { GameRegistry } from '../../data/GameRegistry.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
-<<<<<<< HEAD
 import { finishLevel } from '../../database/progressService.js';
 // HOW TO START THIS SCENE (Khanyi):
 // khanyi's ENTER button must call :
@@ -14,9 +13,6 @@ import { finishLevel } from '../../database/progressService.js';
 //    nextScene: 'NextScenarioSceneKey'   // whatever scene comes after this one
 //  });
 
-=======
-import { saveLevelResult } from '../../database/progressService.js';
->>>>>>> origin/main
 
 
 const TYPING_SPEED_MS = 28; // lower = faster tying, higher = slower
@@ -293,6 +289,9 @@ export class DestinationDialogue extends Scene
  
 
     goToNextScene() {
+        if (this.scenarioId && !gameState.completedScenarios.includes(this.scenarioId)) {
+        gameState.completedScenarios.push(this.scenarioId);
+        }
         const nextScenarioId = getNextScenarioId(this.scenarioId);
         const currentLevelId = GameRegistry[this.scenarioId]?.levelId;
         const nextLevelId = nextScenarioId ? GameRegistry[nextScenarioId]?.levelId : null;
