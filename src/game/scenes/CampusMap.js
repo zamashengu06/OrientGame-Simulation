@@ -152,11 +152,22 @@ export class CampusMap extends Scene {
 
         });
 
-        this.showMessage(`🧭Find your way to ${to.label} - tap the right building!.`);
+        this.showMessage(`🧭Find your way to ${to.label} - tap the right building!`);
         
         this.timer = new Timer(this, {
-                    x:80, y: 60, durationMs: 10000, over:()=> this.handleTimeUp()
-        });
+                    x:80, y: 60, durationMs: 10000,  over:()=> this.handleTimeUp()
+                , 
+                timeOverMessage:{ text: "🧭Time's Over!! Heading to the right building!", 
+                    marginRight: 410 , 
+                    marginTop:122 ,
+                    padX:18,
+                    padY:10,
+                    wrap: 300,
+                    alignment: 'right',
+
+                }
+                
+            }); 
 
 
         addPauseButton(this);
@@ -260,12 +271,12 @@ export class CampusMap extends Scene {
             //add the score based on the number of attempts
             const scoreAwarded = this.maxScore - this.attempts - 1;
             this.awardScore(scoreAwarded);
-            this.timer.destroy();
 
             this.hasArrived = true; 
             this.disableAllClickableRings();
             this.showMessage(`🎯Nice navigating! Heading to ${loc.label}...`);
             soundManager.playCorrect();
+            this.timer.destroy();
             this.animateTravel(LOCATIONS[this.fromKey], loc); // make the avatar blip move
         } else {
             // quick shake + red flash, then let them try again
@@ -286,6 +297,7 @@ export class CampusMap extends Scene {
 
     handleTimeUp(){
         if(this.hasArrived) return;
+        this.removeShowMessageText();
 
         this.hasArrived= true;
         this.disableAllClickableRings();
@@ -299,11 +311,11 @@ export class CampusMap extends Scene {
             correctEntry.ring.setStrokeStyle(4, 0x4F6B4A);
             correctEntry.ring.setFillStyle(0x4F6B4A, 0.35);
         }
-        this.timer.destroy();
+        // this.timer.destroy();
 
         //Travel to the correct building after the time is up
         const correctLoc = LOCATIONS[this.correctKey];
-        this.showMessage(` Heading to ${correctLoc.label}...This was the correct building.`);
+        // this.showMessage(` Heading to ${correctLoc.label}...This was the correct building.`);
 
         
         this.animateTravel(LOCATIONS[this.fromKey], correctLoc);
@@ -333,12 +345,13 @@ export class CampusMap extends Scene {
         const paddingY = 10;
 
         this.messageText = this.add.text(0,0, text, {
-            fontFamily: 'Arial', fontSize: 17, fontStyle: 'bold', color: '#10175E',
-            wordWrap: { width:260 }, align: 'right'
+            fontFamily: 'Arial', fontSize: 22, fontStyle: 'bold', color: '#10175E',
+            wordWrap: { width:350 }, 
+            align: 'right'
         } ).setDepth(51);
 
         const bubbleWidth = this.messageText.width + paddingX * 2;
-        const bubbleHeight = this.messageText.height + paddingY * 2;
+        const bubbleHeight = this.messageText.height + paddingY * 2.5;
         const bubbleX = this.scale.width - marginRight - bubbleWidth;
         const bubbleY = marginTop;
 
@@ -354,7 +367,10 @@ export class CampusMap extends Scene {
  
     }
 
-    
+    removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
+    }
 
     // BUILD THE POINTS the blip needs to pass through
     buildPathPoints (from, to) 

@@ -57,37 +57,60 @@ export class CategoriesQuizScene extends Scene {
         this.cameras.main.setBackgroundColor(0x10175E);
 
         
-        if (this.textures.exists('image'))
+        if (this.textures.exists('rugbyField'))
         {
-            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'image');
+            const bg = this.add.image(this.scale.width/2, this.scale.height/2, 'rugbyField');
             const coverScale = Math.max(this.scale.width / bg.width, this.scale.height/bg.height);  //making sure the image is big enough to  cover my background
             bg.setScale(coverScale);
             bg.setDepth(-10);
         }
         
         const { width, height } = this.scale;
-        
-        this.categoryText = this.add
-           .text(width / 2, height / 2 - 170, "", {
-            fontSize : "40px",
-            color: "#000000",
-            fontStyle: "bold",
-           })
-           .setOrigin(0.5)
-           .setDepth(10);
-
         this.countdownText = this.add
-           .text(width / 2, height / 2 - 220, "", { fontSize: "85px", color: "#f80909"})
+           .text(width / 2, height / 2, "", { fontSize: "85px", color: "#f80909"})
            .setOrigin(0.5)
            .setDepth(10);
 
         this.showWheel();
+        this.timerMessagePosition= {marginTop: 140, marginRight: 0};
+
+        
     }
 
     updateScore(delta) {
         gameState.score += delta;
         gameState.levelScores[4] += delta;
         EventBus.emit('score-updated', gameState.score);
+    }
+
+    // generic method for showing the text in a game
+    showMessage (text, textColor = '#10175E')
+    {
+        if (this.messageText) this.messageText.destroy(); 
+        if (this.messageBubble) this.messageBubble.destroy();
+        const marginRight = 200;
+        const marginTop = 140;
+        const paddingX = 18;
+        const paddingY = 10;
+
+        this.messageText = this.add.text(0,0, text, {
+            fontFamily: 'Arial', fontSize: 25, fontStyle: 'bold', color: textColor,
+             align: 'center'
+        } ).setDepth(51);
+
+        const bubbleWidth = this.messageText.width + paddingX * 2;
+        const bubbleHeight = this.messageText.height + paddingY * 2.5;
+        const bubbleX = (this.scale.width - bubbleWidth) / 2;
+        const bubbleY = marginTop;
+
+        this.messageBubble = this.add.graphics().setDepth(50);
+        this.messageBubble.fillStyle(0xF5EFE0, 0.92);
+        this.messageBubble.fillRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+        this.messageBubble.lineStyle(2, 0xE3A857, 1);
+        this.messageBubble.strokeRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
+ 
+        this.messageText.setPosition(bubbleX + paddingX, bubbleY + paddingY);
+ 
     }
 
     //----------------Wheel----------------------------
@@ -107,7 +130,7 @@ export class CategoriesQuizScene extends Scene {
         const centerX = width / 2;
         const centerY = height / 2 + 20;
 
-        this.categoryText.setAlpha(1);
+        //this.categoryText.setAlpha(1);
         this.wheelContainer = this.add.container(centerX, centerY);
 
         const segAngle = (Math.PI * 2) / this.remainingCategories.length;
@@ -159,22 +182,24 @@ export class CategoriesQuizScene extends Scene {
             0xffcc00
         );
 
-        this.spinPromptText = this.add
-        .text(centerX, centerY + WHEEL_RADIUS - 400, "Tap to spin!", {
-            fontSize: "45px",
-            color: "#000000",
-            fontStyle: "bold",
-        })
-        .setOrigin(0.5)
-        .setDepth(10);
+        // this.spinPromptText = this.add
+        // .text(centerX, centerY + WHEEL_RADIUS - 400, "Tap to spin!", {
+        //     fontSize: "45px",
+        //     color: "#000000",
+        //     fontStyle: "bold",
+        // })
+        // .setOrigin(0.5)
+        // .setDepth(10);
 
-        this.tweens.add({
-            targets: this.spinPromptText,
-            alpha: { from: 1, to: 0.4 },
-            duration: 600,
-            yoyo: true,
-            repeat: -1,
-        });
+        this.showMessage("Tap to spin!")
+
+        // this.tweens.add({
+        //     targets: this.spinPromptText,
+        //     alpha: { from: 1, to: 0.4 },
+        //     duration: 600,
+        //     yoyo: true,
+        //     repeat: -1,
+        // });
 
         //Big invisible hit zone so the player can tap anywhere near the wheel
         this.wheelHitZone = this.add
@@ -190,8 +215,8 @@ export class CategoriesQuizScene extends Scene {
         if (this.wheelSpining) return;
         this.wheelSpining = true;
         this.wheelHitZone.disableInteractive();
-        this.tweens.killTweensOf(this.spinPromptText);
-        this.spinPromptText.setAlpha(0.4);
+        //this.tweens.killTweensOf(this.spinPromptText);
+        //this.spinPromptText.setAlpha(0.4);
 
 
         const segments = this.remainingCategories.length;
@@ -223,13 +248,12 @@ export class CategoriesQuizScene extends Scene {
         const key = this.remainingCategories[winningIndex];
         const category = CategoriesData[key];
 
-        this.categoryText.setText(category.name);
+        this.showMessage(`CATEGORY: ${category.name}` );
 
         //brief pause so the player can register the result before it clears
-        this.time.delayedCall(600, () => {
+        this.time.delayedCall(500, () => {
             this.wheelContainer.destroy();
             this.wheelPointer.destroy();
-            this.spinPromptText.destroy();
             this.wheelHitZone.destroy();
 
 
@@ -250,7 +274,7 @@ export class CategoriesQuizScene extends Scene {
         const centerX = width / 2;
         const centerY = height / 2 + 20;
 
-        this.categoryText.setAlpha(1).setText(category.name);
+        this.showMessage(`CATEGORY: ${category.name}`);
 
         const banner = this.add
              .text(centerX, centerY - 40, "Final Category!", {
@@ -323,7 +347,6 @@ export class CategoriesQuizScene extends Scene {
 
                 } else {
                     this.countdownText.setText("");
-                    this.categoryText.setAlpha(0.4);
                     this.startRound();
                 }
             },
@@ -337,7 +360,7 @@ export class CategoriesQuizScene extends Scene {
             x: 80,
             y: 30,
             durationMs: Round_Duration_MS,
-            over: () => this.endRound(),
+            over: () => this.endRound(), timeOver:"Time's Over!"
         });  
         
         this.spawnTimer = this.time.addEvent({
@@ -351,6 +374,7 @@ export class CategoriesQuizScene extends Scene {
     }
 
     endRound() {
+        this.showMessage("Time's Over", "#f80909");
         this.spawnTimer?.remove();
         this.roundTimer?.destroy();
         this.clearAllMoles();
@@ -569,7 +593,7 @@ export class CategoriesQuizScene extends Scene {
     // ---------Results and Next Scene-------------------
 
     showResults() {
-        this.categoryText.setText("Quiz Complete!").setAlpha(1);
+        this.showMessage("Quiz Complete!");
         
 
         const continueText = this.add

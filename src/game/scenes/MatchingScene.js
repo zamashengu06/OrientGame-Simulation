@@ -41,7 +41,6 @@ export class MatchingScene extends Scene {
     {
         if (this.messageText) this.messageText.destroy(); 
         if (this.messageBubble) this.messageBubble.destroy();
-        const marginRight = 200;
         const marginTop = 50;
         const paddingX = 18;
         const paddingY = 10;
@@ -131,7 +130,14 @@ export class MatchingScene extends Scene {
         this.showMessage(round.instructions);
         const timerFactor = 20000 + (index*5000);
         this.timer = new Timer(this, {
-                    x:80, y: 60, durationMs: timerFactor, over:()=> this.handleTimeUp()
+                    x:80, y: 60, durationMs: timerFactor, over:()=> this.handleTimeUp(),
+                    timeOverMessage:{ text: "🧭Time's Over!! These are the correct matches", 
+                        marginRight: 25, 
+                        marginTop:50,
+                        padX:18,
+                        padY:10, 
+                        alignment: 'center'
+                }
         });
 
         const shuffledRight = this.shuffleWithNoMatchingRow(this.pairs);
@@ -313,6 +319,7 @@ export class MatchingScene extends Scene {
     }
 
     handleTimeUp() {
+        this.removeShowMessageText();
         if (this.roundEnded) return;
         this.roundEnded = true;
        
@@ -335,11 +342,12 @@ export class MatchingScene extends Scene {
             }
         });
 
-        this.showMessage("Here are the correct matches.");
+        // this.showMessage("Here are the correct matches.");
         this.showContinueButton();
     }
 
     showContinueButton() {
+        
         const centerX = this.scale.width / 2 - 10;
         const centerY = this.scale.height * 0.9;
 
@@ -371,6 +379,11 @@ export class MatchingScene extends Scene {
             leftEntry.x + leftEntry.width / 2, leftEntry.y,
             rightEntry.x - rightEntry.width / 2, rightEntry.y
         );
+    }
+
+    removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
     }
     
     
