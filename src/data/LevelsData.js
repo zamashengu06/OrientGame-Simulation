@@ -12,7 +12,7 @@ export const Levels = [
         name: 'Level 2',
         description: "Everything sex, health & safety",
         completed : false,
-        unlocked: true,
+        unlocked: false,
 
     },
     {
