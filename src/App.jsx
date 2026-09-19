@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
 import { gameState } from './game/gameState';
 import AvatarCustomizationPage from './components/AvatarCustomizationPage';
+import { getLevel4Items } from './database/itemsService';
 
 function App() {
     const [screen, setScreen] = useState('home');  
@@ -41,6 +42,10 @@ function App() {
              EventBus.removeListener('return-to-levels');
         };
     }, []);
+
+    useEffect(() => {
+        getLevel4Items().then((items) => console.log('Level 4 items:', items));
+    }, [])
 
     return (
         <div id="app">
