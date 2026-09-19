@@ -297,18 +297,15 @@ export class DestinationDialogue extends Scene
         if (stillSameLevel) {
             this.scene.start('PredicamentScene', { scenarioId: nextScenarioId });
         } else {
-            
-            completeGameAndAdvance(this, this.scenarioId);
-
-        }
-        else {
             // load final scoring to gamestate.score
             gameState.score += gameState.sessionScore;
             gameState.levelScores[1] = (gameState.levelScores[1] || 0) + gameState.sessionScore;
             gameState.sessionScore = 0; // reset
-            EventBus.emit('return-to-levels');
- 
+            
+            completeGameAndAdvance(this, this.scenarioId);
+
         }
+        
 
         
     } 

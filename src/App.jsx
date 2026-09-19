@@ -86,7 +86,7 @@ function App() {
             )} 
             
             
-            {screen !== 'home' && (   //if the current screen is anything except home, show the phaser game.
+            {screen === 'home' && (   //if the current screen is anything except home, show the phaser game.
                 <div style={
                     screen === 'game'
                        ? { position: 'relative' }
