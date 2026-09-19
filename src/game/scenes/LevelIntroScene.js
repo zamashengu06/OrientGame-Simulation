@@ -208,9 +208,9 @@ export class LevelIntroScene extends Scene
         this.intro.missionLines.forEach((line, i) => {
             const t = this.add.text(centerX, y, line, {
                 fontFamily: 'Nunito',
-                fontSize: i === 0 ? 22 : 17,
+                fontSize: i === 0 ? 26 : 17,
                 fontStyle: 'bold',
-                color: i === 0 ? '#FFFFFF' : '#F5EFE0',
+                color: i === 0 ? '#E3A857' : '#FFFDF5',
                 wordWrap: { width: panelWidth - 90 }, align: 'center'
             }).setOrigin(0.5).setDepth(4);
             y += t.height + 10;

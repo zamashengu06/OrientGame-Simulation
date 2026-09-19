@@ -9,12 +9,12 @@ export const CategoriesData = {
     icts: {
         name: "ICTS",
         items: [
-            { text: "Fixes your UCT laptop", correct: true },
+            { text: "Fixes my UCT laptop", correct: true },
             { text: "Sorts out my tuition fees", correct: false },
             { text: "Helps with WiFi problems", correct: true },
             { text: "Provides tech support on campus", correct: true },
             { text: "Books my residence room", correct: false },
-            { text: "Helps with reseting my student email and password", correct: true },
+            { text: "Helps with resetting my student email and password", correct: true },
         ],
     },
 
