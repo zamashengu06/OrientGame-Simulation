@@ -17,7 +17,7 @@ const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
 const ITEM_LIFETIME_MS = 3200;  //how long an item stays before vanishing
 const CORRECT_POINTS = 10;
-const WRONG_POINTS = -10;
+const WRONG_POINTS = -5;
 const MAX_ACTIVE_ITEMS = 2;     //how many moles can be up at the same time
 
 //wheel tuning
@@ -78,9 +78,14 @@ export class CategoriesQuizScene extends Scene {
     }
 
     updateScore(delta) {
-        gameState.score += delta;
-        gameState.levelScores[4] += delta;
-        EventBus.emit('score-updated', gameState.score);
+        if (gameState.score==0 && delta<0){
+            gameState.score;
+        }
+        else{
+            gameState.score += delta;
+            gameState.levelScores[4] += delta;
+            EventBus.emit('score-updated', gameState.score);
+        }
     }
 
     // generic method for showing the text in a game
@@ -113,9 +118,18 @@ export class CategoriesQuizScene extends Scene {
  
     }
 
+     removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
+    }
+
     //----------------Wheel----------------------------
 
     showWheel() {
+        if (this.roundTimer){
+            this.roundTimer.destroy();
+        }
+
         if (this.remainingCategories.length === 0) {
             this.showResults();
             return;
@@ -261,6 +275,8 @@ export class CategoriesQuizScene extends Scene {
             this.remainingCategories.splice(winningIndex, 1);
             this.currentCategory = category;
             this.recentItems = [];
+            this.solvedItems = new Set();                                          // NEW
+            this.correctRemaining = category.items.filter(i => i.correct).length;
             this.runCountdown();
         });
     }
@@ -271,36 +287,38 @@ export class CategoriesQuizScene extends Scene {
         const key = this.remainingCategories[0];
         const category = CategoriesData[key];
         const { width, height } = this.scale;
-        const centerX = width / 2;
-        const centerY = height / 2 + 20;
+        const centerX = width / 2 - 60;
+        const centerY = height / 2 -150;
 
-        this.showMessage(`CATEGORY: ${category.name}`);
+        this.showMessage(`FINAL CATEGORY: ${category.name}`);
 
-        const banner = this.add
-             .text(centerX, centerY - 40, "Final Category!", {
-                fontSize: "50px",
-                color: "#000000",
-                fontStyle: "bold",
-             })
-             .setOrigin(0.5)
-             .setDepth(10)
-             .setScale(0);
+        // const banner = this.add
+        //      .text(centerX, centerY - 40, "Final Category!", {
+        //         fontSize: "50px",
+        //         color: "#000000",
+        //         fontStyle: "bold",
+        //      })
+        //      .setOrigin(0.5)
+        //      .setDepth(10)
+        //      .setScale(0);
         
-        this.tweens.add({
-            targets: banner,
-            scale: 1,
-            duration: 300,
-            ease: "Back.easeOut",
-        });
+        // this.tweens.add({
+        //     targets: banner,
+        //     scale: 1,
+        //     duration: 300,
+        //     ease: "Back.easeOut",
+        // });
 
         this.spawnConfetti(centerX, centerY);
 
         //give the player a moment to enjoy the confetti before the round starts
         this.time.delayedCall(1600, () => {
-            banner.destroy();
+            //banner.destroy();
             this.remainingCategories.splice(0, 1);
             this.currentCategory = category;
             this.recentItems = [];
+            this.solvedItems = new Set();                                          // NEW
+            this.correctRemaining = category.items.filter(i => i.correct).length;
             this.runCountdown();
 
         });
@@ -360,7 +378,15 @@ export class CategoriesQuizScene extends Scene {
             x: 80,
             y: 30,
             durationMs: Round_Duration_MS,
-            over: () => this.endRound(), timeOver:"Time's Over!"
+            over: () => this.endRound(), timeOverMessage: {
+                text:"🧭Time's Over!",
+                marginRight: 25, 
+                marginTop:140,
+                padX:18,
+                padY:10, 
+                alignment: 'center'
+
+            }
         });  
         
         this.spawnTimer = this.time.addEvent({
@@ -374,15 +400,17 @@ export class CategoriesQuizScene extends Scene {
     }
 
     endRound() {
-        this.showMessage("Time's Over", "#f80909");
+        //this.showMessage("Time's Over", "#f80909");
+        this.removeShowMessageText();
         this.spawnTimer?.remove();
         this.roundTimer?.destroy();
         this.clearAllMoles();
         this.teardownHoles();
         //Back to the wheel with whatever categories are left. showWheel()
         // itself falls through to the results screen once none remain.
-        this.time.delayedCall(500, () => this.showWheel());
+        this.time.delayedCall(1000, () => this.showWheel());
     }
+
 
     // --------Holes (fixed spawn points) -------
     
@@ -447,9 +475,11 @@ export class CategoriesQuizScene extends Scene {
 
     pickItem() {
         const pool = this.currentCategory.items;
+        const notSolved = pool.filter((item) => !this.solvedItems.has(item.text));
+
         //avoid repeating the last couple of items if the pool is big enough
-        const available = pool.filter((item) => !this.recentItems.includes(item.text));
-        const choices = available.length > 0 ? available : pool;
+        const available = notSolved.filter((item) => !this.recentItems.includes(item.text));
+        const choices = available.length > 0 ? available : notSolved;
         const item = choices[Math.floor(Math.random() * choices.length)];
 
         this.recentItems.push(item.text);
@@ -475,6 +505,7 @@ export class CategoriesQuizScene extends Scene {
         const mole = this.add.container(hole.x, hole.y);
         mole.setScale(0);
         mole.correct = item.correct;
+        mole.item = item;
         mole.hole = hole;
 
         const label = this.add.text(0, 0, item.text, {
@@ -530,6 +561,13 @@ export class CategoriesQuizScene extends Scene {
             soundManager.playCorrect();
             this.updateScore(CORRECT_POINTS);
             this.showFloatingScore(mole.x, mole.y, `+${CORRECT_POINTS}`, "#0df356");
+            this.solvedItems.add(mole.item.text);
+            this.correctRemaining--;
+
+            if (this.correctRemaining <= 0) {
+                this.completeCategoryEarly();
+            }
+
         } else {
             soundManager.playWrong();
             this.updateScore(WRONG_POINTS);
@@ -547,6 +585,16 @@ export class CategoriesQuizScene extends Scene {
             onComplete: () => this.popDownAndRemove(mole),
         });
 
+    }
+
+    completeCategoryEarly() {
+        this.showMessage("✅ All correct answers found!"); // different message than the timeout case
+        this.spawnTimer?.remove();
+        this.clearAllMoles();
+        this.teardownHoles();
+        this.roundTimer?.destroy();
+
+        this.time.delayedCall(1000, () => this.showWheel());
     }
 
     popDownAndRemove(mole) {
@@ -593,24 +641,23 @@ export class CategoriesQuizScene extends Scene {
     // ---------Results and Next Scene-------------------
 
     showResults() {
-        this.showMessage("Quiz Complete!");
+        this.showMessage(" ✅Quiz Complete! \n Are you ready for graduation? ");
         
+       const text = this.add.text(this.scale.width / 2, 600, "YESSS!! I have always been ready", {
+            fontFamily: 'Arial',
+            fontSize: '22px',
+            fontStyle: 'bold',
+            color: '#FFFDF5',
+            align: 'center',
+            backgroundColor: '#202A7A',
+            padding: { x: 20, y: 15 }  
+        }).setOrigin(0.5).setDepth(1);
 
-        const continueText = this.add
-            .text(this.scale.width / 2, this.scale.height / 2 + 90, "Tap to continue", {
-                fontSize:  "75px",
-                color: "#000000",
-                fontStyle: "bold",
-            })
-            .setOrigin(0.5)
-            .setDepth(10);
-        this.tweens.add({
-            targets: continueText,
-            alpha: { from:1, to: 0.4 },
-            duration: 600,
-            yoyo: true,
-            repeat: -1,
-        });
+        // Border: a stroked rectangle matching the text's bounds
+        const b = text.getBounds();
+        this.add.rectangle(b.centerX, b.centerY, b.width, b.height)
+            .setStrokeStyle(3, 0xE3A857)   // thickness, color
+            .setDepth(2);
 
             
         const goToGraduation = () => {
