@@ -283,9 +283,7 @@ export class DestinationDialogue extends Scene
     
     // what will trigger the next scene (scenerio)
 
-    // when a player finishes reading the dialogue and hits buttn,
-    // this checks whether this scenerio was the LAST one in its own level
-    // if so, go to levels page
+    
  
     goToNextScene ()
     {
