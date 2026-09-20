@@ -39,7 +39,7 @@ export class Preloader extends Scene
         
         //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');
-        this.load.svg('avatar-head', 'avatar-head.svg', {width: 128, height: 128});
+        this.load.image('avatar-pin', 'pin.png', {width: 128, height: 128});
 
         this.load.image('landscape picture-graduation', 'landscape picture-graduation.png');
         this.load.image('uct_logo', 'UCT-logo.png');
