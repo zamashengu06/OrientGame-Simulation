@@ -701,7 +701,7 @@ export class CategoriesQuizScene extends Scene {
             fontFamily: 'Arial',
             fontSize: '22px',
             fontStyle: 'bold',
-            color: '#dfc664',
+            color: '#FFFDf5',
             align: 'center',
             backgroundColor: '#202A7A',
             padding: { x: 20, y: 15 }  
