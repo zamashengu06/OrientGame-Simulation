@@ -1,6 +1,9 @@
 /* This class presents the central data stored for every "predicament" scenario in the game.
 To add a new scenario later - and a new entry in the same shape*/
 
+import { getLevelItems } from "../database/levelContent";
+import { Destinations } from "./Destinationsdata";
+
 export  const Scenarios = {
     financialAid: {
         levelId: 1,
@@ -129,4 +132,18 @@ export function getNextScenarioId(currentScenarioId) {
         return null;
     }
     return order[currentIndex + 1];
+}
+
+export async function loadLevelContent() {
+    try {
+        const docs = await getLevelItems("level1");
+        docs.forEach(({ id, kind, order, ...content}) => {
+            if (kind === "scenario") Scenarios[id] = content;
+            else if (kind === "destination") Destinations[id.replace("dest-", "")] = content;
+
+        });
+
+    }catch (e) {
+        console.warn("Level 1: using local content", e);
+    }
 }

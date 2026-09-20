@@ -45,9 +45,41 @@
 /**
  *@typedef {Object} Level4Item
  *@property {string} id
- *@property  {"ICTS"|"Eduroam"|Amathuba"|"PeopleSoft"} category
+ *@property  {"icts"|"eduroam"|amathuba"|"peoplesoft"} category
  *@property {string} text
- *@property {boolean} isCorrectForCategory
+ *@property {boolean} correct
  */
+
+ /**
+  * @typedef {object} Level2Item
+  * @property {string} id
+  * @property {"CPS|""OIC"|"SWS"} category
+  * @property {string} categoryLabel
+  * @property {string} answer
+  * @property {string} clue
+  * @property {boolean} hard
+  * @property {string} hint
+  * @property {number} order
+  */
+
+ /**
+  * @typedef {object} Level3Item
+  * @property {string} id
+  * @property {string pairId}
+  * @property {number} round
+  * @property {string} instructions
+  * @property {string} [left]
+  * @property {string} [leftImage]
+  * @property {string} [right]
+  * @property {string} [rightImage]
+  * @property {number} order
+  */
+
+ /**
+  * @typedef {Object} Level1Item
+  * @property {string} id
+  * @property {"scenario" |"destination"} kind
+  * @property {number} order
+  */
 
  export {};

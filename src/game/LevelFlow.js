@@ -4,7 +4,6 @@ import { GameRegistry, getGameKeysForLevel } from '../data/GameRegistry.js';
 import { Levels } from '../data/LevelsData.js';
 
 
-
 export function completeGameAndAdvance(scene, gameId) {
     if (!gameState.completedScenarios.includes(gameId)) {
         gameState.completedScenarios.push(gameId);
