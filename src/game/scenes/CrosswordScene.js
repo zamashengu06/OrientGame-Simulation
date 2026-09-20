@@ -363,27 +363,34 @@ export class CrosswordScene extends Scene
         //         gameState.completedScenarios.push(key);
         //     }
         // });
-        const overlay = this.add.rectangle(
-            this.scale.width / 2, this.scale.height / 2,
-            this.scale.width, this.scale.height, 0x10175E, 0.92
-        ).setDepth(50);
+        // const overlay = this.add.rectangle(
+        //     this.scale.width / 2, this.scale.height / 2,
+        //     this.scale.width, this.scale.height, 0x10175E, 0.92
+        // ).setDepth(50);
 
-        this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
-            '🎉 Level 2 Complete!',
-            { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
-        ).setOrigin(0.5).setDepth(51);
+        // this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
+        //     '🎉 Level 2 Complete!',
+        //     { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
+        // ).setOrigin(0.5).setDepth(51);
 
-        const btnText = this.add.text(this.scale.width / 2, this.scale.height / 2 + 40,
-            'Back to Levels',
-            { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
-              backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
-        ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
+        this.showMessg1();
+
+        // const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
+        //     'Back to Levels',
+        //     { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
+        //       backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
+        // ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
+            
             this.scene.stop('CrosswordScene');
         });
 
-        completeGameAndAdvance(this, 'crossWordGame');
+        this.time.delayedCall(3000, () => {
+            completeGameAndAdvance(this, 'crossWordGame');
+        })
+
+            
     }
 
     handleTimeUp() 
@@ -416,7 +423,7 @@ export class CrosswordScene extends Scene
             }
         });
 
-        this.showMessg();
+        this.showMessg2();
         
 
         const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
@@ -434,10 +441,9 @@ export class CrosswordScene extends Scene
         });
 
         
-
     }
 
-    showMessg() 
+    showMessg2() 
         {
             const headingBg = this.add.graphics()
                 .setDepth(50);
@@ -473,6 +479,44 @@ export class CrosswordScene extends Scene
                 }
             ).setOrigin(0.5).setDepth(51);
         }
+
+        showMessg1() 
+        {
+            const headingBg = this.add.graphics()
+                .setDepth(50);
+
+            headingBg.fillStyle(0xF5EFE0, 0.95);
+            headingBg.fillRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            headingBg.lineStyle(2, 0xE3A857, 1);
+            headingBg.strokeRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            // Heading text
+            this.add.text(
+                350,
+                69,
+                "LEVEL 2 COMPLETE!",
+                {
+                    fontFamily: 'Nunito',
+                    fontSize: 24,
+                    fontStyle: 'bold',
+                    color: '#10175E'
+                }
+            ).setOrigin(0.5).setDepth(51);
+        }
+
 
 
 }
