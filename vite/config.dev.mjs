@@ -9,5 +9,12 @@ export default defineConfig({
     ],
     server: {
         port: 8080
-    }
-})
+    },
+
+    test: {
+        environment: 'jsdom',
+        setupFiles: ['vitest-canvas-mock'],
+        server: { deps: { inline: ['vitest-canvas-mock']}},
+        environmentOptions: { jsdom: { resources: 'usable'}},
+    },
+});
