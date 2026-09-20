@@ -2,6 +2,8 @@ import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 import {Avatar} from "../entities/Avatar.js"
 
+// A basic test scene: shows a default avatar on a white background.
+
 export class Game extends Scene
 {
     constructor ()
@@ -16,8 +18,6 @@ export class Game extends Scene
     create ()
     {
         this.cameras.main.setBackgroundColor(0xffffff);
-
-        //this.add.image(1024, 384, 'background').setAlpha(0.5);
         this.playerAvatar = new Avatar(this, 512, 400, {
             body : 'Body/BodyF_01.png', hair: 'Hairstyle/Hairstyle_01.png', top:'Top/T-shirt_01.png', bottom: "Bottom/Bottom_01.png", expression: 'Face/Smiling.png'})
         

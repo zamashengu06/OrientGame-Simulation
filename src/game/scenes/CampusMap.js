@@ -29,9 +29,6 @@ const LOCATIONS = {
     Beattie: {x: 449, y: 335, label: 'Beattie'},
     DisabilityServices: {x: 554, y: 131, label: 'Disability Services'},
     CareerServices: {x:464, y:97, label: 'Career Services'},
-
-
-    // will add more buildings here as we build more scenrio scenes)
 };
 
 // decoy buildings that will showup alongside the real destination for a given trip
@@ -91,12 +88,11 @@ export class CampusMap extends Scene {
 
     // init() runs first before anything else in this scene and its where Phaser hands you whatever data object was passes in scene.start('CampusMap', { data }). 
     // its like the scene's incoming mail - we grab it and move on
-
     init(data) 
     {
         this.fromKey = data?.from ?? 'SarahBaartmanHall';
         this.toKey = data?.to ?? 'FinancialAid';
-        this.nextScene = data?.nextScene ?? null; // because we dont know the name of the next scene we leave blank for now
+        this.nextScene = data?.nextScene ?? null; 
         this.scenarioId = data?.scenarioId ?? null;
 
         
@@ -109,7 +105,6 @@ export class CampusMap extends Scene {
 
     // create() is where the scene actually gets built - it runs once after preload() finishes
     // mostly everything about this scene gets set up here
-
     create() 
     {
         this.maxScore = 10;
@@ -119,13 +114,13 @@ export class CampusMap extends Scene {
         this.buildingRings = [];
 
 
-        this.cameras.main.setBackgroundColor(0x000000); // fills the empty spaces with black
+        this.cameras.main.setBackgroundColor(0x000000); 
         this.setupMapScale();
 
         const from = LOCATIONS[this.fromKey];
         const to = LOCATIONS[this.toKey];
 
-        if (!from || !to) // warning will show if we get from and to keys that arent in LOCATIONS list
+        if (!from || !to) 
 
         { 
             console.warn(`CampusMap: unknown loaction key. from="${this.fromKey}" to="${this.toKey}". Check LOCATIONS in CampusMap.js.`);
@@ -304,7 +299,7 @@ export class CampusMap extends Scene {
         this.removeShowMessageText();
         this.hasArrived= true;
         if(this.scenarioId) trackAttempt('level1', `${this.scenarioId}-map`, false, true, this.attemps + 1);
-        
+
         const scoreAwarded = 0;
         this.awardScore(scoreAwarded);
 
@@ -354,8 +349,6 @@ export class CampusMap extends Scene {
 
         this.messageBubble = this.add.graphics().setDepth(50);
         this.messageBubble.fillStyle(0xF5EFE0, 0.92);
-        // we want to make t bloo like a bubble of some sorts
-        // so soft rouned corners
         this.messageBubble.fillRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);
         this.messageBubble.lineStyle(2, 0xE3A857, 1);
         this.messageBubble.strokeRoundedRect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, bubbleHeight / 2);

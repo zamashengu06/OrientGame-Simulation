@@ -1,8 +1,6 @@
 import { Scene } from 'phaser';
 import { gameState } from '../gameState';
-import { EventBus } from '../EventBus';
 import { soundManager } from '../SoundManager';
-import { getAllScenarioKeysOrdered, getScenarioKeysForLevel } from '../../data/ScenariosData';
 
 
 export class Preloader extends Scene
@@ -19,28 +17,23 @@ export class Preloader extends Scene
 
     }
 
+    //loading the game assets
     preload ()
     {
-        //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
         this.load.image('score', "scoreBadge.png");
         this.load.image('scoreT', "score.png");
         
-        //this.load.image('avatar', 'avatar.png')
-        //this.load.image('fa-background', 'fa-background.png');
         this.load.svg('gamelogo', 'gamelogo.svg');
         this.load.image('homepage-bg', 'homepage-background.png');
         this.load.image('image', 'image.png');
-        //this.load.image('npc-head', 'npc-head.png');
         this.load.image('welcoming', 'Welcoming.png');
-        //this.load.image('avatar-head', 'avatar-head.svg')
 
         this.load.multiatlas('avatar', 'avatar/Avatar_source.json');
         
-        //moved in from CampusMap.js
         this.load.image('campus-map', 'campus-map.webp');
         this.load.image('avatar-pin', 'pin.png', {width: 130, height: 128});
-
+        
         this.load.image('landscape picture-graduation', 'landscape picture-graduation.png');
         this.load.image('uct_logo', 'UCT-logo.png');
         this.load.image('ribbon_gold', 'GoldRibbon.png');
@@ -59,13 +52,14 @@ export class Preloader extends Scene
         this.load.image('crossword-bg', 'crossword-bg.png');
         this.load.image('wordquest-logo', 'wordquest-logo.png');
 
-        //sounds for the picking choices thingie
+        //sound for the correct and wrong answers
         this.load.audio('correctAnswer', 'correctAnswer.wav');
         this.load.audio('wrongAnswer', 'wrongAns.mp3');
 
         //sound for the game duration
         this.load.audio('GameSound', 'GameSound.wav');
 
+        //sound for the clock and image of the clock
         this.load.image("clock", "clock.png");
         this.load.audio('timeUpSound', "approachingTimeUp.mp3");
 

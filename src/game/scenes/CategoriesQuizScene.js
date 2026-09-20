@@ -107,14 +107,7 @@ export class CategoriesQuizScene extends Scene {
         gameState.sessionScore = (gameState.sessionScore || 0) + delta;
         if (gameState.sessionScore>0)
             EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
-        // if (gameState.score==0 && delta<0){
-        //     gameState.score;
-        // }
-        // else{
-        //     gameState.score += delta;
-        //     gameState.levelScores[4] += delta;
-        //     EventBus.emit('score-updated', gameState.score);
-        // }
+        
     }
 
     // generic method for showing the text in a game
@@ -227,24 +220,7 @@ export class CategoriesQuizScene extends Scene {
             0xffcc00
         );
 
-        // this.spinPromptText = this.add
-        // .text(centerX, centerY + WHEEL_RADIUS - 400, "Tap to spin!", {
-        //     fontSize: "45px",
-        //     color: "#000000",
-        //     fontStyle: "bold",
-        // })
-        // .setOrigin(0.5)
-        // .setDepth(10);
-
         this.showMessage("Tap to spin!")
-
-        // this.tweens.add({
-        //     targets: this.spinPromptText,
-        //     alpha: { from: 1, to: 0.4 },
-        //     duration: 600,
-        //     yoyo: true,
-        //     repeat: -1,
-        // });
 
         //Big invisible hit zone so the player can tap anywhere near the wheel
         this.wheelHitZone = this.add
@@ -260,9 +236,7 @@ export class CategoriesQuizScene extends Scene {
         if (this.wheelSpining) return;
         this.wheelSpining = true;
         this.wheelHitZone.disableInteractive();
-        //this.tweens.killTweensOf(this.spinPromptText);
-        //this.spinPromptText.setAlpha(0.4);
-
+        
 
         const segments = this.remainingCategories.length;
         const segAngle = (Math.PI * 2) / segments;
@@ -323,28 +297,10 @@ export class CategoriesQuizScene extends Scene {
 
         this.showMessage(`FINAL CATEGORY: ${category.name}`);
 
-        // const banner = this.add
-        //      .text(centerX, centerY - 40, "Final Category!", {
-        //         fontSize: "50px",
-        //         color: "#000000",
-        //         fontStyle: "bold",
-        //      })
-        //      .setOrigin(0.5)
-        //      .setDepth(10)
-        //      .setScale(0);
-        
-        // this.tweens.add({
-        //     targets: banner,
-        //     scale: 1,
-        //     duration: 300,
-        //     ease: "Back.easeOut",
-        // });
-
         this.spawnConfetti(centerX, centerY);
 
         //give the player a moment to enjoy the confetti before the round starts
         this.time.delayedCall(1600, () => {
-            //banner.destroy();
             this.remainingCategories.splice(0, 1);
             this.currentCategory = category;
             this.recentItems = [];
@@ -431,7 +387,6 @@ export class CategoriesQuizScene extends Scene {
     }
 
     endRound() {
-        //this.showMessage("Time's Over", "#f80909");
         this.removeShowMessageText();
         this.spawnTimer?.remove();
         this.roundTimer?.destroy();
@@ -593,7 +548,7 @@ export class CategoriesQuizScene extends Scene {
         if (!this.activeMoles.includes(mole))return; //already gone
         
         mole.vanishTimer?.remove();
-        
+
 
         if (mole.correct) {
             soundManager.playCorrect();

@@ -1,8 +1,5 @@
 /*these scene asks the player a question and gives them multiple choices
 
-This class is now generic: choices, the question, and what hppens on the correct answer
-all come from ScenarioData.js using  scenario ID
-
 */
 
 import {Scene} from 'phaser';
@@ -15,7 +12,6 @@ import { EventBus } from '../EventBus.js';
 import { soundManager } from '../SoundManager';
 import { addPauseButton } from '../Pausebutton.js';
 import { trackAttempt  } from '../../database/progressService.js';
-//import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
 /*This creates a Picking Choices scene which is responsible for
@@ -123,7 +119,7 @@ export class PickingChoicesScene extends Scene {
         }
     }
 
-    //this function created the speech bubble
+    //this function creates the speech bubble
     createSpeechBubble(x, y, width, height, text) {
         const bubble = this.add.graphics();
         bubble.fillStyle(0xFFFDF5, 1);

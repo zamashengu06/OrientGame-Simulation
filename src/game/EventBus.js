@@ -1,4 +1,8 @@
 import Phaser from 'phaser';
 
-// Used to emit events between components, HTML and Phaser scenes
+/**
+ * EVENT BUS
+ * This is how the React screens (menus, buttons) and the phaser scenes
+ * talk to each other without needing to know about each other directly
+ */
 export const EventBus = new Phaser.Events.EventEmitter();

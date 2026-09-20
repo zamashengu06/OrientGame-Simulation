@@ -7,11 +7,7 @@ import { addPauseButton } from '../Pausebutton.js';
 import { GameRegistry } from '../../data/GameRegistry.js';
 import { completeGameAndAdvance } from '../LevelFlow.js';
 import { finishLevel } from '../../database/progressService.js';
-// HOW TO START THIS SCENE (Khanyi):
-// khanyi's ENTER button must call :
-// this.scene.start('FinancialAidDialogue', {
-//    nextScene: 'NextScenarioSceneKey'   // whatever scene comes after this one
-//  });
+
 
 
 
@@ -246,7 +242,7 @@ export class DestinationDialogue extends Scene
         }
     }
 
-    // we wnat to replace the "▼ tap to continue" hint with an actual NEXT button
+    // we wantt to replace the "▼ tap to continue" hint with an actual NEXT button
     // once the final line has finished typing.
     showNextButton ()
     {
@@ -283,7 +279,6 @@ export class DestinationDialogue extends Scene
         hitZone.on('pointerout', () => btnBg.setAlpha(1));
     }
     
-    // what will trigger the next scene (scenerio)
 
     
  

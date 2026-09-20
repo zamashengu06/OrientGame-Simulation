@@ -71,12 +71,9 @@ export class GraduateScene extends Scene {
             onComplete: () => this.avatarWalksIn(),
         });
 
-        //music hook if you would like your music here e.g.:
-        // this.sound.play('grad_music', { loop: true, volume: 0.5})
     }
     
     // ------avatar walks in ------
-    //replace this with your avatar configuration
     avatarWalksIn() {
        const canBuildAvatar = gameState.avatarConfig && this.textures.exists('avatar');
 
@@ -278,8 +275,6 @@ export class GraduateScene extends Scene {
 
 
     // --------step 5 - ribbon reveal (drawn no asset) --------
-
-    
 
     revealRibbon(x, y) {
         const key = `ribbon_${this.tier}`; // 'ribbon_gold' | 'ribbon_silver' | 'ribbon_bronze'

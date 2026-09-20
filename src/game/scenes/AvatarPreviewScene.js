@@ -13,15 +13,16 @@ export class AvatarPreviewScene extends Scene {
     constructor() {
         super('AvatarPreviewScene');
     }
-
+    
+    // settings passed in from the react side
     init(data) {
-        this.mode = data?.mode ?? 'body';  // body = whole character | face = zoomed headshot
-        this.avatarScale = data?.avatarScale ?? null;  //only used in body mode
+        this.mode = data?.mode ?? 'body';  
+        this.avatarScale = data?.avatarScale ?? null;  
         this.avatarOffsetY = data?.avatarOffsetY ?? 0.5;
         this.faceOffsetX = data?.faceOffsetX ?? 0; 
         this.faceOffsetY = data?.faceOffsetY ?? 0;
     }
-
+    
     preload()
     {
         if(this.textures.exists("avatar")) return;
@@ -57,7 +58,9 @@ export class AvatarPreviewScene extends Scene {
         
         EventBus.emit('current-scene-ready', this);
     }
-        
+    
+    // applies whatever the player just changed to the avatar on screen
+    // partialConfig only contains the parts that changed, e.g. { hair: 'Hairstyle/Hairstyle_02.png}
     managePreviewUpdate(partialConfig){
         Object.entries(partialConfig).forEach(([layer, frameKey]) => {
                 if (layer === 'tint') {
@@ -72,7 +75,8 @@ export class AvatarPreviewScene extends Scene {
             });
         
     }
-
+    
+    // zooms in so just the avatar's head fills the preview box
     showFaceOnly() {
         // The preview is showing the avatar's head,
         //so calculate the scale from the face frame.
