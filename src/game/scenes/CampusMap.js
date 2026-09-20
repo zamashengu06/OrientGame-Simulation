@@ -412,9 +412,9 @@ export class CampusMap extends Scene {
     // CREATION of the thing that will be travelling along the trail (either a dot or avatar head)
     createTravelBlip(startPoint)
     {
-        if (this.textures.exists('avatar-head'))
+        if (this.textures.exists('avatar-pin'))
         {
-            const head = this.add.image(startPoint.x, startPoint.y, 'avatar-head');
+            const head = this.add.image(startPoint.x, startPoint.y, 'avatar-pin');
             head.setDisplaySize(32, 32); // can be tweaked if the art looks too big or small
             head.setDepth(10);
             return head;
@@ -422,7 +422,7 @@ export class CampusMap extends Scene {
         
         }
         // if no avater head is used
-        console.log('CampusMap: no "avatar-head" asset found yet — using a placeholder circle.');
+        console.log('CampusMap: no "avatar-pin" asset found yet — using a placeholder circle.');
         const circle = this.add.circle(startPoint.x, startPoint.y, 8, 0xE3A857);
         circle.setStrokeStyle(2, 0x10175E);
         circle.setDepth(10);
