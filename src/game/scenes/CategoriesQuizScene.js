@@ -569,7 +569,7 @@ export class CategoriesQuizScene extends Scene {
         mole.vanishTimer?.remove();
         const itemId = `${this.currentCategory.name}:${mole.item.text}`;
         this.itemTaps[itemId] = (this.itemTaps[itemId] || 0) +1;
-        recordAttempts({levelId: 4, itemId, num: this.itemTaps[itemId], isCorrect: !! mole.correct});
+        recordAttempt({levelId: 4, itemId, num: this.itemTaps[itemId], isCorrect: !! mole.correct});
 
         if (mole.correct) {
             soundManager.playCorrect();

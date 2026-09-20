@@ -50,7 +50,15 @@ export class CrosswordScene extends Scene
         this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
         addPauseButton(this);
 
-        this.timer = new Timer(this, {x: 80, y: 60, durationMs: CROSSWORD_DURATION_MS, over: () => this.handleTimeUp()});
+        this.timer = new Timer(this, {x: 80, y: 60, durationMs: CROSSWORD_DURATION_MS, over: () => this.handleTimeUp(),
+            timeOverMessage:{ text: "🧭Time's Over!!", 
+                        marginRight: -410, 
+                        marginTop:45,
+                        padX:18,
+                        padY:10, 
+                        alignment: 'center'
+                }
+            });
         EventBus.emit('current-scene-ready', this);
     }
 
@@ -323,7 +331,7 @@ export class CrosswordScene extends Scene
             
             EventBus.emit('score-updated', gameState.score + gameState.sessionScore);
 
-            if (this.solvedWordIds.size === CrosswordWords.length)
+            if (this.solvedWordIds.size === CrosayedswordWords.length)
             {
                 this.time.delayedCall(500, () => this.onCrosswordComplete());
             }
@@ -380,14 +388,24 @@ export class CrosswordScene extends Scene
         ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
-            this.scene.stop('CrosswordScene');
+            completeGameAndAdvance(this, 'crossWordGame');
+           // this.scene.stop('CrosswordScene');
         });
 
-        completeGameAndAdvance(this, 'crossWordGame');
+        
+    }
+
+    
+    removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
     }
 
     handleTimeUp() 
     {
+        this.showMessg();
+        this.removeShowMessageText();
+
         if (this.timesUp) return; // guard against this firing more than once
         this.timesUp = true;
  
@@ -408,15 +426,14 @@ export class CrosswordScene extends Scene
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + gameState.sessionScore;
         gameState.sessionScore = 0; // reset
         saveLevelResult(2, true); // 
-
-        ['cps', 'oic', 'studentWellness'].forEach((key) => {
-            if (!gameState.completedScenarios.includes(key))
-            {
-                gameState.completedScenarios.push(key);
-            }
-        });
-
-        this.showMessg();
+ 
+        // if (!gameState.completedScenarios.includes('crossWordGame'))
+        // {
+        //     gameState.completedScenarios.push('crossWordGame');
+        // }
+    
+        this.time.delayedCall(1200, () => this.timer.destroy());
+        this.time.delayedCall(1300, () => this.showMessg());
         
 
         const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
@@ -430,7 +447,7 @@ export class CrosswordScene extends Scene
             // this.scene.stop('CrosswordScene');
            // EventBus.emit('return-to-levels');
             completeGameAndAdvance(this, 'crossWordGame');
-            this.scene.stop('CrosswordScene');
+            //this.scene.stop('CrosswordScene');
         });
 
         
@@ -461,7 +478,7 @@ export class CrosswordScene extends Scene
             );
 
             // Heading text
-            this.add.text(
+            this.messageText = this.add.text(
                 350,
                 69,
                 "Here's what you missed!",
