@@ -361,7 +361,6 @@ export class MatchingScene extends Scene {
             }
         });
 
-        // this.showMessage("Here are the correct matches.");
         this.showContinueButton();
     }
 
@@ -431,10 +430,7 @@ export class MatchingScene extends Scene {
         gameState.sessionScore =0;
         finishLevel('level3', Math.max(0, levelScore), true);
         completeGameAndAdvance(this, 'matchingGame');
-        // this.time.delayedCall(800, () => {
         
-        //     EventBus.emit('return-to-levels');
-        // });
 
     }
 

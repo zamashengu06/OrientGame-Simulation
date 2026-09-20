@@ -3,9 +3,7 @@
 //
 // Pulled out into their own file specifically so they can be unit
 // tested directly, without needing a running Phaser game or canvas —
-// these are pure functions: same input always gives the same output,
-// nothing here reads or changes anything outside itself.
-// will delete soon to avoid non-DRY code
+// these are pure functions: same input always gives the same output
 
 export function distanceBetween(a, b) {
     const dx = b.x - a.x;

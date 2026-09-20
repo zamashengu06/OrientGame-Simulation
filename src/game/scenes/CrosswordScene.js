@@ -372,34 +372,8 @@ export class CrosswordScene extends Scene
         gameState.sessionScore = 0; // reset
         finishLevel('level2', levelScore, true);
 
-        // ['cps', 'oic', 'studentWellness'].forEach((key) => {
-        //     if (!gameState.completedScenarios.includes(key))
-        //     {
-        //         gameState.completedScenarios.push(key);
-        //     }
-        // });
-        // const overlay = this.add.rectangle(
-        //     this.scale.width / 2, this.scale.height / 2,
-        //     this.scale.width, this.scale.height, 0x10175E, 0.92
-        // ).setDepth(50);
-
-        // this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
-        //     '🎉 Level 2 Complete!',
-        //     { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
-        // ).setOrigin(0.5).setDepth(51);
-
         this.showMessg("LEVEL 2 COMPLETE");
-
-        // const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
-        //     'Back to Levels',
-        //     { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
-        //       backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
-        // ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
-
-        
         completeGameAndAdvance(this, 'crossWordGame');
-          
-        
     }
 
     
@@ -433,31 +407,13 @@ export class CrosswordScene extends Scene
         const levelScore = gameState.sessionScore;
         gameState.score += levelScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
-        gameState.sessionScore = 0; // reset
-        saveLevelResult(2, true); // 
+        gameState.sessionScore = 0; 
  
-        // if (!gameState.completedScenarios.includes('crossWordGame'))
-        // {
-        //     gameState.completedScenarios.push('crossWordGame');
-        // }
-    
+        
         this.time.delayedCall(1200, () => this.timer.destroy());
         this.time.delayedCall(1300, () => this.showMessg());
+        completeGameAndAdvance(this, 'crossWordGame');
         
-
-        // const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
-        //     'Back to Levels',
-        //     { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
-        //       backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
-        // ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
- 
-        // btnText.on('pointerdown', () => {
-
-            // this.scene.stop('CrosswordScene');
-           // EventBus.emit('return-to-levels');
-            completeGameAndAdvance(this, 'crossWordGame');
-            //this.scene.stop('CrosswordScene');
-        // });
 
         
     }

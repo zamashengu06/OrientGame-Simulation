@@ -1,6 +1,7 @@
 import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 
+// The starter template's main menu screen: a logo and a main menu title
 export class MainMenu extends Scene
 {
     logoTween;
@@ -32,7 +33,8 @@ export class MainMenu extends Scene
         });
 
     }
-
+    
+    // moves onto the Game scene, passing along the chosen level
     changeScene ()
     {
         if (this.logoTween)
@@ -44,6 +46,8 @@ export class MainMenu extends Scene
         this.scene.start('Game', {levelId: this.selectedLevelId });
     }
 
+    // makes the logo drift arounf the screen
+    // reactCallbck lets react know where the logo currently is 
     moveLogo (reactCallback)
     {
         if (this.logoTween)

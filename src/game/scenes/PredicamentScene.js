@@ -1,7 +1,7 @@
 /*This class creates a short stroy scene where an avatar explains their problem to the player
 , then automatically takes the player to the next scene to choose what to do
 
-This class is now generic: deals with any predicment scene
+This class is  generic: deals with any predicment scene
 By passing in the scenario ID and it looks every up every infomation
 it needs about the scene in ScenarioData.js
 */
@@ -13,7 +13,6 @@ import { Avatar } from '../entities/Avatar.js';
 import { Scenarios } from '../../data/ScenariosData.js';
 import { gameState } from '../gameState.js';
 import { addPauseButton } from '../Pausebutton.js';
-//import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
 
 export class PredicamentScene extends Scene 
@@ -89,7 +88,7 @@ export class PredicamentScene extends Scene
 
     playDialogueLine(index, lines) {
         if (index >= lines.length) {
-            //done tlking - pass the same scenrio id along
+            //done talking - pass the same scenrio id along
             this.scene.start('PickingChoicesScene', { scenarioId: this.scenarioId });
             return;
         }

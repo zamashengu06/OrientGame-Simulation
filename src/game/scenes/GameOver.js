@@ -1,6 +1,7 @@
 import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
 
+// A simple red "Game Over" screen.
 export class GameOver extends Scene
 {
     constructor ()
