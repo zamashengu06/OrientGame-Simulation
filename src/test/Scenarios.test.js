@@ -42,18 +42,18 @@ describe('All Scenarios', () => {
 
 describe('getScenarioKeysForLevel', () => {
 
-    it('should return financialAid for level 1', () => {
-        expect(getScenarioKeysForLevel(1)).toContain('financialAid');
-    });
-
-    it('should return disabilityServices for level 2', () => {
-        expect(getScenarioKeysForLevel(2)).toContain('disabilityServices');
+    it('should return all Level 1 scenarios', () =>{
+        expect(getScenarioKeysForLevel(1).toEqual([
+            'financialAid',
+            'careerServices',
+            'disabilityServices'
+        ]));
     });
 });
 
 describe('getNextScenarioId', () => {
-    it('should return disabilityServices after financialAid', () => {
-        expect(getNextScenarioId('financialAid')).toBe('disabilityServices');
+    it('should return careerServices after financialAid', () => {
+        expect(getNextScenarioId('financialAid')).toBe('careerServices');
     });
 
     it('should return null after the last scenario', () => {
