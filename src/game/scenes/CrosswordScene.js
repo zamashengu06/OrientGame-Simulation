@@ -60,7 +60,15 @@ export class CrosswordScene extends Scene
         this.input.keyboard.on('keydown', (event) => this.handleKeyDown(event));
         addPauseButton(this);
 
-        this.timer = new Timer(this, {x: 80, y: 60, durationMs: CROSSWORD_DURATION_MS, over: () => this.handleTimeUp()});
+        this.timer = new Timer(this, {x: 80, y: 60, durationMs: CROSSWORD_DURATION_MS, over: () => this.handleTimeUp(),
+            timeOverMessage:{ text: "🧭Time's Over!!", 
+                        marginRight: -410, 
+                        marginTop:45,
+                        padX:18,
+                        padY:10, 
+                        alignment: 'center'
+                }
+            });
         EventBus.emit('current-scene-ready', this);
     }
 
@@ -370,31 +378,43 @@ export class CrosswordScene extends Scene
         //         gameState.completedScenarios.push(key);
         //     }
         // });
-        const overlay = this.add.rectangle(
-            this.scale.width / 2, this.scale.height / 2,
-            this.scale.width, this.scale.height, 0x10175E, 0.92
-        ).setDepth(50);
+        // const overlay = this.add.rectangle(
+        //     this.scale.width / 2, this.scale.height / 2,
+        //     this.scale.width, this.scale.height, 0x10175E, 0.92
+        // ).setDepth(50);
 
-        this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
-            '🎉 Level 2 Complete!',
-            { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
-        ).setOrigin(0.5).setDepth(51);
+        // this.add.text(this.scale.width / 2, this.scale.height / 2 - 30,
+        //     '🎉 Level 2 Complete!',
+        //     { fontFamily: 'Nunito', fontSize: 32, fontStyle: 'bold', color: '#F5EFE0' }
+        // ).setOrigin(0.5).setDepth(51);
 
-        const btnText = this.add.text(this.scale.width / 2, this.scale.height / 2 + 40,
-            'Back to Levels',
-            { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
-              backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
-        ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
+        this.showMessg1();
+
+        // const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
+        //     'Back to Levels',
+        //     { fontFamily: 'Arial', fontSize: 18, fontStyle: 'bold', color: '#10175E',
+        //       backgroundColor: '#E3A857', padding: { x: 20, y: 12 } }
+        // ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(51);
 
         btnText.on('pointerdown', () => {
-            this.scene.stop('CrosswordScene');
+            completeGameAndAdvance(this, 'crossWordGame');
+           // this.scene.stop('CrosswordScene');
         });
 
-        completeGameAndAdvance(this, 'crossWordGame');
+        
+    }
+
+    
+    removeShowMessageText(){
+        if (this.messageText) 
+            this.messageText.destroy();
     }
 
     handleTimeUp() 
     {
+        this.showMessg();
+        this.removeShowMessageText();
+
         if (this.timesUp) return; // guard against this firing more than once
         this.timesUp = true;
  
@@ -416,16 +436,15 @@ export class CrosswordScene extends Scene
         gameState.score += levelScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
         gameState.sessionScore = 0; // reset
-        finishLevel('level2', levelScore, false);
-
-        ['cps', 'oic', 'studentWellness'].forEach((key) => {
-            if (!gameState.completedScenarios.includes(key))
-            {
-                gameState.completedScenarios.push(key);
-            }
-        });
-
-        this.showMessg();
+        saveLevelResult(2, true); // 
+ 
+        // if (!gameState.completedScenarios.includes('crossWordGame'))
+        // {
+        //     gameState.completedScenarios.push('crossWordGame');
+        // }
+    
+        this.time.delayedCall(1200, () => this.timer.destroy());
+        this.time.delayedCall(1300, () => this.showMessg());
         
 
         const btnText = this.add.text(this.scale.width / 2, this.scale.height - 60,
@@ -439,14 +458,50 @@ export class CrosswordScene extends Scene
             // this.scene.stop('CrosswordScene');
            // EventBus.emit('return-to-levels');
             completeGameAndAdvance(this, 'crossWordGame');
-            this.scene.stop('CrosswordScene');
+            //this.scene.stop('CrosswordScene');
         });
 
         
-
     }
 
-    showMessg() 
+    showMessg2() 
+        {
+            const headingBg = this.add.graphics()
+                .setDepth(50);
+
+            headingBg.fillStyle(0xF5EFE0, 0.95);
+            headingBg.fillRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            headingBg.lineStyle(2, 0xE3A857, 1);
+            headingBg.strokeRoundedRect(
+                170,
+                42,
+                360,
+                55,
+                18
+            );
+
+            // Heading text
+            this.messageText = this.add.text(
+                350,
+                69,
+                "Here's what you missed!",
+                {
+                    fontFamily: 'Nunito',
+                    fontSize: 24,
+                    fontStyle: 'bold',
+                    color: '#10175E'
+                }
+            ).setOrigin(0.5).setDepth(51);
+        }
+
+        showMessg1() 
         {
             const headingBg = this.add.graphics()
                 .setDepth(50);
@@ -473,7 +528,7 @@ export class CrosswordScene extends Scene
             this.add.text(
                 350,
                 69,
-                "Here's what you missed!",
+                "LEVEL 2 COMPLETE!",
                 {
                     fontFamily: 'Nunito',
                     fontSize: 24,
@@ -482,6 +537,7 @@ export class CrosswordScene extends Scene
                 }
             ).setOrigin(0.5).setDepth(51);
         }
+
 
 
 }

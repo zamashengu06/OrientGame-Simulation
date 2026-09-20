@@ -99,14 +99,6 @@ export default class Timer{
         const bubbleY = marginT + padY;
 
         this.timerMessage.setPosition(bubbleX, bubbleY);     
-        console.log({
-            bubbleWidth, newMarginR, marginR, sceneWidth,
-            bubbleX, bubbleY,padX,
-            textWidth:  this.timerMessage.width,
-            active:  this.timerMessage.active,
-            visible:  this.timerMessage.visible,
-            onCamera: this.scene.cameras.main.worldView.contains(bubbleX, bubbleY),
-            });
         return this.timerMessage;
     }
 

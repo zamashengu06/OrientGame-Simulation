@@ -592,6 +592,7 @@ export class CategoriesQuizScene extends Scene {
     handleTap(mole) {
         if (!this.activeMoles.includes(mole))return; //already gone
         mole.vanishTimer?.remove();
+        
 
         if (mole.correct) {
             soundManager.playCorrect();
