@@ -4,6 +4,7 @@ import lockIcon from "/lock.png";
 import gameLogo from "/assets/gamelogo.svg"
 import scoreBadgeIcon from "/assets/scoreBadge.png";
 import scoreLabelIcon from "/assets/score.png";
+import levelsBackground from "/assets/homepage-background.png";
 import { Home } from 'lucide-react';
 
 import { gameState } from "../game/gameState";
@@ -34,6 +35,7 @@ export default function LevelsPage({ onSelectLevel, onGoHome }) {
 
 return(
     <div className="levels-root">
+        style={{ backgroundImage: `url(${levelsBackground})`}}
         <div className="levels-scrim" />
             <img src={gameLogo} className="levels-logo"></img>
             <div className="score-badge">
