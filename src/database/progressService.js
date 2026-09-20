@@ -18,6 +18,8 @@ import {
     doc,
     addDoc,
     setDoc,
+    getDoc,
+    getDocs,
     serverTimestamp,
 } from "firebase/firestore";
 import { db } from "./firebaseConfig";
@@ -139,5 +141,21 @@ export function awardCertificate(pointsAwarded, tier) {
             tier,
             dateIssued: serverTimestamp(),
         });
+    });
+}
+
+export function loadPlayerProgress() {
+    return safely("loadPlayerProgress", async () => {
+        const uid = await getPlayerUid();
+        if (!uid) return null;
+
+        const profileSnap = await getDoc(doc(db, "players", uid));
+        if (!profileSnap.exists()) return null;  //its a brand new player
+
+        const compSnap = await getDocs(collection(db, "players", uid, "completions"));
+        const completions = {};
+        compSnap.forEach((d) => { comletions[d.id] = d.data(); });
+
+        return { ...profileSnap.data(), completions };
     });
 }
