@@ -67,3 +67,12 @@ export function shuffleArray(array) {
     
     return arr;
 }
+
+export function groupByCategory(items) {
+    const out = {};
+    for (const {id, category, text, correct } of items) {
+        out[category] ??= { name: category.toUpperCase(), items: [] }
+        out[category].items.push({ id, text, correct});
+    }
+    return out;
+}

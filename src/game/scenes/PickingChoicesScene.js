@@ -14,9 +14,9 @@ import Timer from "../Timer.js"
 import { EventBus } from '../EventBus.js';
 import { soundManager } from '../SoundManager';
 import { addPauseButton } from '../Pausebutton.js';
+import { trackAttempt  } from '../../database/progressService.js';
 //import { DEFAULT_AVATAR_CONFIG } from '../../data/avatarOptions.js';
 
-import { recordAttempt } from '../../database/progressService.js';
 
 /*This creates a Picking Choices scene which is responsible for
 showing the question and answer choices.*/
@@ -155,6 +155,7 @@ export class PickingChoicesScene extends Scene {
             soundManager.playWrong();
             return; // already tried this exact button before — ignore the click entirely
         }
+        trackAttempt('level1', this.scenarioId, choice.correct, false, this.attempts);
 
         recordAttempt({levelId: 1, itemId: this.scenarioId, num: this.attempts, isCorrect: !!choice.correct});
 
@@ -190,7 +191,7 @@ export class PickingChoicesScene extends Scene {
         if(this.answered) return;
 
         this.answered= true;
-        recordAttempt({ levelId: 1, itemId: this.scenarioId, num: this.attempts + 1, isCorrect: false, isTimeOut: true });
+        trackAttempt('level1', this.scenarioId, false, true, this.attempts + 1);
         const scoreAwarded =  0;
         this.awardScore(scoreAwarded);
 

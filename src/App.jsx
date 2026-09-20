@@ -10,7 +10,7 @@ import { useEffect } from 'react';
 import LevelsPage from './components/LevelsPage';
 import { gameState } from './game/gameState';
 import AvatarCustomizationPage from './components/AvatarCustomizationPage';
-import { getLevel4Items } from './database/itemsService';
+
 
 import { ensurePlayerAuth } from './database/authService';
 import { savePlayerProfile } from './database/progressService';
@@ -46,6 +46,7 @@ function App() {
         };
     }, []);
 
+
     useEffect(() => {
 
         // is this player already authenticated?
@@ -53,10 +54,9 @@ function App() {
         // NO - create anonymous acc
         ensurePlayerAuth().catch((err) => 
             console.warn('Anonymous sign-in failed:', err)
-        ); 
-
-        getLevel4Items().then((items) => console.log('Level 4 items:', items)).catch(console.warn);
+        );
     }, [])
+
 
     return (
         <div id="app">

@@ -172,7 +172,7 @@ export class LevelIntroScene extends Scene
                 fontFamily: 'Nunito', fontSize: 18, fontStyle: 'bold',color: '#FFFDF5',
                 wordWrap: { width: panelWidth - 80 }, align: 'center'
             }).setOrigin(0.5).setDepth(4);
-            y += t.height + 10;
+            y += t.height + 5;
         });
 
         y += 15;
@@ -207,12 +207,12 @@ export class LevelIntroScene extends Scene
         });
 
         
-        y += 55;
+        y += 50;
         // mission statement
         this.intro.missionLines.forEach((line, i) => {
             const t = this.add.text(centerX, y, line, {
                 fontFamily: 'Nunito',
-                fontSize: i === 0 ? 26 : 17,
+                fontSize: i === 0 ? 26 : 18,
                 fontStyle: 'bold',
                 color: i === 0 ? '#E3A857' : '#FFFDF5',
                 wordWrap: { width: panelWidth - 90 }, align: 'center'
@@ -220,7 +220,7 @@ export class LevelIntroScene extends Scene
             y += t.height + 10;
         });
 
-        y += 50;
+        y += 40;
         this.showStartButton(centerX, y);
     }
 

@@ -33,3 +33,13 @@ export const MatchingData = {
         }
     ]
 };
+
+export function groupRounds(items) {
+    const rounds = [];
+    for (const { round, instructions, pairId, left, leftImage, right, rightImage} of items) {
+        rounds[round] ??= { instructions, pairs: [] };
+        rounds[round].pairs.push({ id: pairId, left, left, right, rightImage });
+
+    }
+    return rounds.filter(Boolean);
+}
