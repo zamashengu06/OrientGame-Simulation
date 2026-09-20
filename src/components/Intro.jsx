@@ -20,44 +20,33 @@ export default function intro({ name, onIntroComplete, onGoHome}) {
         onIntroComplete();   // the introduction is finished and the player has entered a name
     }
 
-    return (     //where react decides what should appear on the screen 
-        <div className="intro-root">               {/*the box that contains the entire introduction screen*/}
-            {/* Home button  */}
-      
-            <button
-                className="levels-home-btn"
-                onClick={onGoHome}
-                aria-label="Back to home"
-            >
-                <Home size={20} />
-            </button>   
-                           
-            <img src={welcomepage} alt="" aria-hidden="true" className="intro-bg" />     {/*use the image provided for the welcoming intro - connect it to the  styling css which determines where and how big the background is*/}
-            <div className="intro-scrim" />     
+    return (
+    <div className="intro-root">
+        <button className="levels-home-btn" onClick={onGoHome} aria-label="Back to home">
+            <Home size={20} />
+        </button>
 
-            {step === "welcome" && (   //condition rendering - only show the following if step equals welcome
-                <div className="intro-avatar-center"><AvatarPreview mode = "body" width={220} height={340} avatarScale={0.2} /></div> //display the avatar in the center page of the welcome image - intro.css decides where the avatar is positioned 
-            )}
+        <img src={welcomepage} alt="" aria-hidden="true" className="intro-bg" />
+        <div className="intro-scrim" />
 
+        {/* group stays centered as a whole; avatar never unmounts, bubble is just a sibling */}
+        <div className="intro-center-group">
+            <div className="intro-avatar-slot">
+                <AvatarPreview mode="body" width={220} height={340} avatarScale={0.2} />
+            </div>
 
-            {step === "confirm" && (   // only show when the current step is confirm
-                <div className="intro-dialogue-wrap">   {/*container holding the avatar and speech bubble*/}
-                 <div className="intro-avatar-circle intro-avatar-corner">     {/*avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
-                    <AvatarPreview width={90} height={85} mode="face" faceOffsetX={15} faceOffsetY={50} />     {/*placing the avatar image inside the container*/}
-                 </div>
-                 
-
-                 <div className="intro-bubble">   {/*creates the speech bubble container - css will control what its going to look like*/}
+            {step === "confirm" && (
+                <div className="intro-bubble">
                     <p>
-                        Hey, my  name is <strong>{name}</strong>, and this is my first day at UCT! I am so nervous yet so excited. I want to navigate UCT and I need your help. Ready to embark on this journey together?
+                        Hey, my name is <strong>{name}</strong>, and this is my first day at UCT!
+                        I am so nervous yet so excited. I want to navigate UCT and I need your help.
+                        Ready to embark on this journey together?
                     </p>
-                    <button className="intro-btn" onClick={confirmation}>   {/*creating another confirming button- after player clicks the button, we are now finished with the introduction.*/}
+                    <button className="intro-btn" onClick={confirmation}>
                         Yes, let's go!
                     </button>
-                 </div>
                 </div>
             )}
-            </div>
-    );
-}
-
+        </div>
+    </div>
+);}

@@ -64,8 +64,31 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm , onG
     const [draftConfig, setDraftConfig] = useState(initialConfig);
     const [indices, setIndices] = useState({ hair: 0, top: 0, bottom: 0 , body:0, tint:0});
     const [name, setName] = useState("");  // name lives here now
-
+    const [showNameError, setShowNameError] = useState(false);
     const canConfirm = name.trim().length > 0;
+
+    function handleNameChange(e) {
+        const raw = e.target.value;
+
+        // keep only letters and spaces — removes numbers, symbols
+        const lettersOnly = raw.replace(/[^a-zA-Z ]/g, "");
+
+        // capitalize first letter
+        const formatted = lettersOnly.length > 0
+            ? lettersOnly.charAt(0).toUpperCase() + lettersOnly.slice(1).toLowerCase()
+            : "";
+
+        setName(formatted);
+        if (formatted.trim().length > 0) setShowNameError(false); // clear error once they start typing validly
+    }
+
+        function handleConfirmClick() {
+        if (!canConfirm) {
+            setShowNameError(true); // trigger the red glow
+            return;
+        }
+        onConfirm(draftConfig, name.trim());
+    }
 
     return (
         
@@ -98,6 +121,9 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm , onG
                         placeholder="Enter your name"
                         maxLength={20}
                     />
+                     {showNameError && (
+                        <span className="name-error-text">Please enter a name</span>
+                    )}
                 </div>                    
                 {Object.entries(AvatarOptions).map(([layerName, options]) => (
                     <LayerPicker
@@ -128,7 +154,9 @@ export default function AvatarCustomizationPage({ initialConfig, onConfirm , onG
                     }}
                 />
                 {/**submit the final configuration of the avatar */}
-                <button className = "picker-row-Cbutton" disabled={!canConfirm} onClick={() => onConfirm(draftConfig, name.trim())}>Confirm</button>
+                <button className = "picker-row-Cbutton"onClick={handleConfirmClick}>
+                    Confirm
+                </button>
             </div>
         </div>
     );
