@@ -71,7 +71,7 @@
 /*stlying and positioning of the speech bubble*/
 .intro-bubble {
     flex: 1;
-    padding: 1rem 1.25r--0pppem;
+    padding: 1rem 1.25rem;
     background: rgba(245, 239, 224, 0.92);
     color: #10175E;
     border: 3px solid #5a4fcf;
