@@ -14,11 +14,11 @@ const LEVELS = {
 
         ];
         return {
-            meta: { index: 1, type: "dialogue", maxScore: Object.keys(Scenarios).length * 50 },
+            meta: { index: 1, type: "dialogue", maxScore: Object.keys(Scenarios).length * 40 },
             items,
         };
     },
-    
+
     level2: () => ({
         meta: { index: 2, type: "crossword", maxScore: CrosswordWords.length * 10},
         items: CrosswordWords,

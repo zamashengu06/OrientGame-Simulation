@@ -14,10 +14,9 @@ import { EventBus } from "../EventBus";
 import { soundManager } from "../SoundManager";
 import { addPauseButton } from "../Pausebutton";
 import { getLevelItems } from "../../database/levelContent";
-import { recordAttempt, completeLevel, updateGameState} from "../../database/progressService"
+import { trackAttempt, finishLevel } from "../../database/progressService"
 
 
-// import { recordAttempt, saveLevelResult } from "../../database/progressService";
 
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
@@ -48,16 +47,19 @@ export class CategoriesQuizScene extends Scene {
 
     init() {
         if (gameState.score === undefined) gameState.score = 0;
-        this.categories = CategoriesData;
+        this.categories = Object.fromEntries(
+            Object.entries(CategoriesData).map(([key, cat]) => [
+                key,
+                { ...cat, items: cat.items.map((it, i) => ({ id: `${key}-${i + 1}`, ...it})) },
+            ])
+        );
         //categories left to be spun for. Order here just controls the wheel
         // layout, no selection odds - the wheel picks randomly each spin
         this.remainingCategories = shuffleArray(Object.keys(this.categories));
         //this.activeItem = null;
-        this.recentItems = [];    //avoids immediate repeats within a roun
-        this.attempsCounts = {};
+        this.recentItems = [];    //avoids immediate repeats within a rounds
         this.holes = [];
         this.activeMoles = [];
-        this.itemTaps = {};
     }
 
     async create() {
@@ -79,18 +81,19 @@ export class CategoriesQuizScene extends Scene {
            .text(width / 2, height / 2, "", { fontSize: "85px", color: "#f80909"})
            .setOrigin(0.5)
            .setDepth(10);
-        
+        let source = "LOCAL";
         try {
             const grouped = groupByCategory(await getLevelItems("level4"));
             if (Object.keys(grouped).length > 0) {
                 this.categories = grouped;
                 this.remainingCategories = shuffleArray(Object.keys(grouped));
+                source = "FIRESTORE";
             }
         }catch (e) {
          console.warn("Using local cateogries", e);
         }
 
-        console.log('Level 4 source:', this.categories === CategoriesData ? "LOCAL" : "FIRESTORE");
+        console.log("Level 4 source:", source);
         
 
         this.showWheel();
@@ -583,21 +586,14 @@ export class CategoriesQuizScene extends Scene {
     }
 
     logAttempt(mole, isCorrect, isTimeOut) {
-        const playerId = gameState.playerId;
-        if (!playerId || !mole.item.id) return;
-        const id = mole.item.id;
-        this.attempsCounts[id] = (this.attempsCounts[id] || 0) + 1;
-        recordAttempt(playerId, "level4", id, this.attempsCounts[id], isCorrect, isTimeOut)
-          .catch((e) => console.warn("recordAttempt filed", e));
+        trackAttempt("level4", mole.item.id, isCorrect, isTimeOut);
     }
 
     handleTap(mole) {
         if (!this.activeMoles.includes(mole))return; //already gone
         
         mole.vanishTimer?.remove();
-        const itemId = `${this.currentCategory.name}:${mole.item.text}`;
-        this.itemTaps[itemId] = (this.itemTaps[itemId] || 0) +1;
-        recordAttempt({levelId: 4, itemId, num: this.itemTaps[itemId], isCorrect: !! mole.correct});
+        
 
         if (mole.correct) {
             soundManager.playCorrect();
@@ -690,7 +686,7 @@ export class CategoriesQuizScene extends Scene {
         gameState.score += levelScore
         gameState.levelScores[4] = (gameState.levelScores[4] || 0) + levelScore;
         gameState.sessionScore = 0;
-        saveLevelResult(4);
+        finishLevel("level4", levelScore, levelScore > 0, "graduation");
         
 
         if (gameState.playerId) {

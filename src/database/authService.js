@@ -49,6 +49,9 @@ export function ensurePlayerAuth() {
 export async function getPlayerUid() {
     await ensurePlayerAuth();
     const user = auth.currentUser;
+    if (user && !user.isAnonymous && import.meta.env.DEV) {
+        console.warn("[auth] Admin session active, so player data is not being logged.");
+    }
     return user && user.isAnonymous ? user.uid : null;
 }
 

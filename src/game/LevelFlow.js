@@ -3,7 +3,7 @@ import { EventBus } from './EventBus.js';
 import { GameRegistry, getGameKeysForLevel } from '../data/GameRegistry.js';
 import { Levels } from '../data/LevelsData.js';
 
-
+const INITIAL_LEVELS = Levels.map((l) => ({ id: l.id, unlocked: l.unlocked, completed: !!l.completed }));
 export function completeGameAndAdvance(scene, gameId) {
     if (!gameState.completedScenarios.includes(gameId)) {
         gameState.completedScenarios.push(gameId);
@@ -25,4 +25,33 @@ export function completeGameAndAdvance(scene, gameId) {
     scene.time.delayedCall(800, () => {
         EventBus.emit('return-to-levels');
     });
+}
+
+export function restoreProgress(completions = {}) {
+    gameState.completedScenarios = [];
+    gameState.levelScores = { 1: 0, 2: 0, 3: 0, 4: 0};
+    gameState.sessionScore = 0;
+    Levels.forEach((l) => {
+        const start = INITIAL_LEVELS.find((s) => s.id === l.id);
+        l.unlocked = start.unlocked;
+        l.completed = start.completed;
+    });
+
+    for (const [key, c] of Object.entries(completions)) {
+        const levelId = Number(key.replace('level', ''));
+        gameState.levelScores[levelId] = c.totalScore ??  0;
+        if (!c.isFinished) continue;
+
+        getGameKeysForLevel(levelId).forEach((id) => {
+            if (!gameState.completedScenarios.includes(id)) gameState.completedScenarios.push(id);
+        });
+        const level = Levels.find((l) => l.id === levelId);
+        const next = Levels.find((l) => l.id === levelId + 1);
+        if (level) level.completed = true;
+        if (next) next.unlocked = true;
+    }
+
+    gameState.score = Object.values(gameState.levelScores).reduce((s, n) => s + n, 0);
+    EventBus.emit('score-updated', gameState.score);
+    EventBus.emit('levels-updated');
 }

@@ -1,11 +1,11 @@
 
 
 /**
- *@typedef {Object level}
+ *@typedef {Object} level
  *@property {string} id
  *@property {string} index
  *@property {string} maxScore
- *@property {"dialogue"|"trueFalse"|"matching"|"tapCategory"} type 
+ *@property {"dialogue"|"crossword"|"matching"|"tapCategory"} type 
  */
 
  /**
@@ -13,8 +13,8 @@
  *@property {string} id
  *@property {string} levelId
  *@property {string} itemId
- *@property {string} num
- *@property {Import("firebase/Firestore").Timestamp}timeStamp
+ *@property {number} num
+ *@property {Import("firebase/Firestore").Timestamp} timeStamp
  *@property {boolean} isCorrect
  *@property {boolean} isTimeOut
  */
@@ -29,17 +29,19 @@
 /**
  *@typedef {Object} Completion
  *@property {string} levelId
- *@property {string} isFinished
- *@property {string} passed
- *@property {string} totalScore
+ *@property {boolean} isFinished
+ *@property {boolean} passed
+ *@property {number} totalScore
+ *@property {import("firebase/firestore").Timestamp} updatedAt
  */
 
 /**
- *@typedef {Object} PLayerAccount
+ *@typedef {Object} PlayerAccount
  *@property {string} id
  *@property {string} userName
- *@property {{hairstyle: string, top: string, bottommL string, tone: string, sex: string}} avatar
- *@property {{currentLevelId: string, lastUpdate: import("firebase/firestore").Timestamp}}gameState
+ *@property {{hairstyle: string|null, top: string|null, bottom: string|null, tone: string|null, sex: string|null, body: string|null}} avatar
+ *@property {{currentLevelId: string, lastUpdate: import("firebase/firestore").Timestamp}} gameState
+ *@property {import("firebase/firestore").Timestamp} updatedAt
  */
 
 /**
@@ -48,6 +50,7 @@
  *@property  {"icts"|"eduroam"|amathuba"|"peoplesoft"} category
  *@property {string} text
  *@property {boolean} correct
+ *@property {number} order
  */
 
  /**
@@ -63,9 +66,9 @@
   */
 
  /**
-  * @typedef {object} Level3Item
+  * @typedef {Object} Level3Item
   * @property {string} id
-  * @property {string pairId}
+  * @property {string} pairId
   * @property {number} round
   * @property {string} instructions
   * @property {string} [left]

@@ -13,7 +13,8 @@ import AvatarCustomizationPage from './components/AvatarCustomizationPage';
 
 
 import { ensurePlayerAuth } from './database/authService';
-import { savePlayerProfile } from './database/progressService';
+import { savePlayerProfile, loadPlayerProgress } from './database/progressService';
+import { restoreProgress } from './game/LevelFlow';
 
 function App() {
     const [screen, setScreen] = useState('home');  
@@ -57,12 +58,35 @@ function App() {
         );
     }, [])
 
+    const handlePlay = async () => {
+        gameState.gameStarted  = true;
+        const saved = await loadPlayerProgress();   //null for a new player
+        restoreProgress(saved?.completions); 
+
+        if (saved?.userName && saved?.avatar) {
+            const a = saved.avatar;
+            const restored = {
+                ...avatarConfig,
+                body: a.body ?? avatarConfig.body,
+                hair: a.hairstyle ?? avatarConfig.hair,
+                top: a.top ?? avatarConfig.bottom,
+                tint: a.tone ?? avatarConfig.tint,
+                sex: a.sex ?? avatarConfig.sex,
+            };
+            setAvatarConfig(restored);
+            gameState.avatarConfig = restored;
+            setPlayerName(saved.userName);
+            gameState.playerName = saved.useName;
+            setScreen('levels');    //skip avatar + intro for returning players
+        }else {
+            setScreen('customize');   //brand-new player
+        }
+    };
+
 
     return (
         <div id="app">
-            {screen === 'home' && <HomePage onPlay={() => {
-                gameState.gameStarted = true;
-                setScreen('customize')}} />}   
+            {screen === 'home' && <HomePage onPlay={handlePlay} />}   
             {screen === 'intro' && (
                 <Intro
                    name={playerName}
