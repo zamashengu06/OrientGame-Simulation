@@ -1,3 +1,9 @@
+/**
+ * A countdown clock that shows up on screen during a level
+ * it counts down every second, turns red and plays a sound when time is 
+ * almost up, and shows a "time's up" message when it hits zero.
+ */
+
 
 import Phaser from "phaser";
 import { soundManager } from "./SoundManager";
@@ -25,14 +31,13 @@ export default class Timer{
         
 
     }
-
+    
+    // Draws the clock picture and the time text on screen 
     createTimerUI(x,y){
         
         this.clockImage = this.scene.add.image(x,y, 'clock').setScale(0.1);
         this.timerText = this.scene.add.text(x, y, this.formatTime(), {
-        //fontFamily: '"fraunces", serif',
         font: ' 25px monospace',
-        //fontSize: '100px',
         fill: "#252751",
         }). setOrigin(0.5);
         this.timerText.setFontStyle('bold').setScale(1.2, 1.55);
@@ -40,6 +45,8 @@ export default class Timer{
         this.updateTimerUI();
     }
 
+
+    // Turns the remaining milliseconds into a nice "MM:SS text"
     formatTime(){
         const minutes = Math.floor(this.remaining/60000);
         const seconds = (this.remaining%60000)/1000;
@@ -48,7 +55,8 @@ export default class Timer{
         
         return (`${minsStr}:${secondsStr}`);
     }
-
+    
+    // Refreshes the numbers on screen and changes the color/sound as time gets low.
     updateTimerUI(){
         
         this.timerText.setText(this.formatTime()).setScale(1.1, 1.6);
@@ -67,7 +75,8 @@ export default class Timer{
         }
         
     }
-
+    
+    // Shows the red "times up" message on screen once the countdown ends
     showTimeUpMessage(){
         const messageInfo = this.timerMessage;
         const message = messageInfo.text ;
@@ -101,7 +110,8 @@ export default class Timer{
         this.timerMessage.setPosition(bubbleX, bubbleY);     
         return this.timerMessage;
     }
-
+    
+    // Runs every second: takes 1 second off the clock and checks if time is up
     tick(){
         this.remaining-=1000;
         this.updateTimerUI();
@@ -113,7 +123,8 @@ export default class Timer{
         }
 
     }
-
+    
+    // Pauses the warning sound (used when the game is paused)
     pause() 
     {
         if (this.timerSound?.isPlaying) 
@@ -122,6 +133,7 @@ export default class Timer{
         }
     }
 
+    // Continues the warning sound (used when the game is un-paused)
     resume()
     {
         if (this.timerSound?.isPaused)
@@ -130,16 +142,22 @@ export default class Timer{
         }
     }
 
+    // Cleans everything up: stops the countdow and removes the clock, text,
+    // message and sound from the screen 
     destroy(){
         
         this.timerEvent.remove();
+        // remove the clock picture and numbers after a short delay
         this.scene.time.delayedCall(800, ()=> this.clockImage?.destroy());
         this.scene.time.delayedCall(800, ()=> this.timerText?.destroy());
-
+ 
+        // remove the time's up message, but only if it was created
         if (this.timerMessage instanceof Phaser.GameObjects.Text){
             this.timerMessage.destroy();
             this.timerMessage = null;
         }
+
+        // stop the warning sound if its playing 
         if (this.timerSound){
             this.timerSound.stop();
         }

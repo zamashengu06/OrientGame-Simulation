@@ -1,9 +1,25 @@
+/**
+ * Game progress
+ * Two helper functions that keep track of how far the player has got:
+ * - completeGameAndAvance  is called when the player finishes a mini-game
+ * - restoreProgress is called to laod the player's saved progress back in
+ */
+
 import { gameState } from './gameState.js';
 import { EventBus } from './EventBus.js';
 import { GameRegistry, getGameKeysForLevel } from '../data/GameRegistry.js';
 import { Levels } from '../data/LevelsData.js';
 
+
+// A copy of how every level looked at the vey start (which are unlocked / completed)
+// keep this so we can "reset" the levels later
 const INITIAL_LEVELS = Levels.map((l) => ({ id: l.id, unlocked: l.unlocked, completed: !!l.completed }));
+
+/**
+ * Called when the player finished a mini-game.
+ * -scene: the screen the player is currently on
+ * -gameId: the name of the mini-game they just finished
+ */
 export function completeGameAndAdvance(scene, gameId) {
     if (!gameState.completedScenarios.includes(gameId)) {
         gameState.completedScenarios.push(gameId);
@@ -27,6 +43,11 @@ export function completeGameAndAdvance(scene, gameId) {
     });
 }
 
+/**
+ * Loads the player's saved progress back into the game.
+ * "completions" is the saved data, one entry per level, e.g.
+ * {level1: {total: 80, isFinished:  true }, level 2: {...}}
+ */
 export function restoreProgress(completions = {}) {
     gameState.completedScenarios = [];
     gameState.levelScores = { 1: 0, 2: 0, 3: 0, 4: 0};
