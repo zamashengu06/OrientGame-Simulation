@@ -1,4 +1,6 @@
-
+// This whole file does not run any  real code, its jut documentation
+// these comments describe the shape fo the data objects used throughout
+// the game (what fields they have, and what type each field is)
 
 /**
  *@typedef {Object} level

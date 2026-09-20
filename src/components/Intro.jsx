@@ -1,9 +1,7 @@
 import "./Intro.css";   //importing the styling rules 
 import React, { useEffect, useState } from "react";
 import { Home } from "lucide-react";
-import welcomepage from "/assets/Welcoming.png"; 
-import {Game} from "../game/scenes/Game";
-import { Preloader } from "../game/scenes/Preloader";  
+import welcomepage from "/assets/Welcoming.png";   
 import AvatarPreview from "../components/AvatarPreview";
 
 const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on
@@ -42,7 +40,7 @@ export default function intro({ name, onIntroComplete, onGoHome}) {
             )}
 
 
-            {step === "confirm" && (   // only show wen the current step is confirm
+            {step === "confirm" && (   // only show when the current step is confirm
                 <div className="intro-dialogue-wrap">   {/*container holding the avatar and speech bubble*/}
                  <div className="intro-avatar-circle intro-avatar-corner">     {/*avatar container - which there is 2 css classes that are useful to style and postion the avatar next to the speech bubble*/}
                     <AvatarPreview width={90} height={85} mode="face" faceOffsetX={15} faceOffsetY={50} />     {/*placing the avatar image inside the container*/}

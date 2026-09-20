@@ -1,3 +1,8 @@
+/**
+ * This file takes the games hardcoded questions data and push it up into firestore,
+ * in the shape the game actually reads from. We run this once to populate the database
+ */
+
 import { seedLevel } from "./levelContent";
 import { CategoriesData } from "../data/CategoriesData";
 import { CrosswordWords } from "../data/CrosswordData";

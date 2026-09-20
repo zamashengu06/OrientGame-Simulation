@@ -1,4 +1,7 @@
 // Firebse/firestor initialization
+// This file just sets up the connection to firebase once, and shares
+// that connection (via 'db' and 'auth') with the rest of the app, so every
+//other file can plug into the same project instead of reconnecting.
 
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
