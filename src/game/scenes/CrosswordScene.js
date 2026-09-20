@@ -371,9 +371,10 @@ export class CrosswordScene extends Scene
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
         gameState.sessionScore = 0; // reset
         finishLevel('level2', levelScore, true);
-
         this.showMessg("LEVEL 2 COMPLETE");
-        completeGameAndAdvance(this, 'crossWordGame');
+        this.time.delayedCall(900, () =>completeGameAndAdvance(this, 'crossWordGame'));
+          
+        
     }
 
     
@@ -407,13 +408,12 @@ export class CrosswordScene extends Scene
         const levelScore = gameState.sessionScore;
         gameState.score += levelScore;
         gameState.levelScores[2] = (gameState.levelScores[2] || 0) + levelScore;
-        gameState.sessionScore = 0; 
- 
-        
-        this.time.delayedCall(1200, () => this.timer.destroy());
-        this.time.delayedCall(1300, () => this.showMessg());
-        completeGameAndAdvance(this, 'crossWordGame');
-        
+        gameState.sessionScore = 0; // reset
+    
+        this.time.delayedCall(1000, () => this.timer.destroy());
+        this.time.delayedCall(1200, () => this.showMessg());
+        this.time.delayedCall(1300, () => completeGameAndAdvance(this, 'crossWordGame'));
+
 
         
     }
