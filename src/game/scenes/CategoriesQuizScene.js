@@ -17,7 +17,7 @@ import { getLevelItems } from "../../database/levelContent";
 import { recordAttempt, completeLevel, updateGameState} from "../../database/progressService"
 
 
-import { recordAttempt, saveLevelResult } from "../../database/progressService";
+// import { recordAttempt, saveLevelResult } from "../../database/progressService";
 
 const Round_Duration_MS = 15000; //time per category
 const SPAWN_INTERNAL_MS = 1400;  //gap between items appearing
@@ -90,7 +90,7 @@ export class CategoriesQuizScene extends Scene {
          console.warn("Using local cateogries", e);
         }
 
-        console.log('Level 4 source:', this.categories === CategoriesData ? "LOCAL : FIRESTORE");
+        console.log('Level 4 source:', this.categories === CategoriesData ? "LOCAL" : "FIRESTORE");
         
 
         this.showWheel();
@@ -593,6 +593,7 @@ export class CategoriesQuizScene extends Scene {
 
     handleTap(mole) {
         if (!this.activeMoles.includes(mole))return; //already gone
+        
         mole.vanishTimer?.remove();
         const itemId = `${this.currentCategory.name}:${mole.item.text}`;
         this.itemTaps[itemId] = (this.itemTaps[itemId] || 0) +1;
