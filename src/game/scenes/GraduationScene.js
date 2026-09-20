@@ -37,8 +37,8 @@ export class GraduateScene extends Scene {
     // ---------TIER LOGIC --------------
 
     getTier(score) {
-        if (score >= 240) return 'gold';
-        if (score >= 160) return 'silver';
+        if (score >= 350) return 'gold';
+        if (score >= 230) return 'silver';
         return 'bronze';
     }
 

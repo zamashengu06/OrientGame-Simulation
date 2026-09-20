@@ -145,7 +145,7 @@ export class MatchingScene extends Scene {
         this.pairAttempts = {};
 
         this.showMessage(round.instructions);
-        const timerFactor = 20000 + (index*5000);
+        const timerFactor = 20000 + (index*10000);
         this.timer = new Timer(this, {
                     x:80, y: 60, durationMs: timerFactor, over:()=> this.handleTimeUp(),
                     timeOverMessage:{ text: "🧭Time's Over!! These are the correct matches", 
