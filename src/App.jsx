@@ -69,14 +69,14 @@ function App() {
                 ...avatarConfig,
                 body: a.body ?? avatarConfig.body,
                 hair: a.hairstyle ?? avatarConfig.hair,
-                top: a.top ?? avatarConfig.bottom,
+                top: a.top ?? avatarConfig.top,
                 tint: a.tone ?? avatarConfig.tint,
                 sex: a.sex ?? avatarConfig.sex,
             };
             setAvatarConfig(restored);
             gameState.avatarConfig = restored;
             setPlayerName(saved.userName);
-            gameState.playerName = saved.useName;
+            gameState.playerName = saved.userName;
             setScreen('levels');    //skip avatar + intro for returning players
         }else {
             setScreen('customize');   //brand-new player

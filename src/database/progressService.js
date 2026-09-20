@@ -154,7 +154,7 @@ export function loadPlayerProgress() {
 
         const compSnap = await getDocs(collection(db, "players", uid, "completions"));
         const completions = {};
-        compSnap.forEach((d) => { comletions[d.id] = d.data(); });
+        compSnap.forEach((d) => { completions[d.id] = d.data(); });
 
         return { ...profileSnap.data(), completions };
     });
