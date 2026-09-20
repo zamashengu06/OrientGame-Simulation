@@ -1,9 +1,7 @@
 import "./Intro.css";   //importing the styling rules 
 import React, { useEffect, useState } from "react";
 import { Home } from "lucide-react";
-import welcomepage from "/assets/Welcoming.png"; 
-import {Game} from "../game/scenes/Game";
-import { Preloader } from "../game/scenes/Preloader";  
+import welcomepage from "/assets/Welcoming.png";   
 import AvatarPreview from "../components/AvatarPreview";
 
 const timer_for_welcomepage = 4000;   //basically how long the welcome screen stays up before moving on

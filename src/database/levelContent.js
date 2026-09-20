@@ -1,14 +1,9 @@
-// Level 4 specific Firestore reads
-// Only the item-fetching logic lives here, because each level's item shape
-// is different (level 4: category + text + isCorrectForCategory; level 2
-// will be a true/false statement; level 3 will matching pairs, etc).
-// When you build those, add a sibling file (level2-items-service.ts, etc.)
-// rather than growing this one.
 
 import { collection, doc, getDocs, writeBatch } from "firebase/firestore";
 import { db } from "./firebaseConfig";
 
-// Read every item for a level
+// Fetches every question that belongs to a given level, and sorts them
+// by their order field so they always appear in the same sequence
 export async function getLevelItems(levelId) {
     const snap = await getDocs(collection(db, "levels", levelId, "items"));
     return snap.docs
@@ -17,6 +12,10 @@ export async function getLevelItems(levelId) {
 
 }
 
+
+/**
+ * uploads all the content for one level in a single go
+ */
 export async function seedLevel(levelId, meta, items) {
     const batch = writeBatch(db); 
     batch.set(doc(db, "levels", levelId), meta, { merge: true });

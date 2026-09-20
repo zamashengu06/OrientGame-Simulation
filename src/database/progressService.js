@@ -144,6 +144,8 @@ export function awardCertificate(pointsAwarded, tier) {
     });
 }
 
+// pulls everything back down from firestore when a returnin player
+// opens the game: their avatar, plus every level they've completed
 export function loadPlayerProgress() {
     return safely("loadPlayerProgress", async () => {
         const uid = await getPlayerUid();
