@@ -132,7 +132,7 @@ This project was developed collaboratively by a team as part of the CSC3003S Com
 |---|---|
 | Zamashengu Shabalala | [@zamashengu06](https://github.com/zamashengu06) |
 | Blessings Nyameni | [@ndyeboB](https://github.com/ndyeboB) |
-| Nhloso Mnisi | [@-](https://github.com/-) |
+| Nhloso Mnisi | [@khanyi141](https://github.com/khanyi141) |
 
 ## License
 
