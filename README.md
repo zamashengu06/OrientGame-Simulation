@@ -127,7 +127,12 @@ The production build is generated using the repository's Vite configuration.
 
 This project was developed collaboratively by a team as part of the CSC3003S Computer Science course at the University of Cape Town.
 
-The repository preserves the original Git commit history. The contributors section on GitHub may therefore reflect the commit authors whose email addresses are associated with GitHub accounts.
+
+| Contributor | GitHub |
+|---|---|
+| Zamashengu Shabalala | [@zamashengu06](https://github.com/zamashengu06) |
+| Blessings Nyameni | [@ndyeboB](https://github.com/ndyeboB) |
+| Nhloso Mnisi | [@-](https://github.com/-) |
 
 ## License
 
