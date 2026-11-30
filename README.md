@@ -1,93 +1,141 @@
-# OrientGame_Simulation
+# OrientGame Simulation
+
+**OrientGame (SciQuest)** is a collaborative university game-development project created as part of the CSC3003S Computer Science coursework at the University of Cape Town.
+
+The project combines **React** and **Phaser** to deliver an interactive, game-based experience. Its scene structure includes a main menu, gameplay, a campus map, dialogue sequences and a game-over screen.
+
+> This GitHub repository is a portfolio copy of the team's original GitLab project. The commit history has been retained as part of the transfer.
+
+## Project overview
+
+OrientGame is a collaborative game-development project developed as part of the CSC3003S Computer Science course at the University of Cape Town (UCT).
+
+The game is designed to support the orientation of first-year Science students by providing an interactive and engaging way to consolidate information introduced during O-Week.
+
+Through a digital gaming experience, students are introduced to the UCT Science Faculty, its academic opportunities, campus environment and available student support services. The game also aims to encourage positive student behaviours, such as engagement with university life, while fostering an appreciation for Science and the UCT community.
+
+### Key components
+
+The project includes the following game scenes:
+
+- **Avatar Customisation:** Players can personalise their in-game character and create an avatar that represents them throughout their experience.
+- **Interactive Gameplay:** Players explore and engage with activities designed around the university orientation experience.
+- **Campus Map:** Introduces players to the UCT campus environment
+- **Graduation:** Represents the player's progression and achievement, providing a sense of completion at the end of the game.
+
+The game uses a 1024 × 768 game canvas.
+
+## Project Objectives
+
+OrientGame aims to:
+
+- Help first-year students consolidate important information introduced during O-Week.
+- Introduce students to opportunities and resources available within the UCT Science Faculty.
+- Increase awareness of university support services.
+- Encourage positive academic habits, including studying and effective time management.
+- Create an enjoyable and interactive orientation experience.
+- Foster an appreciation for Science and a sense of belonging within the UCT community.
+
+## Screenshots
+
+### Avatar customization page
+![Avatar customization](./screenshots/avatarCustomization.png)
+
+### Levels page
+![Levels](./screenshots/levelsPage.png)
+
+### Graduation
+![Graduation](./screenshots/graduation.png)
 
 
+## Technology stack
+
+| Technology | Purpose |
+|---|---|
+| React | User interface and application components |
+| Phaser 4 | Game framework and scene management |
+| JavaScript (ES modules) | Application and game logic |
+| Vite | Development server and build tooling |
+| Firebase | Project dependency for Firebase services |
+| Vitest | Test runner |
+
+Additional libraries used in the project include `lucide-react` and `jspdf`.
+
+## Project structure
+
+```text
+OrientGame-Simulation/
+├── deliverables/       # Project deliverables and supporting material
+├── public/             # Static assets
+├── src/                # React application and game source code
+├── vite/               # Vite configuration
+├── screenshot.png      # Project screenshot
+├── index.html          # Application entry point
+├── package.json        # Dependencies and npm scripts
+└── README.md
+```
 
 ## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Prerequisites
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Node.js (use a current supported LTS release)
+- npm
+- Git
 
-## Add your files
+### 1. Clone the repository
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.cs.uct.ac.za/the-simulators/orientgame_simulation.git
-git branch -M main
-git push -uf origin main
+```bash
+git clone https://github.com/zamashengu06/OrientGame-Simulation.git
+cd OrientGame-Simulation
 ```
 
-## Integrate with your tools
+### 2. Install dependencies
 
-- [ ] [Set up project integrations](https://gitlab.cs.uct.ac.za/the-simulators/orientgame_simulation/-/settings/integrations)
+```bash
+npm install
+```
 
-## Collaborate with your team
+### 3. Start the development server
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+npm run dev
+```
 
-## Test and Deploy
+Open the local URL printed in the terminal to view the application.
 
-Use the built-in continuous integration in GitLab.
+### 4. Build for production
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+npm run build
+```
 
-***
+The production build is generated using the repository's Vite configuration.
 
-# Editing this README
+## Available scripts
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run dev-nolog` | Start the development server without the logging script |
+| `npm run build` | Create a production build |
+| `npm run build-nolog` | Create a production build without the logging script |
+| `npm test` | Run the Vitest test suite |
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Collaboration and contributions
 
-## Name
-Choose a self-explaining name for your project.
+This project was developed collaboratively by a team as part of the CSC3003S Computer Science course at the University of Cape Town.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The repository preserves the original Git commit history. The contributors section on GitHub may therefore reflect the commit authors whose email addresses are associated with GitHub accounts.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project includes an MIT License. See the [LICENSE](./LICENSE) file for details.
+
+## Project context
+
+- **Course:** CSC3003S
+- **Institution:** University of Cape Town
+- **Project:** OrientGame / SciQuest
+- **Repository:** [OrientGame-Simulation](https://github.com/zamashengu06/OrientGame-Simulation)
