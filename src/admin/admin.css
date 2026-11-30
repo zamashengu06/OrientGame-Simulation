@@ -1,0 +1,153 @@
+/* 
+   Everything is scoped under .adm-root, so it can't affect the game. */
+
+.adm-root {
+    position: fixed;          /* fills the screen and scrolls itself, whatever the game's body CSS does */
+    inset: 0;
+    overflow: auto;
+    background: #f4f1ea;
+    color: #10175E;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.adm-root *, .adm-root *::before, .adm-root *::after { box-sizing: border-box; }
+.adm-root h1, .adm-root h2 { margin: 0; }
+
+/* ---------- login ---------- */
+.adm-login {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #10175E;
+}
+.adm-login-card {
+    width: 100%;
+    max-width: 380px;
+    background: #FFFDF5;
+    border: 2px solid #E3A857;
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.adm-login-card h1 { font-size: 26px; }
+.adm-login-sub { margin: 0 0 12px; color: #4a5080; }
+.adm-login-card label { font-weight: 600; font-size: 13px; margin-top: 8px; }
+.adm-login-card input {
+    padding: 10px 12px;
+    border: 1.5px solid #c9c4b3;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+    color: #10175E;
+}
+.adm-login-card input:focus { outline: 2px solid #E3A857; border-color: #E3A857; }
+.adm-login-card .adm-btn { margin-top: 16px; padding: 12px; }
+.adm-back { margin-top: 14px; text-align: center; font-size: 13px; color: #4a5080; }
+.adm-checking { color: #FFFDF5; text-align: center; margin: 40px 0; }
+.adm-main .adm-checking { color: #4a5080; }
+
+/* ---------- top bar ---------- */
+.adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #10175E;
+    color: #FFFDF5;
+}
+.adm-brand { font-size: 20px; font-weight: 700; color: #E3A857; }
+.adm-who { font-size: 12px; opacity: 0.8; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- buttons ---------- */
+.adm-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #E3A857;
+    background: transparent;
+    color: #FFFDF5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.adm-btn:hover:not(:disabled) { background: rgba(227, 168, 87, 0.18); }
+.adm-btn:disabled { opacity: 0.5; cursor: default; }
+.adm-btn-gold { background: #E3A857; color: #10175E; }
+.adm-btn-gold:hover:not(:disabled) { background: #edb968; }
+
+/* ---------- layout ---------- */
+.adm-main { max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px; }
+.adm-main h2 { font-size: 18px; margin-bottom: 10px; }
+.adm-section-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.adm-section-head h2 { margin: 0; }
+
+.adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.adm-card { background: #fff; border: 1px solid #e3ddc9; border-radius: 14px; padding: 16px 18px; }
+.adm-card-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #6a6f99; }
+.adm-card-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.adm-card-sub { font-size: 12px; color: #6a6f99; margin-top: 2px; }
+
+/* ---------- tables ---------- */
+.adm-table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e3ddc9; border-radius: 14px; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-table th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6a6f99;
+    background: #faf7ef;
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+.adm-table td { padding: 10px 14px; border-top: 1px solid #eee8d6; vertical-align: top; }
+.adm-table tbody tr:hover { background: #fcfaf3; }
+.adm-wrap { min-width: 260px; }
+.adm-nowrap { white-space: nowrap; }
+.adm-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+.adm-dim { color: #8a8fb0; font-size: 13px; }
+.adm-pass { color: #2f6b3a; font-weight: 700; }
+.adm-done { color: #10175E; font-weight: 600; }
+
+.adm-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: capitalize; }
+.adm-gold { background: #fbe7a6; color: #6b5200; }
+.adm-silver { background: #e4e6ec; color: #464b5c; }
+.adm-bronze { background: #f1d3b6; color: #7a4515; }
+
+.adm-bar-row { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+.adm-bar { flex: 1; height: 8px; border-radius: 999px; background: #ece6d3; overflow: hidden; }
+.adm-bar span { display: block; height: 100%; background: #4F6B4A; }
+.adm-bar-num { font-size: 13px; width: 38px; text-align: right; }
+
+.adm-search {
+    padding: 8px 12px;
+    border: 1.5px solid #c9c4b3;
+    border-radius: 10px;
+    font-size: 14px;
+    min-width: 220px;
+    background: #fff;
+    color: #10175E;
+}
+.adm-search:focus { outline: 2px solid #E3A857; }
+
+/* ---------- messages ---------- */
+.adm-error { background: #fdeaea; color: #a12b2b; border: 1px solid #f0bcbc; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 6px; }
+.adm-error-wide { margin-top: 0; }
+.adm-note { background: #fff6dc; border: 1px solid #ecd48a; color: #6b5200; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.adm-hint { font-size: 13px; color: #6a6f99; margin: 6px 0 0; }
+.adm-foot { font-size: 12px; color: #8a8fb0; text-align: right; margin: 0; }
+
+@media (max-width: 600px) {
+    .adm-topbar { padding: 12px 16px; }
+    .adm-main { padding: 16px; }
+    .adm-card-value { font-size: 24px; }
+}

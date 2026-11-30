@@ -8,7 +8,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    background: url("assets/homepage-background.png") center / cover no-repeat; /* reuse homepage art for visual continuity */
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     padding: 2rem;
 }
 .levels-logo{

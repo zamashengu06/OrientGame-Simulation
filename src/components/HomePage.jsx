@@ -519,34 +519,8 @@ export default function HomePage({ onPlay }) {
               </div>
             )}
 
-           <div
-              style={{
-                borderBottom: '1px solid rgba(16,23,94,0.1)'
-              }}
-            />
-
-            {/* Leaderboards and Stats button */}
-            <button
-              className="og-htp-toggle"
-              onClick={() => showToast("Leaderboards & stats are coming soon!")}
-            >
-              <Trophy size={17} /> Leaderboards & Stats
-            </button>
-
-            <div
-              style={{
-                borderBottom: '1px solid rgba(16,23,94,0.1)'
-              }}
-            />
-
-            {/* Log out button */}
-            <button
-              className="og-htp-toggle"
-              style={{ color: '#E04B4B' }}
-              onClick={() => showToast("Log out isn't set up yet — no accounts exist!")}
-            >
-              <LogOut size={17} /> Log Out
-            </button>
+           
+            
           </div>
         </div>
       )}
